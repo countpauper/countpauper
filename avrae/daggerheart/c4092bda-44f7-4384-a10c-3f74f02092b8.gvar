@@ -565,19 +565,15 @@ def _parse_goal(s):
     return [s]
 
 def _parse_arg(arg):
-    if not arg:
-        return None 
-    if arg[0] == '+':
-        return arg[1:]
-    return arg
-
+    args = arg.replace('--','+').replace('-','+-').split('+')
+    args = [a.rstrip('+') for a in args if a]
+    return args 
 
 # Parse discord arguments to a summation of dice and bonuses 
 # args: a list of strings 
 # returns: a list of operand strings split by + and - 
 def parse(args):
-    # TODO split operators. For now just support spaces 
-    return [_parse_arg(arg) for arg in args]
+    return [a for arg in args for a in _parse_arg(arg)]
 
 # Return dice, die if s is of the format [<dice>=None]<separator><die>
 # return empty tuple otherwise 
