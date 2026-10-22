@@ -1,16 +1,17 @@
 #pragma once
+#include "Orientation.h"
+#include "Cell.h"
 
 namespace Game 
 {
 class Stack;
-class Cell;
 
 class Physics 
 {   // Place holder base class, later can be used as computation agent in multi threaded setup 
-
 protected:
-    float PressureForce(Cell& up, Cell& down, float area, Orientation axis, float dt) const;
-private:
+    Physics(float gravity) : gravity(gravity) {}
+//    float PressureForce(Cell& up, Cell& down, float area, Orientation axis, float dt) const;
+    void Pressure(Cell& first, Cell::Height firstHeight, Cell& second, Cell::Height secondHeight, float area, Orientation axis, float dt) const;
     float gravity;
 };
 

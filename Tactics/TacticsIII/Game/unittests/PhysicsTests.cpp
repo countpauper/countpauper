@@ -51,8 +51,8 @@ TEST(Physics, Gravity)
     Map map(Engine::Size(1,1,1), {{Material::stone, 0.1}});
     map.Fill({0,0,0.5}, 0.5, Material::water);
     auto& stack = map[0,0];
-    Gravity gravity(9.80665f);
-    gravity(1.0f, stack);
+    Vertical vertical(9.80665f);
+    vertical(1.0f, stack);
     ASSERT_EQ(stack[2].material, Material::water);
     EXPECT_GE(stack[2].GetFlow(Orientation::down), 9.8);    // gravity affects layers above a compressible cell
     ASSERT_EQ(stack[1].material, Material::air);

@@ -4,10 +4,12 @@
 namespace Game 
 {
 
+/*
 Physics::Physics(float gravity) :
     gravity(gravity)
 {
 }
+*/
 
 void Physics::Pressure(Cell& first, Cell::Height firstHeight, Cell& second, Cell::Height secondHeight, float area, Orientation axis, float dt) const
 {
@@ -26,7 +28,7 @@ void Physics::Pressure(Cell& first, Cell::Height firstHeight, Cell& second, Cell
     float distance = 1.0; 
     if (axis.IsHorizontal())
     {
-        distance = static_cast<float>((first.height + seocnd.height) / 2);
+        distance = static_cast<float>((first.height + second.height) / 2.0);
     }
 
     if (deltaPressure > 0) 
@@ -42,6 +44,7 @@ void Physics::Pressure(Cell& first, Cell::Height firstHeight, Cell& second, Cell
         if (second.IsCompressible())
         {
             first.AccelerateFlow(axis, acceleration * dt);
+        }
     }
     else 
     {
@@ -54,11 +57,14 @@ void Physics::Pressure(Cell& first, Cell::Height firstHeight, Cell& second, Cell
 
 }
 
+
 Vertical::Vertical(float gravity) :
     Physics(gravity)
 {
 }
-void Gravity::operator()(float dt, Stack& stack) const
+
+
+void Vertical::operator()(float dt, Stack& stack) const
 {
     float dv = dt * gravity; // meter per second
     static Cell bottom(Material::bedrock, 255.95, 273.0);
@@ -66,13 +72,13 @@ void Gravity::operator()(float dt, Stack& stack) const
     Cell& previous = top;  
     for(auto& cell: std::ranges::reverse_view(stack))
     {
-        Pressure(cell, 0, previous, previous.height, 1.0, dt);
+        Pressure(cell, 0.0f, previous, previous.height, 1.0, Orientation::down, dt);
         previous = cell;
     }
-    Pressure(previous, bottom, dt);
+    // Pressure(previous, bottom, dt);
 }
 
-Viscosity::Viscosity() = default;
+Viscosity::Viscosity() : Physics(0) {}
 
 void Viscosity::operator()(float dt, Stack& stack) const 
 {
