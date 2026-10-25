@@ -1,6 +1,6 @@
 `!dh_lookup <term to find>`
 
-**Use or show a feature**
+**Show information**
 
 Lookup information on: 
 - classes (TODO)

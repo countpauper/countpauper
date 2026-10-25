@@ -6,7 +6,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "rune ward"
 	},
 	"unleash chaos": {
 		"description": "At the beginning of a session, place a number of tokens equal to your Spellcast trait on this card.\nMake a Spellcast Roll against a target within Far range and spend any number of tokens to channel raw energy from within yourself to unleash against them. On a success, roll a number of d10s equal to the tokens you spent and deal that much magic damage to the target. Mark a Stress to replenish this card with tokens (upt to your Spellcast trait).\nAt the end of each session, clear all unspent tokens.",
@@ -15,7 +16,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "unleash chaos"
 	},
 	"wall walk": {
 		"description": "Spend a Hope to allow a creature you can touch to climb on walls and ceilings as easily as walking on the ground. This lasts until the end of the scene or you cast Wall Walk again.",
@@ -24,7 +26,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "wall walk"
 	},
 	"cinder grasp": {
 		"description": "Make a Spellcast Roll against a target within Melee range. On a success, the target instantly bursts into flames, takes 1d20+3 magic damage and is temporarily lit On Fire.\nWhen a creature acts while On Fire, they must take an extra 2d6 magic damage if they are still On Fire at the end of their action.",
@@ -33,7 +36,8 @@
 		"recall": 1,
 		"level": 2,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "cinder grasp"
 	},
 	"floating eye": {
 		"description": "Spend a Hope to create a single, small floating orb that you can move anywhere within Very Far range. While this spell is active, you can see through the orb as though you're looking out from its position. You can transition between using your own senses and seeing through the orb freely. If the orb takes damage or moves out of range, the spell ends.",
@@ -42,7 +46,8 @@
 		"recall": 0,
 		"level": 2,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "floating eye"
 	},
 	"counterspell": {
 		"description": "You can interrupt a magical effect taking place by making a reaction roll using your Spellcast trait. On a success, the effect stops and any consequences are avoided, and tis card is placed in your vault.",
@@ -51,7 +56,8 @@
 		"recall": 2,
 		"level": 3,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "counterspell"
 	},
 	"flight": {
 		"description": "Make a Spellcast Roll (15). On a success, place a number of tokens equal to your Agility on this card (minimum 1). When you make an action roll while flying, spend a token from this card. After the action that spends the last token is resolved, you descend to the gorund directly below you.",
@@ -60,7 +66,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "flight"
 	},
 	"blink out": {
 		"description": "Make a Spellcast Roll (12). On a success, spend a Hope to teleport to another point you can see within Far range. If any willing creatures are within Very Close range, spend an additional Hope for each creature to bring them with you.",
@@ -69,7 +76,8 @@
 		"recall": 1,
 		"level": 4,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "blink out"
 	},
 	"preservation blast": {
 		"description": "Make a Spellcast Roll against all targets within Melee range. Targets you succeed against are forced back to Far range and take d8+3 magic damage using your Spellcast trait.",
@@ -78,7 +86,8 @@
 		"recall": 2,
 		"level": 4,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "preservation blast"
 	},
 	"chain lightning": {
 		"description": "Mark 2 Stress to make a Spellcast Roll, unleashing lightning on all targets within Close range. Targets you succeed against must make a reaction roll with a Difficulty equal to the result of your Spellcast Roll. Targets who fail take 2d8+4 magic damage. Additional adversaries not already targeted by Chain Lightning and within Close range of previous targets who took damage must also make the reaction roll. Targets who fail take 2d8+4 magic damage. This chain continues until there are no more adversaries within range.",
@@ -87,7 +96,8 @@
 		"recall": 1,
 		"level": 5,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "chain lightning"
 	},
 	"premonition": {
 		"description": "You can channel arcane energy to have visions of the future. Once per long rest, immediately after the GM conveys the consequences of a roll you made, you can rescind the move and consequences like they never happened and make another move instead.",
@@ -96,7 +106,8 @@
 		"recall": 2,
 		"level": 5,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "premonition"
 	},
 	"rift walker": {
 		"description": "Make a Spellcast Roll (15). On a success, you place an arcane marking on the ground where you currently stand. The next time you successfully cast Rift Walker, a rift in space opens up, providing safe passage back to the exact spot where the marking was placed. This rift stays open until you choose to close it or you cast another spell.\nYou can drop the spell at any time to cast Rift Walker again and place the marking somewhere new.",
@@ -105,7 +116,8 @@
 		"recall": 2,
 		"level": 6,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "rift walker"
 	},
 	"telekinesis": {
 		"description": "Make a Spellcast Roll against a target within Far range. On a success, you can use your mind to move thme anywhere within Far range of their original position. You can throw the lifted target as an attack by making an additional Spellcast Roll against the second target you're trying to attack. On a success, deal d12+4 physical damage to the second target using your Proficiency. This spell then ends.",
@@ -114,7 +126,8 @@
 		"recall": 0,
 		"level": 6,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "telekinesis"
 	},
 	"arcana-touched": {
 		"description": "When 4 or more of the domain cards in your loadout are from the Arcana domain, gain the following benefits:\n * +1 bonus to your Spellcast Rolls\n * Once per rest, you can switch the results of your Hope and Fear Dice.",
@@ -123,7 +136,8 @@
 		"recall": 2,
 		"level": 7,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "arcana-touched"
 	},
 	"cloaking blast": {
 		"description": "When you make a successful Spellcast Roll to cast a different spell, you can spend a Hope to become Cloaked. Whiel Cloaked, you remain unseen if you are stationary when an adversary moves to where they would normally see you. When you move into or within an adversary's line of sight or make an attack, you are no longer Cloaked.",
@@ -132,7 +146,8 @@
 		"recall": 2,
 		"level": 7,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "cloaking blast"
 	},
 	"arcane reflection": {
 		"description": "When you would take magic damage, you can spend any number of Hope to roll that many d6s. If any roll a 6, the attack is reflected back to the caster, dealing the damage to them instead.",
@@ -141,7 +156,8 @@
 		"recall": 1,
 		"level": 8,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "arcane reflection"
 	},
 	"confusing aura": {
 		"description": "Make a Spellcast Roll (14). Once per long rest on a success, you create a layer of illusion over your body that makes it hard to tell exactly where you are. Mark any number of Stress to make that many additional layers. When an adversary makes an attack against you, roll a number of d6s equal to the number of layers currently active. If any roll a 5 or higher, one layer of the aura is destroyed and the attack fails. If all the results are 4 or lower, you take the damage and this spell ends.",
@@ -150,7 +166,8 @@
 		"recall": 2,
 		"level": 8,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "confusing aura"
 	},
 	"earthquake": {
 		"description": "Make a Spellcast Roll (16). Once per rest on a success, all targets within Very Far range who aren't flying must make a Reaction Roll (18). Targets who fail take 3d10+8 physical damage and are temporarily Vulnerable. Targets who succeed take half damage.\nAdditionally, when you succeed on the Spellcast Roll, all terrain within Very Far range becomes difficult to move through and structures within this range might sustain damage or crumble.",
@@ -159,7 +176,8 @@
 		"recall": 2,
 		"level": 9,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "earthquake"
 	},
 	"sensory projection": {
 		"description": "Once per rest, make a Spellcast Roll (15). On a success, drop into a vision that lets you clearly see and hear any place you have been before as though you are standing there in this moment. You can move freely in this vision and are not constrained by the physics or impediments of a physical body. This spell cannot be detected by mundane or magical means. You drop out of this vision upon taking damage or casting another spell.",
@@ -168,7 +186,8 @@
 		"recall": 0,
 		"level": 9,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "sensory projection"
 	},
 	"adjust reality": {
 		"description": "After you or a willing ally make any roll, you can spend 5 Hope to change the numberical result of that roll to a result of your choice instead. The result must be plausible within the range of the dice.",
@@ -177,7 +196,8 @@
 		"recall": 1,
 		"level": 10,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "adjust reality"
 	},
 	"falling sky": {
 		"description": "Make a Spellcast Roll against all adversaries within Far range. Mark any number of Stress to make shards of arcana rain down from above. Targets you succeed against take 1d20+2 magic damage for each Stress marked.",
@@ -186,7 +206,8 @@
 		"recall": 1,
 		"level": 10,
 		"domain": "arcana",
-		"type": "spell"
+		"type": "spell",
+		"name": "falling sky"
 	},
 	"get back up": {
 		"description": "When you take Severe damage, you can mark a Stress to reduce the severity by one threshold.",
@@ -195,7 +216,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "get back up"
 	},
 	"not good enough": {
 		"description": "When you roll your damage dice, you can reroll any 1s or 2s.",
@@ -204,7 +226,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "not good enough"
 	},
 	"whirlwind": {
 		"description": "Make an attack against a target within Very Close range. On a success, spend a Hope to use the attack against all other targets within Very Close range. All additional adversaries you succeed against with this ability take half damage.",
@@ -213,7 +236,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "whirlwind"
 	},
 	"a soldier's bond": {
 		"description": "Once per long rest, when you compliment someone or ask them about something they're good at,\nyou can both gain 3 Hope.",
@@ -222,7 +246,8 @@
 		"recall": 1,
 		"level": 2,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "a soldier's bond"
 	},
 	"reckless": {
 		"description": "Mark a Stress to gain advantage on an attack.",
@@ -231,7 +256,8 @@
 		"recall": 1,
 		"level": 2,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "reckless"
 	},
 	"scramble": {
 		"description": "Once per rest, when a creature within Melee range would deal damage to you, you can avoid the attack and safely move out of Melee range of the enemy.",
@@ -240,7 +266,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "scramble"
 	},
 	"versatile fighter": {
 		"description": "You can use a different character trait for an equipped weapon, rather than the trait the weapon calls for.\nWhen you deal damage, you can mark a Stress to use the maximum result of one of your damage dice instead of rolling it.",
@@ -249,7 +276,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "versatile fighter"
 	},
 	"deadly focus": {
 		"description": "Once per rest, you can apply all your focus toward a target of your choice. Until you attack another creature, you defeat the target, or the battle ends, gain a +1 bonus to your Proficiency.",
@@ -258,7 +286,8 @@
 		"recall": 2,
 		"level": 4,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "deadly focus"
 	},
 	"fortified armor": {
 		"description": "While you are wearing armor, gain a +2 bonus to your damage thresholds.",
@@ -267,7 +296,8 @@
 		"recall": 0,
 		"level": 4,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "fortified armor"
 	},
 	"champion's edge": {
 		"description": "When you critically succeed on an attack, you can spend up to 3 Hope and choose one of the following options for each Hope spent:\n\u25e6 You clear a Hit Point.\n\u25e6 You clear an Armor Slot.\n\u25e6 The target must mark an additional Hit Point.\nYou can't choose the same option more than once.",
@@ -276,7 +306,8 @@
 		"recall": 1,
 		"level": 5,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "champion's edge"
 	},
 	"vitality": {
 		"description": "When you choose this card, permanently gain two of the following benefits:\n\u25e6 One Stress slot\n\u25e6 One Hit Point slot\n\u25e6 +2 bonus to your damage thresholds\nThen place this card in your vault permanently.",
@@ -285,7 +316,8 @@
 		"recall": 0,
 		"level": 5,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "vitality"
 	},
 	"battle-hardened": {
 		"description": "Once per long rest when you would make a Death Move, you can spend a Hope to clear a Hit Point instead.",
@@ -294,7 +326,8 @@
 		"recall": 2,
 		"level": 6,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "battle-hardened"
 	},
 	"rage up": {
 		"description": "Before you make an attack, you can mark a Stress to gain a bonus to your damage roll equal to twice your Strength. You can Rage Up twice per attack.",
@@ -303,7 +336,8 @@
 		"recall": 1,
 		"level": 6,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "rage up"
 	},
 	"blade-touched": {
 		"description": "When 4 or more of the domain cards in your loadout are from the Blade domain, gain the following benefits:\n\u25e6 +2 bonus to your attack rolls\n\u25e6 +4 bonus to your Severe damage threshold",
@@ -312,7 +346,8 @@
 		"recall": 1,
 		"level": 7,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "blade-touched"
 	},
 	"glancing blow": {
 		"description": "When you fail an attack, you can mark a Stress to deal weapon damage using half your Proficiency.",
@@ -321,7 +356,8 @@
 		"recall": 1,
 		"level": 7,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "glancing blow"
 	},
 	"battle cry": {
 		"description": "Once per long rest, while you're charging into danger, you can muster a rousing call that inspires your allies. All allies who can hear you each clear a Stress and gain a Hope. Additionally, your allies gain advantage on attack rolls until you or an ally rolls a failure with Fear.",
@@ -330,7 +366,8 @@
 		"recall": 2,
 		"level": 8,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "battle cry"
 	},
 	"frenzy": {
 		"description": "Once per long rest, you can go into a Frenzy until there are no more adversaries within sight.\nWhile Frenzied, you can't use Armor Slots, and you gain a +10 bonus to your damage rolls and a +8 bonus to your Severe damage threshold.",
@@ -339,7 +376,8 @@
 		"recall": 3,
 		"level": 8,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "frenzy"
 	},
 	"gore and glory": {
 		"description": "When you critically succeed on a weapon attack, gain an additional Hope or clear an additional Stress. Additionally, when you deal enough damage to defeat an enemy, gain a Hope or clear a Stress.",
@@ -348,7 +386,8 @@
 		"recall": 2,
 		"level": 9,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "gore and glory"
 	},
 	"reaper's strike": {
 		"description": "Once per long rest, spend a Hope to make an attack roll. The GM tells you which targets within range it would succeed against. Choose one of these targets and force them to mark 5 Hit Points.",
@@ -357,7 +396,8 @@
 		"recall": 3,
 		"level": 9,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "reaper's strike"
 	},
 	"battle monster": {
 		"description": "When you make a successful attack against an adversary, you can mark 4 Stress to force the target to mark a number of Hit Points equal to the number of Hit Points you currently have marked instead of rolling for damage.",
@@ -366,7 +406,8 @@
 		"recall": 0,
 		"level": 10,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "battle monster"
 	},
 	"onslaught": {
 		"description": "When you successfully make an attack with your weapon, you never deal damage beneath a target's Major damage threshold (the target always marks a minimum of 2 Hit Points). Additionally, when a creature within your weapon's range deals damage to an ally with an attack that doesn't include you, you can mark a Stress to force them to make a Reaction Roll (15). On a failure, the target must mark a Hit Point.",
@@ -375,7 +416,8 @@
 		"recall": 3,
 		"level": 10,
 		"domain": "blade",
-		"type": "ability"
+		"type": "ability",
+		"name": "onslaught"
 	},
 	"deft maneuvers": {
 		"description": "Once per rest, mark a Stress to sprint anywhere within Far range without making an Agility Roll to get there.\nIf you end this movement within Melee range of an adversary and immediately make an attack against them, gain a +1 bonus to the attack roll.",
@@ -384,7 +426,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "deft maneuvers"
 	},
 	"i see it coming": {
 		"description": "When you're targeted by an attack made from beyond Melee range, you can mark a Stress to roll a d4 and gain a bonus to your Evasion equal to the result against the attack.",
@@ -393,7 +436,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "i see it coming"
 	},
 	"untouchable": {
 		"description": "Gain a bonus to your Evasion equal to half your Agility.",
@@ -402,7 +446,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "untouchable"
 	},
 	"ferocity": {
 		"description": "When you cause an adversary to mark 1 or more Hit Points, you can spend 2 Hope to increase your Evasion by the number of Hit Points they marked. This bonus lasts until after the next attack made against you.",
@@ -411,7 +456,8 @@
 		"recall": 2,
 		"level": 2,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "ferocity"
 	},
 	"strategic approach": {
 		"description": "After a long rest, place a number of tokens equal to your Knowledge on this card (minimum 1). The first time you move within Close range of an adversary and make an attack against them, you can spend one token to choose one of the following options:\n\u25e6 You make the attack with advantage.\n\u25e6 You clear a Stress on an ally within Melee range of the adversary.\n\u25e6 You add a d8 to your damage roll.\nWhen you take a long rest, clear all unspent tokens.",
@@ -420,7 +466,8 @@
 		"recall": 1,
 		"level": 2,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "strategic approach"
 	},
 	"brace": {
 		"description": "When you mark an Armor Slot to reduce incoming damage, you can mark a Stress to mark an additional Armor Slot.",
@@ -429,7 +476,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "brace"
 	},
 	"tactician": {
 		"description": "When you Help an Ally, they can spend a Hope to add one of your Experiences to their roll alongside your advantage die. When making a Tag Team Roll, you can roll a d20 as your Hope Die.",
@@ -438,7 +486,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "tactician"
 	},
 	"boost": {
 		"description": "Mark a Stress to boost off a willing ally within Close range, fling yourself into the air, and perform an aerial attack against a target within Far range. You have advantage on the attack, add a d10 to the damage roll, and end your move within Melee range of the target.",
@@ -447,7 +496,8 @@
 		"recall": 1,
 		"level": 4,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "boost"
 	},
 	"redirect": {
 		"description": "When an attack made against you from beyond Melee range fails, roll a number of d6s equal to your Proficiency. If any roll a 6, you can mark a Stress to redirect the attack to damage an adversary within Very Close range instead.",
@@ -456,7 +506,8 @@
 		"recall": 1,
 		"level": 4,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "redirect"
 	},
 	"know thy enemy": {
 		"description": "When observing a creature, you can make an Instinct Roll against them. On a success, spend a Hope and ask the GM for one set of information about the target from the following options:\n\u25e6 Their unmarked Hit Points and Stress.\n\u25e6 Their Difficulty and damage thresholds.\n\u25e6 Their tactics and standard attack damage dice.\n\u25e6 Their features and Experiences.\nAdditionally on a success, you can mark a Stress to remove a Fear from the GM's Fear Pool.",
@@ -465,7 +516,8 @@
 		"recall": 1,
 		"level": 5,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "know thy enemy"
 	},
 	"signature move": {
 		"description": "Name and describe your signature combat move. Once per rest, when you perform this signature move as part of an action you're taking, you can roll a d20 as your Hope Die. On a success, clear a Stress.",
@@ -474,7 +526,8 @@
 		"recall": 1,
 		"level": 5,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "signature move"
 	},
 	"rapid riposte": {
 		"description": "When an attack made against you from within Melee range fails, you can mark a Stress and seize the opportunity to deal the weapon damage of one of your active weapons to the attacker.",
@@ -483,7 +536,8 @@
 		"recall": 0,
 		"level": 6,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "rapid riposte"
 	},
 	"recovery": {
 		"description": "During a short rest, you can choose a long rest downtime move instead. You can spend a Hope to let an ally do the same.",
@@ -492,7 +546,8 @@
 		"recall": 1,
 		"level": 6,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "recovery"
 	},
 	"bone-touched": {
 		"description": "When 4 or more of the domain cards in your loadout are from the Bone domain, gain the following benefits:\n\u25e6 +1 bonus to Agility\n-Once per rest, you can spend 3 Hope to cause an attack that succeeded against you to fail instead.",
@@ -501,7 +556,8 @@
 		"recall": 2,
 		"level": 7,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "bone-touched"
 	},
 	"cruel precision": {
 		"description": "When you make a successful attack with a weapon, gain a bonus to your damage roll equal to either your Finesse or Agility",
@@ -510,7 +566,8 @@
 		"recall": 1,
 		"level": 7,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "cruel precision"
 	},
 	"breaking blow": {
 		"description": "When you make a successful attack, you can mark a Stress to make the next successful attack against that same target deal an extra 2d12 damage.",
@@ -519,7 +576,8 @@
 		"recall": 3,
 		"level": 8,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "breaking blow"
 	},
 	"wrangle": {
 		"description": "Make an Agility Roll against all targets within Close range. Spend a Hope to move targets you succeed against, and any willing allies within Close range, to another point within Close range.",
@@ -528,7 +586,8 @@
 		"recall": 1,
 		"level": 8,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "wrangle"
 	},
 	"on the brink": {
 		"description": "When you have 2 or fewer Hit Points unmarked, you don't take Minor damage.",
@@ -537,7 +596,8 @@
 		"recall": 1,
 		"level": 9,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "on the brink"
 	},
 	"splintering strike": {
 		"description": "Spend a Hope and make an attack against all adversaries within your weapon's range. Once per long rest, on a success against any targets, add up the damage dealt, then redistribute that damage however you wish between the targets you succeeded against. When you deal damage to a target, roll an additional damage die and add its result to the damage you deal to that target.",
@@ -546,7 +606,8 @@
 		"recall": 3,
 		"level": 9,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "splintering strike"
 	},
 	"deathrun": {
 		"description": "Spend 3 Hope to run a straight path through the battlefield\nto a point within Far range, making an attack against all adversaries within your weapon's range along that path. Choose the order in which you deal damage to the targets you succeeded against. For the first, roll your weapon damage with a +1 bonus to your Proficiency. Then remove a die from your damage roll and deal the remaining damage to the next target. Continue to remove a die for each subsequent target until you have no more damage dice or adversaries.\nYou can't target the same adversary more than once per attack",
@@ -555,7 +616,8 @@
 		"recall": 1,
 		"level": 10,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "deathrun"
 	},
 	"swift step": {
 		"description": "When an attack made against you fails, clear a Stress. If you can't clear a Stress, gain a Hope.",
@@ -564,7 +626,8 @@
 		"recall": 2,
 		"level": 10,
 		"domain": "bone",
-		"type": "ability"
+		"type": "ability",
+		"name": "swift step"
 	},
 	"book of ava": {
 		"description": "Power Push: Make a Spellcast Roll against a target within Melee range.\nOn a success, they're knocked back to Far range and take d10+2 magic damage using your Proficiency.\nTava's Armor: Spend a Hope to give a target you can touch a +1 bonus to their Armor Score until their next rest or you cast Tava's Armor again.\nIce Spike: Make a Spellcast Roll (12) to summon a large ice spike within Far range. If you use it as a weapon, make the Spellcast Roll against the target's Difficulty instead. On a success, deal d6 physical damage using your Proficiency.",
@@ -573,7 +636,8 @@
 		"recall": 2,
 		"level": 1,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of ava"
 	},
 	"book of illiat": {
 		"description": "Slumber: Make a Spellcast Roll against a target within Very Close range. On a success, they're Asleep until they take damage or the GM spends a Fear on their turn to clear this condition.\nArcane Barrage: Once per rest, spend any number of Hope and shoot magical projectiles that strike a target of your choice within Close range. Roll a number of d6s equal to the Hope spent and deal that much magic damage to the target. Telepathy: Spend a Hope to open a line of mental communication with one target you can see. This connection lasts until your next rest or you cast Telepathy again.",
@@ -582,7 +646,8 @@
 		"recall": 2,
 		"level": 1,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of illiat"
 	},
 	"book of tyfar": {
 		"description": "Wild Flame: Make a Spellcast Roll against up to three adversaries within Melee range. Targets you succeed against take 2d6 magic damage and must mark a Stress as flames erupt from your hand.\nMagic Hand: You conjure a magical hand with the same size and strength as your own within Far range.\nMysterious Mist: Make a Spellcast Roll (13) to cast a temporary thick fog that gathers in a stationary area within Very Close range. The fog heavily obscures this area and everything in it.",
@@ -591,7 +656,8 @@
 		"recall": 2,
 		"level": 1,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of tyfar"
 	},
 	"book of sitil": {
 		"description": "Adjust Appearance: You magically shift your appearance and clothing to avoid recognition.\nParallela: Spend 2 Hope to cast this spell on yourself or an ally within Close range. The next time the target makes an attack, they can hit an additional target within range that their attack roll would succeed against. You can only hold this spell on one creature at a time.\nIllusion: Make a Spellcast Roll (14).\nOn a success, create a temporary visual illusion no larger than you within Close range that lasts for as long as you look at it. It holds up to scrutiny until an observer is within Melee range.",
@@ -600,7 +666,8 @@
 		"recall": 2,
 		"level": 2,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of sitil"
 	},
 	"book of vagras": {
 		"description": "Runic Lock: Make a Spellcast Roll (15) on an object you're touching that can close (such as a lock, chest, or box). Once per rest on a success, you can lock the object so it can only be opened by creatures of your choice. Someone with access to magic and an hour of time to study the spell can break it. Arcane Door: When you have no adversaries within Melee range, make a Spellcast Roll (13). On a success, spend a Hope to create a portal from where you are to a point within Far range you can see. It closes once a creature has passed through it.\nReveal: Make a Spellcast Roll. If there is anything magically hidden within Close range, it is revealed.",
@@ -609,7 +676,8 @@
 		"recall": 2,
 		"level": 2,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of vagras"
 	},
 	"book of korvax": {
 		"description": "Levitation: Make a Spellcast Roll to temporarily lift a target you can see up into the air and move them within Close range of their original position.\nRecant: Spend a Hope to force a target within Melee range to make a Reaction Roll (15). On a failure, they forget the last minute of your conversation.\nRune Circle: Mark a Stress to create a temporary magical circle on the ground where you stand. All adversaries within Melee range, or who enter Melee range, take 2d12+4 magic damage and are knocked back to Very Close range.",
@@ -618,7 +686,8 @@
 		"recall": 2,
 		"level": 3,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of korvax"
 	},
 	"book of norai": {
 		"description": "Mystic Tether: Make a Spellcast Roll against a target within Far range. On a success, they're temporarily Restrained and must mark a Stress. If you target a flying creature, this spell grounds and temporarily Restrains them.\nFireball: Make a Spellcast Roll against a target within Very Far range. On a success, hurl a sphere of fire toward them that explodes on impact. The target and all creatures within Very Close range of them must make a Reaction Roll (13). Targets who fail take d20+5 magic damage using your Proficiency. Targets who succeed take half damage.",
@@ -627,7 +696,8 @@
 		"recall": 2,
 		"level": 3,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of norai"
 	},
 	"book of exota": {
 		"description": "Repudiate: You can interrupt a magical effect taking place. Make a reaction roll using your Spellcast trait. Once per rest on a success, the effect stops and any consequences are avoided. Create Construct: Spend a Hope to choose a group of objects around you and create an animated construct from them that obeys basic commands. Make a Spellcast Roll to command them to take action. When necessary, they share your Evasion and traits and their attacks deal 2d10+3 physical damage. You can only maintain one construct at a time, and they fall apart when they take any amount of damage.",
@@ -636,7 +706,8 @@
 		"recall": 3,
 		"level": 4,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of exota"
 	},
 	"book of grynn": {
 		"description": "Arcane Deflection: Once per long rest, spend a Hope to negate the damage of an attack targeting you or an ally within Very Close range.\nTime Lock: Target an object within Far range. That object stops in time and space exactly where it is until your next rest. If a creature tries to move it, make a Spellcast Roll against them to maintain this spell.\nWall of Flame: Make a Spellcast Roll (15). On a success, create a a wall of magical flame between two points within Far range. All creatures in its path must choose a side to be on, and anything that subsequently passes through the wall takes 4d10+3 magic damage.",
@@ -645,7 +716,8 @@
 		"recall": 2,
 		"level": 4,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of grynn"
 	},
 	"manifest wall": {
 		"description": "Make a Spellcast Roll (15). Once per rest on a success, spend a Hope to create a temporary magical wall between two points within Far range. It can be up to 50 feet high and form at any angle. Creatures or objects in its path are shunted to a side of your choice. The wall stays up until your next rest or you cast Manifest Wall again.",
@@ -654,7 +726,8 @@
 		"recall": 2,
 		"level": 5,
 		"domain": "codex",
-		"type": "spell"
+		"type": "spell",
+		"name": "manifest wall"
 	},
 	"teleport": {
 		"description": "Once per long rest, you can instantly teleport yourself and any number of willing targets within Close range to a place you've been before. Choose one of the following options, then make a Spellcast Roll (16):\n\u25e6 If you know the place very well, gain a +3 bonus.\n\u25e6 If you\u2019ve visited the place frequently, gain a +1 bonus.\n\u25e6 If you\u2019ve visited the place infrequently, gain no modifier. \u25e6 If you've only been there once, gain a -2 penalty.\nOn a success, you appear where you were intending to go. On a failure, you appear off course, with the range of failure determining how far off course.",
@@ -663,7 +736,8 @@
 		"recall": 2,
 		"level": 5,
 		"domain": "codex",
-		"type": "spell"
+		"type": "spell",
+		"name": "teleport"
 	},
 	"banish": {
 		"description": "Make a Spellcast Roll against a target within Close range. On a success, roll a number of d20s equal to your Spellcast trait. The target must make a reaction roll with a Difficulty equal\nto your highest result. On a success, the target must mark a Stress but isn't banished. Once per rest on a failure, they are banished from this realm.\nWhen the PCs roll with Fear, the Difficulty gains a -1 penalty and the target makes another reaction roll. On a success, they return from banishment.",
@@ -672,7 +746,8 @@
 		"recall": 0,
 		"level": 6,
 		"domain": "codex",
-		"type": "spell"
+		"type": "spell",
+		"name": "banish"
 	},
 	"sigil of retribution": {
 		"description": "Mark an adversary within Close range with a sigil of retribution. The GM gains a Fear. When the marked adversary deals damage to you or your allies, place a d8 on this card.\nYou can hold a number of d8s equal to your level. When you successfully attack the marked adversary, roll the dice on this card and add the total to your damage roll, then clear the dice. This effect ends when the marked adversary is defeated or you cast Sigil of Retribution again.",
@@ -681,7 +756,8 @@
 		"recall": 2,
 		"level": 6,
 		"domain": "codex",
-		"type": "spell"
+		"type": "spell",
+		"name": "sigil of retribution"
 	},
 	"book of homet": {
 		"description": "Pass Through: Make a Spellcast Roll (13). Once per rest on a success, you and all creatures touching you can pass through a wall or door within Close range. The effect ends once everyone is on the other side.\nPlane Gate: Make a Spellcast Roll (14). Once per long rest on a success, open a gateway to a location in another dimension or plane of existence you've been to before. This gateway lasts until your next rest.",
@@ -690,7 +766,8 @@
 		"recall": 0,
 		"level": 7,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of homet"
 	},
 	"codex-touched": {
 		"description": "When 4 or more of the domain cards in your loadout are from the Codex domain, gain the following benefits:\n\u25e6 You can mark a Stress to add your Proficiency to a Spellcast Roll.\n\u25e6 Once per rest, replace this card with any card from your vault without paying its Recall Cost.",
@@ -699,7 +776,8 @@
 		"recall": 2,
 		"level": 7,
 		"domain": "codex",
-		"type": "ability"
+		"type": "ability",
+		"name": "codex-touched"
 	},
 	"book of vyola": {
 		"description": "Memory Delve: Make a Spellcast Roll against a target within Far range. On a success, peer into the target's mind and ask the GM a question. The GM describes any memories the target has pertaining to the answer.\nShared Clarity: Once per long rest, spend a Hope to choose two willing creatures. When one of them would mark Stress, they can choose between the two of them who marks it. This spell lasts until their next rest.",
@@ -708,7 +786,8 @@
 		"recall": 2,
 		"level": 8,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of vyola"
 	},
 	"safe haven": {
 		"description": "When you have a few minutes of calm to focus, you can spend 2 Hope to summon your Safe Haven, a large interdimensional home where you and your allies can take shelter. When you do, a magical door appears somewhere within Close range. Only creatures of your choice can enter. Once inside, you can make the entrance invisible. You and anyone else inside can always exit. Once you leave, the doorway must be summoned again. When you take a rest within your own Safe Haven, you can choose an additional downtime move.",
@@ -717,7 +796,8 @@
 		"recall": 3,
 		"level": 8,
 		"domain": "codex",
-		"type": "spell"
+		"type": "spell",
+		"name": "safe haven"
 	},
 	"book of ronin": {
 		"description": "Transform: Make a Spellcast Roll (15). On a success, transform into an inanimate object no larger than twice your normal size. You can remain in this shape until you take damage.\nEternal Enervation: Once per long rest, make a Spellcast Roll against a target within Close range. On a success, they become permanently Vulnerable. They can't clear this condition by any means.",
@@ -726,7 +806,8 @@
 		"recall": 4,
 		"level": 9,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of ronin"
 	},
 	"disintegration wave": {
 		"description": "Make a Spellcast Roll (18). Once per long rest on a success, the GM tells you which adversaries within Far range have a Difficulty of 18 or lower. Mark a Stress for each one you wish to hit with this spell. They are killed and can't come back to life by any means.",
@@ -735,7 +816,8 @@
 		"recall": 4,
 		"level": 9,
 		"domain": "codex",
-		"type": "spell"
+		"type": "spell",
+		"name": "disintegration wave"
 	},
 	"book of yarrow": {
 		"description": "Timejammer: Make a Spellcast Roll (18). On a success, time temporarily slows to a halt for everyone within Far range except for you. It resumes the next time you make an action roll that targets another creature.\nMagic Immunity: Spend 5 Hope to become immune to magic damage until your next rest.",
@@ -744,7 +826,8 @@
 		"recall": 2,
 		"level": 10,
 		"domain": "codex",
-		"type": "grimoire"
+		"type": "grimoire",
+		"name": "book of yarrow"
 	},
 	"transcendent union": {
 		"description": "Once per long rest, spend 5 Hope to cast this spell on two or more willing creatures. Until your next rest, when a creature connected by this union would mark Stress or Hit Points, the connected creatures can choose who marks it.",
@@ -753,7 +836,8 @@
 		"recall": 1,
 		"level": 10,
 		"domain": "codex",
-		"type": "spell"
+		"type": "spell",
+		"name": "transcendent union"
 	},
 	"deft deceiver": {
 		"description": "Spend a Hope to gain advantage on a roll to deceive or trick someone into believing a lie you tell them.",
@@ -762,7 +846,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "grace",
-		"type": "ability"
+		"type": "ability",
+		"name": "deft deceiver"
 	},
 	"enrapture": {
 		"description": "Make a Spellcast Roll against a target within Close range.\nOn a success, they become temporarily Enraptured. While Enraptured, a target's attention is fixed on you, narrowing\ntheir field of view and drowning out any sound but your voice. Once per rest on a success, you can mark a Stress to force the Enraptured target to mark a Stress as well.",
@@ -771,7 +856,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "grace",
-		"type": "spell"
+		"type": "spell",
+		"name": "enrapture"
 	},
 	"inspirational words": {
 		"description": "Your speech is imbued with power. After a long rest, place a number of tokens on this card equal to your Presence. When you speak with an ally, you can spend a token from this card to give them one benefit from the following options:\n\u25e6 Your ally clears a Stress.\n\u25e6 Your ally clears a Hit Point.\n\u25e6 Your ally gains a Hope.\nWhen you take a long rest, clear all unspent tokens.",
@@ -780,7 +866,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "grace",
-		"type": "ability"
+		"type": "ability",
+		"name": "inspirational words"
 	},
 	"tell no lies": {
 		"description": "Make a Spellcast Roll against a target within Very Close range. On a success, they can't lie to you while they remain within Close range, but they are not compelled to speak. If you ask them a question and they refuse to answer, they must mark a Stress and the effect ends. The target is typically unaware this spell has been cast on them until it causes them to utter the truth.",
@@ -789,7 +876,8 @@
 		"recall": 1,
 		"level": 2,
 		"domain": "grace",
-		"type": "spell"
+		"type": "spell",
+		"name": "tell no lies"
 	},
 	"troublemaker": {
 		"description": "When you taunt or provoke a target within Far range, make a Presence Roll against them. Once per rest on a success, roll a number of d4s equal to your Proficiency. The target must mark Stress equal to the highest result rolled.",
@@ -798,7 +886,8 @@
 		"recall": 2,
 		"level": 2,
 		"domain": "grace",
-		"type": "ability"
+		"type": "ability",
+		"name": "troublemaker"
 	},
 	"hypnotic shimmer": {
 		"description": "Make a Spellcast Roll against all adversaries in front of you within Close range. Once per rest on a success, create an illusion of flashing colors and lights that temporarily Stuns targets you succeed against and forces them to mark a Stress. While Stunned, they can't use reactions and can't take any other actions until they clear this condition.",
@@ -807,7 +896,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "grace",
-		"type": "spell"
+		"type": "spell",
+		"name": "hypnotic shimmer"
 	},
 	"invisibility": {
 		"description": "Make a Spellcast Roll (10). On a success, mark a Stress and choose yourself or an ally within Melee range to become Invisible. An Invisible creature can't be seen except through magical means and attack rolls against them are made with disadvantage. Place a number of tokens on this card equal to your Spellcast trait. When the Invisible creature takes an action, spend a token from this card. After the action that spends the last token is resolved, the effect ends.\nYou can only hold Invisibility on one creature at a time.",
@@ -816,7 +906,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "grace",
-		"type": "spell"
+		"type": "spell",
+		"name": "invisibility"
 	},
 	"soothing speech": {
 		"description": "During a short rest, when you take the time to comfort another character while using the Tend to Wounds downtime move on them, clear an additional Hit Point on that character. When you do, you also clear 2 Hit Points.",
@@ -825,7 +916,8 @@
 		"recall": 1,
 		"level": 4,
 		"domain": "grace",
-		"type": "ability"
+		"type": "ability",
+		"name": "soothing speech"
 	},
 	"through your eyes": {
 		"description": "Choose a target within Very Far range. You can see through their eyes and hear through their ears. You can transition between using your own senses or the target's freely until you cast another spell or until your next rest.",
@@ -834,7 +926,8 @@
 		"recall": 1,
 		"level": 4,
 		"domain": "grace",
-		"type": "spell"
+		"type": "spell",
+		"name": "through your eyes"
 	},
 	"thought delver": {
 		"description": "You can peek into the minds of others. Spend a Hope to read the vague surface thoughts of a target within Far range. Make a Spellcast Roll against the target to delve for deeper, more hidden thoughts.\nOn a roll with Fear, the target might, at the GM's discretion, become aware that you're reading their thoughts.",
@@ -843,7 +936,8 @@
 		"recall": 2,
 		"level": 5,
 		"domain": "grace",
-		"type": "spell"
+		"type": "spell",
+		"name": "thought delver"
 	},
 	"words of discord": {
 		"description": "Whisper words of discord to an adversary within Melee range and make a Spellcast Roll (13). On a success, the target must mark a Stress and make an attack against another adversary instead of against you or your allies.\nOnce this attack is over, the target realizes what happened. The next time you cast Words of Discord on them, gain a -5 penalty to the Spellcast Roll.",
@@ -852,7 +946,8 @@
 		"recall": 1,
 		"level": 5,
 		"domain": "grace",
-		"type": "spell"
+		"type": "spell",
+		"name": "words of discord"
 	},
 	"never upstaged": {
 		"description": "When you mark 1 or more Hit Points from an attack, you\ncan mark a Stress to place a number of tokens equal to the number of Hit Points you marked on this card. On your next successful attack, gain a +5 bonus to your damage roll for each token on this card, then clear all tokens.",
@@ -861,7 +956,8 @@
 		"recall": 2,
 		"level": 6,
 		"domain": "grace",
-		"type": "ability"
+		"type": "ability",
+		"name": "never upstaged"
 	},
 	"share the burden": {
 		"description": "Once per rest, take on the Stress from a willing creature within Melee range. The target describes what intimate knowledge or emotions telepathically leak from their mind in this moment between you. Transfer any number of their marked Stress to you, then gain a Hope for each Stress transferred.",
@@ -870,7 +966,8 @@
 		"recall": 0,
 		"level": 6,
 		"domain": "grace",
-		"type": "spell"
+		"type": "spell",
+		"name": "share the burden"
 	},
 	"endless charisma": {
 		"description": "After you make an action roll to persuade, lie, or garner favor, you can spend a Hope to reroll the Hope or\nFear Die.",
@@ -879,7 +976,8 @@
 		"recall": 1,
 		"level": 7,
 		"domain": "grace",
-		"type": "ability"
+		"type": "ability",
+		"name": "endless charisma"
 	},
 	"grace-touched": {
 		"description": "When 4 or more of the domain cards in your loadout are from the Grace domain, gain the following benefits:\n\u25e6 You can mark an Armor Slot instead of marking a Stress.\n\u25e6 When you would force a target to mark a number of Hit Points, you can choose instead to force them to mark that number of Stress.",
@@ -888,7 +986,8 @@
 		"recall": 2,
 		"level": 7,
 		"domain": "grace",
-		"type": "ability"
+		"type": "ability",
+		"name": "grace-touched"
 	},
 	"astral projection": {
 		"description": "Once per long rest, mark a Stress to create a projected copy of yourself that can appear anywhere you've been before.\nYou can see and hear through the projection as though it were you and affect the world as though you were there. A creature investigating the projection can tell it's of magical origin. This effect lasts until your next rest or your projection takes any damage.",
@@ -897,7 +996,8 @@
 		"recall": 0,
 		"level": 8,
 		"domain": "grace",
-		"type": "spell"
+		"type": "spell",
+		"name": "astral projection"
 	},
 	"mass enrapture": {
 		"description": "Make a Spellcast Roll against all targets within Far range. Targets you succeed against become temporarily Enraptured. While Enraptured, a target's attention is fixed on you, narrowing their field of view and drowning out any sound but your voice. Mark a Stress to force all Enraptured targets to mark a Stress, ending this spell.",
@@ -906,7 +1006,8 @@
 		"recall": 3,
 		"level": 8,
 		"domain": "grace",
-		"type": "spell"
+		"type": "spell",
+		"name": "mass enrapture"
 	},
 	"copycat": {
 		"description": "Once per long rest, this card can mimic the features of another domain card of level 8 or lower in another player's loadout. Spend Hope equal to half the card's level to gain access to the feature. It lasts until your next rest or they place the card in their vault.",
@@ -915,7 +1016,8 @@
 		"recall": 3,
 		"level": 9,
 		"domain": "grace",
-		"type": "spell"
+		"type": "spell",
+		"name": "copycat"
 	},
 	"master of the craft": {
 		"description": "Gain a permanent +2 bonus to two of your Experiences or a permanent +3 bonus to one of your Experiences. Then place this card in your vault permanently.",
@@ -924,7 +1026,8 @@
 		"recall": 0,
 		"level": 9,
 		"domain": "grace",
-		"type": "ability"
+		"type": "ability",
+		"name": "master of the craft"
 	},
 	"encore": {
 		"description": "When an ally within Close range deals damage to an adversary, you can make a Spellcast Roll against that same target. On a success, you deal the same damage to the target that your ally dealt. If your Spellcast Roll succeeds with Fear, place this card in your vault.",
@@ -933,7 +1036,8 @@
 		"recall": 1,
 		"level": 10,
 		"domain": "grace",
-		"type": "spell"
+		"type": "spell",
+		"name": "encore"
 	},
 	"notorious": {
 		"description": "People know who you are and what you've done, and they treat you differently because of it. When you leverage your notoriety to get what you want, you can mark a Stress before you roll to gain a +10 bonus to the result. Your food and drinks are always free wherever you go, and everything else you buy is reduced in price by one bag of gold (to a minimum of one handful). This card doesn't count against your loadout's domain card maximum of 5 and can't be placed in\nyour vault.",
@@ -942,7 +1046,8 @@
 		"recall": 0,
 		"level": 10,
 		"domain": "grace",
-		"type": "ability"
+		"type": "ability",
+		"name": "notorious"
 	},
 	"pick and pull": {
 		"description": "You have advantage on action rolls to pick nonmagical locks, disarm nonmagical traps, or steal items from a target (either through stealth or by force).",
@@ -951,7 +1056,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "midnight",
-		"type": "ability"
+		"type": "ability",
+		"name": "pick and pull"
 	},
 	"rain of blades": {
 		"description": "Spend a Hope to make a Spellcast Roll and conjure throwing blades that strike out at all targets within Very Close range. Targets you succeed against take d8+2 magic damage using your Proficiency.\nIf a target you hit is Vulnerable, they take an extra 1d8 damage.",
@@ -960,7 +1066,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "rain of blades"
 	},
 	"uncanny disguise": {
 		"description": "When you have a few minutes to prepare, you can mark a Stress to don the facade of any humanoid you can picture clearly in your mind. While disguised, you have advantage on Presence Rolls to avoid scrutiny.\nPlace a number of tokens equal to your Spellcast trait on this card. When you take an action while disguised, spend a token from this card. After the action that spends the last token is resolved, the disguise drops.",
@@ -969,7 +1076,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "uncanny disguise"
 	},
 	"midnight spirit": {
 		"description": "Spend a Hope to summon a humanoid-sized spirit that can move or carry things for you until your next rest.\nYou can also send it to attack an adversary. When you do, make a Spellcast Roll against a target within Very Far range. On a success, the spirit moves into Melee range with that target. Roll a number of d6s equal to your Spellcast trait and deal that much magic damage to the target. The spirit then dissipates. You can only have one spirit at a time.",
@@ -978,7 +1086,8 @@
 		"recall": 1,
 		"level": 2,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "midnight spirit"
 	},
 	"shadowbind": {
 		"description": "Make a Spellcast Roll against all adversaries within Very Close range. Targets you succeed against are temporarily Restrained as their shadow binds them in place.",
@@ -987,7 +1096,8 @@
 		"recall": 0,
 		"level": 2,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "shadowbind"
 	},
 	"chokehold": {
 		"description": "When you position yourself behind a creature who's about your size, you can mark a Stress to pull them into a chokehold, making them temporarily Vulnerable.\nWhen a creature attacks a target who is Vulnerable in this way, they deal an extra 2d6 damage.",
@@ -996,7 +1106,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "midnight",
-		"type": "ability"
+		"type": "ability",
+		"name": "chokehold"
 	},
 	"veil of night": {
 		"description": "Make a Spellcast Roll (13). On a success, you can create a temporary curtain of darkness between two points within\nFar range. Only you can see through this darkness. You're considered Hidden to adversaries on the other side of the veil, and you have advantage on attacks you make through the darkness. The veil remains until you cast another spell.",
@@ -1005,7 +1116,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "veil of night"
 	},
 	"stealth expertise": {
 		"description": "When you roll with Fear while attempting to move unnoticed through a dangerous area, you can mark a Stress to roll with Hope instead.\nIf an ally within Close range is also attempting to move unnoticed and rolls with Fear, you can mark a Stress to change their result to a roll with Hope.",
@@ -1014,7 +1126,8 @@
 		"recall": 0,
 		"level": 4,
 		"domain": "midnight",
-		"type": "ability"
+		"type": "ability",
+		"name": "stealth expertise"
 	},
 	"glyph of nightfall": {
 		"description": "Make a Spellcast Roll against a target within Very Close range. On a success, spend a Hope to conjure a dark glyph upon their body that exposes their weak points, temporarily reducing\nthe target's Difficulty by a value equal to your Knowledge (minimum 1).",
@@ -1023,7 +1136,8 @@
 		"recall": 1,
 		"level": 4,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "glyph of nightfall"
 	},
 	"hush": {
 		"description": "Make a Spellcast Roll against a target within Close range. On a success, spend a Hope to conjure suppressive magic around the target that encompasses everything within Very Close range of them and follows them as they move.\nThe target and anything within the area is Silenced until the GM spends a Fear on their turn to clear this condition, you cast Hush again, or you take Major damage. While Silenced, they can't make noise and can't cast spells.",
@@ -1032,7 +1146,8 @@
 		"recall": 1,
 		"level": 5,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "hush"
 	},
 	"phantom retreat": {
 		"description": "Spend a Hope to activate Phantom Retreat where you're currently standing. Spend another Hope at any time before your next rest to disappear from where you are and reappear where you were standing when you activated Phantom Retreat. This spell ends after you reappear.",
@@ -1041,7 +1156,8 @@
 		"recall": 2,
 		"level": 5,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "phantom retreat"
 	},
 	"dark whispers": {
 		"description": "You can speak into the mind of any person with whom you've made physical contact. Once you've opened a channel with them, they can speak back into your mind. Additionally, you can mark a Stress to make a Spellcast Roll against them. On a success, you can ask the GM one of the following questions and receive an answer:\n\u25e6 Where are they?\n\u25e6 What are they doing?\n\u25e6 What are they afraid of?\n\u25e6 What do they cherish most in the world?",
@@ -1050,7 +1166,8 @@
 		"recall": 0,
 		"level": 6,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "dark whispers"
 	},
 	"mass disguise": {
 		"description": "When you have a few minutes of silence to focus, you can mark a Stress to change the appearance of all willing creatures within Close range. Their new forms must share a general body structure and size, and can be somebody or something you've seen before or entirely fabricated. A disguised creature has advantage on Presence Rolls to avoid scrutiny.\nActivate a Countdown (8). It ticks down as a consequence the GM chooses. When it triggers, the disguise drops.",
@@ -1059,7 +1176,8 @@
 		"recall": 0,
 		"level": 6,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "mass disguise"
 	},
 	"midnight-touched": {
 		"description": "When 4 or more of the domain cards in your loadout are from the Midnight domain, gain the following benefits:\n\u25e6 Once per rest, when you have 0 Hope and the GM would gain a Fear, you can gain a Hope instead.\n\u25e6 When you make a successful attack, you can mark a Stress to add the result of your Fear Die to your damage roll.",
@@ -1068,7 +1186,8 @@
 		"recall": 2,
 		"level": 7,
 		"domain": "midnight",
-		"type": "ability"
+		"type": "ability",
+		"name": "midnight-touched"
 	},
 	"vanishing dodge": {
 		"description": "When an attack made against you that would deal physical damage fails, you can spend a Hope to envelop yourself in shadow, becoming Hidden and teleporting to a point within Close range of the attacker. You remain Hidden until the next time you make an action roll.",
@@ -1077,7 +1196,8 @@
 		"recall": 1,
 		"level": 7,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "vanishing dodge"
 	},
 	"shadowhunter": {
 		"description": "Your prowess is enhanced under the cover of shadow. While you're shrouded in low light or darkness, you gain a +1 bonus to your Evasion and make attack rolls with advantage.",
@@ -1086,7 +1206,8 @@
 		"recall": 2,
 		"level": 8,
 		"domain": "midnight",
-		"type": "ability"
+		"type": "ability",
+		"name": "shadowhunter"
 	},
 	"spellcharge": {
 		"description": "When you take magic damage, place tokens equal to the number of Hit Points you marked on this card. You can store a number of tokens equal to your Spellcast trait.\nWhen you make a successful attack against a target, you can spend any number of tokens to add a d6 for each token spent to your damage roll.",
@@ -1095,7 +1216,8 @@
 		"recall": 1,
 		"level": 8,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "spellcharge"
 	},
 	"night terror": {
 		"description": "Once per long rest, choose any targets within Very Close range to perceive you as a nightmarish horror. The targets must succeed on a Reaction Roll (16) or become temporarily Horrified. While Horrified, they're Vulnerable. Steal a number of Fear from the GM equal to the number of targets that are Horrified (up to the number of Fear in the GM's pool). Roll a number of d6s equal to the number of stolen Fear and deal the total damage to each Horrified target. Discard the stolen Fear.",
@@ -1104,7 +1226,8 @@
 		"recall": 2,
 		"level": 9,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "night terror"
 	},
 	"twilight toll": {
 		"description": "Choose a target within Far range. When you succeed on an action roll against them that doesn't result in making a damage roll, place a token on this card. When you deal damage to this target, spend any number of tokens to add a d12 for each token spent to your damage roll. You can only hold Twilight Toll on one creature at a time.\nWhen you choose a new target or take a rest, clear all unspent tokens.",
@@ -1113,7 +1236,8 @@
 		"recall": 1,
 		"level": 9,
 		"domain": "midnight",
-		"type": "ability"
+		"type": "ability",
+		"name": "twilight toll"
 	},
 	"eclipse": {
 		"description": "Make a Spellcast Roll (16). Once per long rest on a success, plunge the entire area within Far range into complete darkness only you and your allies can see through. Attack rolls have disadvantage when targeting you or an ally within this shadow. Additionally, when you or an ally succeeds with Hope against an adversary within this shadow, the target must mark a Stress.\nThis spell lasts until the GM spends a Fear on their turn to clear this effect or you take Severe damage.",
@@ -1122,7 +1246,8 @@
 		"recall": 2,
 		"level": 10,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "eclipse"
 	},
 	"specter of the dark": {
 		"description": "Mark a Stress to become Spectral until you make an action roll targeting another creature. While Spectral, you're immune to physical damage and can float and pass through solid objects. Other creatures can still see you while you're in this form.",
@@ -1131,7 +1256,8 @@
 		"recall": 1,
 		"level": 10,
 		"domain": "midnight",
-		"type": "spell"
+		"type": "spell",
+		"name": "specter of the dark"
 	},
 	"gifted tracker": {
 		"description": "When you're tracking a specific creature or group of creatures based\non signs of their passage, you can spend any number of Hope and ask the GM that many questions from the following list.\n\u25e6 What direction did they go?\n\u25e6 How long ago did they pass through?\n\u25e6 What were they doing in this location?\n\u25e6 How many of them were here?\nWhen you encounter creatures you've tracked in this way, gain a +1 bonus to your Evasion against them.",
@@ -1140,7 +1266,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "sage",
-		"type": "ability"
+		"type": "ability",
+		"name": "gifted tracker"
 	},
 	"nature's tongue": {
 		"description": "You can speak the language of the natural world. When you want to speak to the plants and animals around you, make an Instinct Roll (12). On a success, they'll give you the information they know. On a roll with Fear, their knowledge might be limited or come at a cost.\nAdditionally, before you make a Spellcast Roll while within a natural environment, you can spend a Hope to gain a +2 bonus to the roll.",
@@ -1149,7 +1276,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "sage",
-		"type": "ability"
+		"type": "ability",
+		"name": "nature's tongue"
 	},
 	"vicious entangle": {
 		"description": "Make a Spellcast Roll against a target within Far range. On a success, roots and vines reach out from the ground, dealing 1d8+1 physical damage and temporarily Restraining the target. Additionally on a success, you can spend a Hope to temporarily Restrain another adversary within Very Close range of your target.",
@@ -1158,7 +1286,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "vicious entangle"
 	},
 	"conjure swarm": {
 		"description": "Tekaira Armored Beetles: Mark a Stress to conjure armored beetles that encircle you. When you next take damage, reduce the severity by one threshold. You can spend a Hope to keep the beetles conjured after taking damage.\nFire Flies: Make a Spellcast Roll against all adversaries within Close range. Spend a Hope to deal 2d8+3 magic damage to targets you succeeded against.",
@@ -1167,7 +1296,8 @@
 		"recall": 1,
 		"level": 2,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "conjure swarm"
 	},
 	"natural familiar": {
 		"description": "Spend a Hope to summon a small nature spirit or forest critter to your side until your next rest, you cast Natural Familiar again, or the familiar is targeted by an attack. If you spend an additional Hope, you can summon a familiar that flies. You can communicate with them, make a Spellcast Roll to command them to perform simple tasks, and mark a Stress to see through their eyes.\nWhen you deal damage to an adversary within Melee range of your familiar, you add a d6 to your damage roll.",
@@ -1176,7 +1306,8 @@
 		"recall": 1,
 		"level": 2,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "natural familiar"
 	},
 	"corrosive projectile": {
 		"description": "Make a Spellcast Roll against a target within Far range. On\na success, deal d6+4 magic damage using your Proficiency. Additionally, mark 2 or more Stress to make them permanently Corroded. While a target is Corroded, they gain a -1 penalty to their Difficulty for every 2 Stress you spent. This condition can stack.",
@@ -1185,7 +1316,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "corrosive projectile"
 	},
 	"towering stalk": {
 		"description": "Once per rest, you can conjure a thick, twisting stalk within Close range that can be easily climbed. Its height can grow up to Far range.\nMark a Stress to use this spell as an attack. Make a Spellcast Roll against an adversary or group of adversaries within Close range. The erupting stalk lifts targets you succeed against into the air and drops them, dealing d8 physical damage using your Proficiency.",
@@ -1194,7 +1326,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "towering stalk"
 	},
 	"death grip": {
 		"description": "Make a Spellcast Roll against a target within Close range and choose one of the following options:\n\u25e6 You pull the target into Melee range or pull yourself into Melee range of them.\n\u25e6 You constrict the target and force them to mark 2 Stress.\n\u25e6 All adversaries between you and the target must succeed on a Reaction Roll (13) or be hit by vines, taking 3d6+2\nphysical damage.\nOn a success, vines reach out from your hands, causing the\nchosen effect and temporarily Restraining the target.",
@@ -1203,7 +1336,8 @@
 		"recall": 1,
 		"level": 4,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "death grip"
 	},
 	"healing field": {
 		"description": "Once per long rest, you can conjure a field of healing plants around you. Everywhere within Close range of you bursts to life with vibrant nature, allowing you and all allies in the area to clear a Hit Point.\nSpend 2 Hope to allow you and all allies to clear 2 Hit Points instead.",
@@ -1212,7 +1346,8 @@
 		"recall": 2,
 		"level": 4,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "healing field"
 	},
 	"thorn skin": {
 		"description": "Once per rest, spend a Hope to sprout thorns all over your body. When you do, place a number of tokens equal to your Spellcast trait on this card. When you take damage, you can spend any number of tokens to roll that number of d6s. Add the results together and reduce the incoming damage by that amount. If you're within Melee range of the attacker, deal that amount of damage back to them.\nWhen you take a rest, clear all unspent tokens.",
@@ -1221,7 +1356,8 @@
 		"recall": 1,
 		"level": 5,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "thorn skin"
 	},
 	"wild fortress": {
 		"description": "Make a Spellcast Roll (13). On a success, spend 2 Hope to grow a natural barricade in the shape of a dome that you\nand one ally can take cover within. While inside the dome, a creature can\u2019t be targeted by attacks and can't make attacks. Attacks made against the dome automatically succeed. The dome has the following damage thresholds and lasts until it marks 3 Hit Points. Place tokens on this card to represent marking Hit Points.\nThresholds: 15/30",
@@ -1230,7 +1366,8 @@
 		"recall": 1,
 		"level": 5,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "wild fortress"
 	},
 	"conjured steeds": {
 		"description": "Spend any number of Hope to conjure that many magical steeds (such as horses, camels, or elephants) that you and your allies can ride until your next long rest or the steeds\ntake any damage. The steeds double your land speed while traveling and, when in danger, allow you to move within Far range without having to roll. Creatures riding a steed gain a -2 penalty to attack rolls and a +2 bonus to damage rolls.",
@@ -1239,7 +1376,8 @@
 		"recall": 0,
 		"level": 6,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "conjured steeds"
 	},
 	"forager": {
 		"description": "As an additional downtime move you can choose, roll a d6 to see what you forage. Work with the GM to describe it and add it to your inventory as a consumable. Your party can carry up to five foraged consumables at a time.\n1. A unique food (Clear 2 Stress)\n2. A beautiful relic (Gain 2 Hope)\n3. An arcane rune (+2 to a Spellcast Roll)\n4. A healing vial (Clear 2 Hit Points)\n5. A luck charm (Reroll any die)\n6. Choose one of the options above.",
@@ -1248,7 +1386,8 @@
 		"recall": 1,
 		"level": 6,
 		"domain": "sage",
-		"type": "ability"
+		"type": "ability",
+		"name": "forager"
 	},
 	"sage-touched": {
 		"description": "When 4 or more of the domain cards in your loadout are from the Sage domain, gain the following benefits:\n\u25e6 While you're in a natural environment, you gain a +2 bonus to your Spellcast Rolls.\n\u25e6 Once per rest, you can double your Agility or Instinct when making a roll that uses that trait. You must choose to do this before you roll.",
@@ -1257,7 +1396,8 @@
 		"recall": 2,
 		"level": 7,
 		"domain": "sage",
-		"type": "ability"
+		"type": "ability",
+		"name": "sage-touched"
 	},
 	"wild surge": {
 		"description": "Once per long rest, mark a Stress to channel the natural world around you and enhance yourself. Describe how your appearance changes, then place a d6 on this card with the 1 value facing up.\nWhile the Wild Surge Die is active, you add its value to every action roll you make. After you add its value to a roll, increase the Wild Surge Die's value by one. When the die's value would exceed 6 or you take a rest, this form drops and you must mark an additional Stress.",
@@ -1266,7 +1406,8 @@
 		"recall": 2,
 		"level": 7,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "wild surge"
 	},
 	"forest sprites": {
 		"description": "Make a Spellcast Roll (13). On a success, spend any number of Hope to create an equal number of small forest sprites who appear at points you choose within Far range, providing the following benefits:\n\u25e6 Your allies gain a +3 bonus to attack rolls against adversaries within Melee range of a sprite.\n\u25e6 An ally who marks an Armor Slot while within Melee range of a sprite can mark an additional Armor Slot.\nA sprite vanishes after granting a benefit or taking any damage.",
@@ -1275,7 +1416,8 @@
 		"recall": 2,
 		"level": 8,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "forest sprites"
 	},
 	"rejuvenation barrier": {
 		"description": "Make a Spellcast Roll (15). Once per rest on a success, create a temporary barrier of protective energy around you at Very Close range. You and all allies within the barrier when this spell is cast clear 1d4 Hit Points. While the barrier is up, you and all allies within have resistance to physical damage from outside the barrier.\nWhen you move, the barrier follows you.",
@@ -1284,7 +1426,8 @@
 		"recall": 1,
 		"level": 8,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "rejuvenation barrier"
 	},
 	"fane of the wilds": {
 		"description": "After a long rest, place a number of tokens equal to the number of Sage domain cards in your loadout and vault on this card.\nWhen you would make a Spellcast Roll, you can spend any number of tokens after the roll to gain a +1 bonus for each token spent.\nWhen you critically succeed on a Spellcast Roll for a Sage domain spell, gain a token.\nWhen you take a long rest, clear all unspent tokens.",
@@ -1293,7 +1436,8 @@
 		"recall": 2,
 		"level": 9,
 		"domain": "sage",
-		"type": "ability"
+		"type": "ability",
+		"name": "fane of the wilds"
 	},
 	"plant dominion": {
 		"description": "Make a Spellcast Roll (18). Once per long rest on a success, you reshape the natural world, changing the surrounding plant life anywhere within Far range of you. For example, you can grow trees instantly, clear a path through dense vines, or create a wall of roots.",
@@ -1302,7 +1446,8 @@
 		"recall": 1,
 		"level": 9,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "plant dominion"
 	},
 	"force of nature": {
 		"description": "Mark a Stress to transform into a hulking nature spirit, gaining the following benefits:\n\u25e6 When you succeed on an attack or Spellcast Roll, gain a +10 bonus to the damage roll.\n\u25e6 When you deal enough damage to defeat a creature within Close range, you absorb them and clear an Armor Slot.\n\u25e6 You can't be Restrained.\nBefore you make an action roll, you must spend a Hope. If you can't, you revert to your normal form.",
@@ -1311,7 +1456,8 @@
 		"recall": 2,
 		"level": 10,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "force of nature"
 	},
 	"tempest": {
 		"description": "Choose one of the following tempests and make a Spellcast Roll against all targets within Far range. Targets you succeed against experience its effects until the GM spends a Fear on their turn to end this spell.\n\u25e6 Blizzard: Deal 2d20+8 magic damage and targets are temporararily Vulnerable.\n\u25e6 Hurricane: Deal 3d10+10 magic damage and choose a direction the wind is blowing. Targets can't move against the wind.\n\u25e6 Sandstorm: Deal 5d6+9 magic damage. Attacks made from beyond Melee range have disadvantage.",
@@ -1320,7 +1466,8 @@
 		"recall": 2,
 		"level": 10,
 		"domain": "sage",
-		"type": "spell"
+		"type": "spell",
+		"name": "tempest"
 	},
 	"bolt beacon": {
 		"description": "Make a Spellcast Roll against a target within Far range.\nOn a success, spend a Hope to send a bolt of shimmering light toward them, dealing d8+2 magic damage using your Proficiency. The target becomes temporarily Vulnerable and glows brightly until this condition is cleared.",
@@ -1329,7 +1476,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "bolt beacon"
 	},
 	"mending touch": {
 		"description": "You lay your hands upon a creature and channel healing magic to close their wounds. When you can take a few minutes to focus on the target you're helping, you can spend 2 Hope to clear a Hit Point or a Stress on them.\nOnce per long rest, when you spend this healing time learning something new about them or revealing something about yourself, you can clear 2 Hit Points or 2 Stress on them instead.",
@@ -1338,7 +1486,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "mending touch"
 	},
 	"reassurance": {
 		"description": "Once per rest, after an ally attempts an action roll but before the consequences take place, you can offer assistance or words of support. When you do, your ally can reroll their dice.",
@@ -1347,7 +1496,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "splendor",
-		"type": "ability"
+		"type": "ability",
+		"name": "reassurance"
 	},
 	"final words": {
 		"description": "You can infuse a corpse with a moment of life to speak with it. Make a Spellcast Roll (13). On a success with Hope, the corpse answers up to three questions. On a success with Fear, the corpse answers one question. The corpse answers truthfully, but it can't impart information it didn't know in life. On a failure, or once the corpse has finished answering your questions, the body turns to dust.",
@@ -1356,7 +1506,8 @@
 		"recall": 1,
 		"level": 2,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "final words"
 	},
 	"healing hands": {
 		"description": "Make a Spellcast Roll (13) and target a creature other than yourself within Melee range. On a success, mark a Stress to clear 2 Hit Points or 2 Stress on the target. On a failure, mark a Stress to clear a Hit Point or a Stress on the target. You can't heal the same target again until your next long rest.",
@@ -1365,7 +1516,8 @@
 		"recall": 1,
 		"level": 2,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "healing hands"
 	},
 	"second wind": {
 		"description": "Once per rest, when you succeed on an attack against an adversary, you can clear 3 Stress or a Hit Point. On a success with Hope, you also clear 3 Stress or a Hit Point on an ally within Close range of you.",
@@ -1374,7 +1526,8 @@
 		"recall": 2,
 		"level": 3,
 		"domain": "splendor",
-		"type": "ability"
+		"type": "ability",
+		"name": "second wind"
 	},
 	"voice of reason": {
 		"description": "You speak with an unmatched power and authority. You have advantage on action rolls to de-escalate violent situations or convince someone to follow your lead.\nAdditionally, you're emboldened in moments of duress. When all of your Stress slots are marked, you gain a +1 bonus to your Proficiency for damage rolls.",
@@ -1383,7 +1536,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "splendor",
-		"type": "ability"
+		"type": "ability",
+		"name": "voice of reason"
 	},
 	"divination": {
 		"description": "Once per long rest, spend 3 Hope to reach out to the forces beyond and ask one \u00e2\u0080\u009cyes or no\u00e2\u0080\u009d question about an event, person, place, or situation in the near future. For a moment, the present falls away and you see the answer before you.",
@@ -1392,7 +1546,8 @@
 		"recall": 1,
 		"level": 4,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "divination"
 	},
 	"life ward": {
 		"description": "Spend 3 Hope and choose an ally within Close range. They are marked with a glowing sigil of protection. When this ally would make a death move, they clear a Hit Point instead.\nThis effect ends when it saves the target from a death move, you cast Life Ward on another target, or you take a long rest.",
@@ -1401,7 +1556,8 @@
 		"recall": 1,
 		"level": 4,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "life ward"
 	},
 	"shape material": {
 		"description": "Spend a Hope to shape a section of natural material you're touching (such as stone, ice, or wood) to suit your purpose. The area of the material can be no larger than you. For example, you can form a rudimentary tool or create a door. You can only affect the material within Close range of where you're touching it.",
@@ -1410,7 +1566,8 @@
 		"recall": 1,
 		"level": 5,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "shape material"
 	},
 	"smite": {
 		"description": "Once per rest, spend 3 Hope to charge your powerful smite. When you next successfully attack with a weapon, double the result of your damage roll. This attack deals magic damage regardless of the weapon's damage type.",
@@ -1419,7 +1576,8 @@
 		"recall": 2,
 		"level": 5,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "smite"
 	},
 	"restoration": {
 		"description": "After a long rest, place a number of tokens equal to your Spellcast trait on this card. Touch a creature and spend any number of tokens to clear 2 Hit Points or 2 Stress for each token spent.\nYou can also spend a token from this card when touching a creature to clear the Vulnerable condition or heal a physical or magical ailment (the GM might require additional tokens depending on the strength of the ailment).\nWhen you take a long rest, clear all unspent tokens.",
@@ -1428,7 +1586,8 @@
 		"recall": 2,
 		"level": 6,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "restoration"
 	},
 	"zone of protection": {
 		"description": "Make a Spellcast Roll (16). Once per long rest on a success, choose a point within Far range and create a visible zone of protection there for all allies within Very Close range of that point. When you do, place a d6 on this card with the 1 value facing up. When an ally in this zone takes damage, they reduce it by the die's value. You then increase the die's value by one. When the die's value would exceed 6, this effect ends.",
@@ -1437,7 +1596,8 @@
 		"recall": 2,
 		"level": 6,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "zone of protection"
 	},
 	"healing strike": {
 		"description": "When you deal damage to an adversary, you can spend 2 Hope to clear a Hit Point on an ally within Close range.",
@@ -1446,7 +1606,8 @@
 		"recall": 1,
 		"level": 7,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "healing strike"
 	},
 	"splendor-touched": {
 		"description": "When 4 or more of the domain cards in your loadout are from the Splendor domain, gain the following benefits:\n\u25e6 +3 bonus to your Severe damage threshold\n\u25e6 Once per long rest, when incoming damage would require you to mark a number of Hit Points, you can choose to mark that much Stress or spend that much Hope instead.",
@@ -1455,7 +1616,8 @@
 		"recall": 2,
 		"level": 7,
 		"domain": "splendor",
-		"type": "ability"
+		"type": "ability",
+		"name": "splendor-touched"
 	},
 	"shield aura": {
 		"description": "Mark a Stress to cast a protective aura on a target within Very Close range. When the target marks an Armor Slot, they reduce the severity of the attack by an additional threshold. If this spell causes a creature who would be damaged to instead mark no Hit Points, the effect ends.\nYou can only hold Shield Aura on one creature at a time.",
@@ -1464,7 +1626,8 @@
 		"recall": 2,
 		"level": 8,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "shield aura"
 	},
 	"stunning sunlight": {
 		"description": "Make a Spellcast Roll to unleash powerful rays of burning sunlight against all adversaries in front of you within Far range. On a success, spend any number of Hope and force that many targets you succeeded against to make a Reaction Roll (14). Targets who succeed take 3d20+3 magic damage. Targets who fail take 4d20+5 magic damage and are temporarily Stunned. While Stunned, they can't use reactions and can't take any other actions until they clear this condition.",
@@ -1473,7 +1636,8 @@
 		"recall": 2,
 		"level": 8,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "stunning sunlight"
 	},
 	"overwhelming aura": {
 		"description": "Make a Spellcast Roll (15) to magically empower your aura. On a success, spend 2 Hope to make your Presence equal to your Spellcast trait until your next long rest.\nWhile this spell is active, an adversary must mark a Stress when they target you with an attack.",
@@ -1482,7 +1646,8 @@
 		"recall": 2,
 		"level": 9,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "overwhelming aura"
 	},
 	"salvation beam": {
 		"description": "Make a Spellcast Roll (16). On a success, mark any number of Stress to target a line of allies within Far range. You can clear Hit Points on the targets equal to the number of Stress marked, divided among them however you'd like.",
@@ -1491,7 +1656,8 @@
 		"recall": 2,
 		"level": 9,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "salvation beam"
 	},
 	"invigoration": {
 		"description": "When you or an ally within Close range has used a feature that has an exhaustion limit (such as once per rest or once per session), you can spend any number of Hope and roll that many d6s. If any roll a 6, the feature can be used again.",
@@ -1500,7 +1666,8 @@
 		"recall": 3,
 		"level": 10,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "invigoration"
 	},
 	"resurrection": {
 		"description": "Make a Spellcast Roll (20). On a success, restore one creature who has been dead no longer than 100 years to full strength. Then roll a d6. On a result of 5 or lower, place this card in your vault permanently.\nOn a failure, you can't cast Resurrection again for a week.",
@@ -1509,7 +1676,8 @@
 		"recall": 2,
 		"level": 10,
 		"domain": "splendor",
-		"type": "spell"
+		"type": "spell",
+		"name": "resurrection"
 	},
 	"bare bones": {
 		"description": "When you choose not to equip armor, you have a base Armor Score of 3 + your Strength and use the following as your base damage thresholds:\n\u25e6 Tier1:9/19\n\u25e6 Tier2:11/24\n\u25e6 Tier3:13/31\n\u25e6 Tier4:15/38",
@@ -1518,7 +1686,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "bare bones"
 	},
 	"forceful push": {
 		"description": "Make an attack with your primary weapon against a target within Melee range. On a success, you deal damage and knock them back to Close range. On a success with Hope, add a d6 to your damage roll.\nAdditionally, you can spend a Hope to make them temporarily Vulnerable.",
@@ -1527,7 +1696,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "forceful push"
 	},
 	"i am your shield": {
 		"description": "When an ally within Very Close range would take damage, you can mark a Stress to stand in the way and make yourself the target of the attack instead. When you take damage from this attack, you can mark any number of Armor Slots.",
@@ -1536,7 +1706,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "i am your shield"
 	},
 	"body basher": {
 		"description": "You use the full force of your body in a fight. On a successful attack using a weapon with a Melee range, gain a bonus to your damage roll equal to your Strength.",
@@ -1545,7 +1716,8 @@
 		"recall": 1,
 		"level": 2,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "body basher"
 	},
 	"bold presence": {
 		"description": "When you make a Presence Roll, you can spend a Hope to add your Strength to the roll.\nAdditionally, once per rest when you would gain a condition, you can describe how your bold presence aids you in the situation and avoid gaining the condition.",
@@ -1554,7 +1726,8 @@
 		"recall": 0,
 		"level": 2,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "bold presence"
 	},
 	"critical inspiration": {
 		"description": "Once per rest, when you critically succeed on an attack, all allies within Very Close range can clear a Stress or gain a Hope.",
@@ -1563,7 +1736,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "critical inspiration"
 	},
 	"lean on me": {
 		"description": "Once per long rest, when you console or inspire an ally who failed an action roll, you can both clear 2 Stress.",
@@ -1572,7 +1746,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "lean on me"
 	},
 	"goad them on": {
 		"description": "Describe how you taunt a target within Close range, then make a Presence Roll against them. On a success, the target must mark a Stress, and the next time the GM spotlights them,\nthey must target you with an attack, which they make with disadvantage.",
@@ -1581,7 +1756,8 @@
 		"recall": 1,
 		"level": 4,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "goad them on"
 	},
 	"support tank": {
 		"description": "When an ally within Close range fails a roll, you can spend 2 Hope to allow them to reroll either their Hope or Fear Die.",
@@ -1590,7 +1766,8 @@
 		"recall": 2,
 		"level": 4,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "support tank"
 	},
 	"armorer": {
 		"description": "While you're wearing armor, gain a +1 bonus to your Armor Score.\nDuring a rest, when you choose to repair your armor as a downtime move, your allies also clear an Armor Slot.",
@@ -1599,7 +1776,8 @@
 		"recall": 1,
 		"level": 5,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "armorer"
 	},
 	"rousing strike": {
 		"description": "Once per rest, when you critically succeed on an attack, you and all allies who can see or hear you can clear a Hit Point or 1d4 Stress.",
@@ -1608,7 +1786,8 @@
 		"recall": 1,
 		"level": 5,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "rousing strike"
 	},
 	"inevitable": {
 		"description": "When you fail an action roll, your next action roll has advantage.",
@@ -1617,7 +1796,8 @@
 		"recall": 1,
 		"level": 6,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "inevitable"
 	},
 	"rise up": {
 		"description": "Gain a bonus to your Severe threshold equal to your Proficiency.\nWhen you mark 1 or more Hit Points from an attack, clear a Stress.",
@@ -1626,7 +1806,8 @@
 		"recall": 2,
 		"level": 6,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "rise up"
 	},
 	"shrug it off": {
 		"description": "When you would take damage, you can mark a Stress to reduce the severity of the damage by one threshold. When you do, roll a d6. On a result of 3 or lower, place this card in your vault.",
@@ -1635,7 +1816,8 @@
 		"recall": 1,
 		"level": 7,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "shrug it off"
 	},
 	"valor-touched": {
 		"description": "When 4 or more of the domain cards in your loadout are from the Valor domain, gain the following benefits:\n\u25e6 +1 bonus to your Armor Score\n\u25e6 When you mark 1 or more Hit Points without marking an Armor Slot, clear an Armor Slot.",
@@ -1644,7 +1826,8 @@
 		"recall": 1,
 		"level": 7,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "valor-touched"
 	},
 	"full surge": {
 		"description": "Once per long rest, mark 3 Stress to push your body to its limits. Gain a +2 bonus to all of your character traits until your next rest.",
@@ -1653,7 +1836,8 @@
 		"recall": 1,
 		"level": 8,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "full surge"
 	},
 	"ground pound": {
 		"description": "Spend 2 Hope to strike the ground where you stand and make a Strength Roll against all targets within Very Close range. Targets you succeed against are thrown back to Far range and must make a Reaction Roll (17). Targets who fail take 4d10+8 damage. Targets who succeed take half damage.",
@@ -1662,7 +1846,8 @@
 		"recall": 2,
 		"level": 8,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "ground pound"
 	},
 	"hold the line": {
 		"description": "Describe the defensive stance you take and spend a Hope. If an adversary moves within Very Close range, they're pulled into Melee range and Restrained.\nThis condition lasts until you move or fail a roll with Fear, or the GM spends 2 Fear on their turn to clear it.",
@@ -1671,7 +1856,8 @@
 		"recall": 1,
 		"level": 9,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "hold the line"
 	},
 	"lead by example": {
 		"description": "When you deal damage to an adversary, you can mark a Stress and describe how you encourage your allies. The next PC to make an attack against that adversary can clear a Stress or gain a Hope.",
@@ -1680,7 +1866,8 @@
 		"recall": 3,
 		"level": 9,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "lead by example"
 	},
 	"unbreakable": {
 		"description": "When you mark your last Hit Point, instead of making a death move, you can roll a d6 and clear a number of Hit Points equal to the result. Then place this card in your vault.",
@@ -1689,7 +1876,8 @@
 		"recall": 4,
 		"level": 10,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "unbreakable"
 	},
 	"unyielding armor": {
 		"description": "When you would mark an Armor Slot, roll a number of d6s equal to your Proficiency. If any roll a 6, reduce the severity by one threshold without marking an Armor Slot.",
@@ -1698,7 +1886,8 @@
 		"recall": 1,
 		"level": 10,
 		"domain": "valor",
-		"type": "ability"
+		"type": "ability",
+		"name": "unyielding armor"
 	},
 	"blighting strike": {
 		"description": "Make a Spellcast Roll against a target within Far range. On a success:\n\u25e6 On a roll with Hope, deal d6+1 magic damage using your Proficiency. On a roll with Fear, deal d10+1 magic damage using your Proficiency.\n\u25e6 The target\u2019s next successful attack deals half damage. \nOn a failure, you must spend a Hope or mark a Stress.",
@@ -1707,7 +1896,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "blighting strike"
 	},
 	"umbral veil": {
 		"description": "Once per rest, you can mark a Stress to encase yourself in shadowy energy. When you do, place a number of tokens on this card equal to the number of Fear in the GM\u2019s pool. After an attack roll is made against you, you can spend any number of tokens to give the result a \u22121 penalty per token spent.\nAt the end of the scene, clear all unspent tokens.",
@@ -1716,7 +1906,8 @@
 		"recall": 1,
 		"level": 1,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "umbral veil"
 	},
 	"voice of dread": {
 		"description": "You can magically speak to a creature you can see, tormenting them with your words. Make a Spellcast Roll against them. On a success, they must mark a Stress and are frozen with terror, making them temporarily Restrained.",
@@ -1725,7 +1916,8 @@
 		"recall": 0,
 		"level": 1,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "voice of dread"
 	},
 	"hideous retribution": {
 		"description": "When an ally within Close range takes damage from a target you can see, you can make a reaction roll against the target using your Spellcast trait. On a success, mark a Stress to deal d6 magic damage using your Proficiency.",
@@ -1734,7 +1926,8 @@
 		"recall": 2,
 		"level": 2,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "hideous retribution"
 	},
 	"siphon essence": {
 		"description": "Make a Spellcast Roll against a target within Very Close range. Once per long rest on a success, the target takes d12+4 magic damage using your Proficiency. On a success with Fear, you gain a +1 bonus to your Proficiency for this attack.\nYou clear a number of Hit Points equal to the number of Hit Points the target marked from this attack.",
@@ -1743,7 +1936,8 @@
 		"recall": 1,
 		"level": 2,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "siphon essence"
 	},
 	"shared trauma": {
 		"description": "You can transfer suffering from one creature to another. Once per rest, mark any number of Hit Points on a willing creature within Melee range to clear an equal number of Hit Points on another willing creature within Melee range.",
@@ -1752,7 +1946,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "shared trauma"
 	},
 	"terrify": {
 		"description": "Make a Spellcast Roll against a target within Close range. On a success, the target marks 1d4 Stress, and you can make the target flee one range away from you (such as Very Close to Close or Close to Far). On a success with Fear, the target also becomes temporarily Vulnerable.",
@@ -1761,7 +1956,8 @@
 		"recall": 1,
 		"level": 3,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "terrify"
 	},
 	"chains of affliction": {
 		"description": "Mark 2 Stress to temporarily Chain a target within Close range. When a Chained creature deals damage, the target of their attack marks one fewer Hit Point than they normally would. You can\u2019t have more than one creature Chained at a Time.",
@@ -1770,7 +1966,8 @@
 		"recall": 2,
 		"level": 4,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "chains of affliction"
 	},
 	"summon horror": {
 		"description": "Once per scene, mark a Stress to summon an otherworldly creature that deals d8+1 magic damage using your Spellcast trait to a target within Far range. If the target marks any Hit Points from this attack, they must succeed on a Reaction Roll (12) to steel themselves against the horror or mark an equal number of Stress.\nAfter making the attack, the creature dissipates.",
@@ -1779,7 +1976,8 @@
 		"recall": 2,
 		"level": 4,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "summon horror"
 	},
 	"dire strike": {
 		"description": "When a target marks any number of Hit Points from an attack you make, you can spend a Hope to drain power from them.\nThe GM loses a Fear.",
@@ -1788,7 +1986,8 @@
 		"recall": 2,
 		"level": 5,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "dire strike"
 	},
 	"spectral mist": {
 		"description": "Spend 2 Hope to conjure an eerie mist that turns you and allies of your choice within Close range momentarily incorporeal.\nWhile a creature is incorporeal, they can move through solid objects and are immune to physical damage. They become corporeal again after they pass through a solid object or make an action roll. Otherwise, this effect lasts until the end of the scene.",
@@ -1797,7 +1996,8 @@
 		"recall": 0,
 		"level": 5,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "spectral mist"
 	},
 	"darkfire": {
 		"description": "Once per scene, spend any number of Hope to target an equal number of adversaries within Close range. Each target makes a Reaction Roll (15). Targets who fail take d8+6 magic damage using your Spellcast trait as they are engulfed in dark fire.\nTargets who succeed take half damage.",
@@ -1806,7 +2006,8 @@
 		"recall": 2,
 		"level": 6,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "darkfire"
 	},
 	"jump scare": {
 		"description": "When you deal magic damage to a target, you can mark a Stress to teleport into Melee range with them. When you do, they are Vulnerable until they mark 1 or more Hit Points.",
@@ -1815,7 +2016,8 @@
 		"recall": 1,
 		"level": 6,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "jump scare"
 	},
 	"dread-touched": {
 		"description": "When 4 or more of the domain cards in your loadout are from the Dread domain, gain the following benefits:\n\u25e6 When you succeed with Fear, you can mark 2 Stress to prevent the GM from gaining a Fear.\n\u25e6 Once per rest when making an action roll, you can gain a bonus to the roll equal to the number of Fear in the GM\u2019s pool.",
@@ -1824,7 +2026,8 @@
 		"recall": 2,
 		"level": 7,
 		"domain": "dread",
-		"type": "ability"
+		"type": "ability",
+		"name": "dread-touched"
 	},
 	"wall of hunger": {
 		"description": "Make a Spellcast Roll (10). On a success, you can spend a Hope to create a visible wall of writhing necrotic energy between two points within Far range. The wall lasts until you mark a Hit Point or cast this spell again. A creature inside the\nwall when it appears or that passes through it must mark 2 Stress.",
@@ -1833,7 +2036,8 @@
 		"recall": 2,
 		"level": 7,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "wall of hunger"
 	},
 	"dark army": {
 		"description": "Make a Spellcast Roll (14). Once per long rest on a success, you can summon fiends that surround and move with you. \nPlace 8 tokens on this card. When you deal damage to a target within Very Close range, you can spend any number of tokens to add 1d8 for each token spent to your damage roll. Additionally, when you take damage, you can spend any\nnumber of tokens to reduce the damage by 1d8 for each token spent. Each time you spend a token, a fiend acts on your behalf, then disappears.\nWhen you take a rest, clear all unspent tokens.",
@@ -1842,7 +2046,8 @@
 		"recall": 2,
 		"level": 8,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "dark army"
 	},
 	"eldritch flesh": {
 		"description": "Gain a +1 bonus to your damage thresholds for each Stress you have marked.\nAdditionally, when you roll with Fear, you can spend 2 Hope to clear an Armor Slot.",
@@ -1851,7 +2056,8 @@
 		"recall": 1,
 		"level": 8,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "eldritch flesh"
 	},
 	"damnation": {
 		"description": "Make a Spellcast Roll against a target within Far range. On a success, mark any number of Stress to roll an equal number of d20s, dealing magic damage equal to the total result. If this attack defeats the target, all adversaries within Far range of the target must mark a Stress.",
@@ -1860,7 +2066,8 @@
 		"recall": 2,
 		"level": 9,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "damnation"
 	},
 	"savor the anguish": {
 		"description": "When an adversary within Close range takes Severe damage, you can clear a Stress.",
@@ -1869,7 +2076,8 @@
 		"recall": 1,
 		"level": 9,
 		"domain": "dread",
-		"type": "ability"
+		"type": "ability",
+		"name": "savor the anguish"
 	},
 	"avatar of terror": {
 		"description": "Mark a Stress to transform into a creature fueled by fear.\nWhile in this form, you gain a 1d6 bonus to your damage rolls for each Fear in the GM\u2019s pool. Additionally, you gain a Hope when the GM spends a Fear to spotlight an adversary within Very Close range.\nBefore you make an action roll, you must spend a Hope. If you can\u2019t, you revert to your normal form.",
@@ -1878,7 +2086,8 @@
 		"recall": 2,
 		"level": 10,
 		"domain": "dread",
-		"type": "spell"
+		"type": "spell",
+		"name": "avatar of terror"
 	},
 	"invoke torment": {
 		"description": "You deal double damage to targets that have all their Stress marked.\nAdditionally, when an adversary within Close range is defeated with all its Stress marked, you gain a Hope..",
@@ -1887,6 +2096,7 @@
 		"recall": 2,
 		"level": 10,
 		"domain": "dread",
-		"type": "ability"
+		"type": "ability",
+		"name": "invoke torment"
 	}
 }

@@ -3,15 +3,43 @@ args=&ARGS&
 if not args:
     return f'help {ctx.alias} -here'
 
-cards = dh.load_cards()
+using(dh="c4092bda-44f7-4384-a10c-3f74f02092b8")
 C=character()
+cards = dh.load_cards()
+card_name=dh.fuzzy_match(args[0].lower(), cards.keys())
+if card:=cards.get(card_name):
+    pass
+else:
+    return f'echo Card or feature not found: `{args[0]}`' 
 
-card_name = args[0]
+def card_command(card, choice, args):
+    return f'`{ctx.prefix}{ctx.alias} "{card}" "{choice}" {" ".join(arg for arg in args)}`' 
 
-# Display like dh_lookup
+nl='\n'
+if choices:=card.get("choices"):
+    if len(args)==1:     # no choice made, show the options
+        choice=None
+    else:
+        choice_name=args[1].lower()
+        choice=choices.get(choice_name)
+
+    if not choice: 
+        return f"""echo Choose one to use:\n{nl.join(card_command(card_name, option, args[1:]) for option in choices)}"""
+    args=args[2:]
+
+    # TODO: merge (override? simply update?) choice roll and costs with base card) 
+else:
+    args=args[1:]
+
+if free:=('free' in args):
+    args=[a for a in args if a!='free']
+
 # execute 
 # 1 prevent if not available (with override 'allow')
 # 2 deduct cost (with override 'free')
-# 3 roll (with bonuses)
+# 3 roll (with bonuses) if the card or choice has a roll 
+# 4 If the card has a difficulty, use it
+# Display like dh_lookup
+return dh.embed_card(card_name, card, C)
 # Display results (counters, rolls) partially in fields 
 </drac2>

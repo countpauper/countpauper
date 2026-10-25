@@ -13,7 +13,7 @@ def parse_feature(feature):
     name = name.replace("’","'").lower().strip()
     return name, description.strip()
 
-integer_keys = 'hope', 'stress', 'armor', 'recall', 'level', 'mastery'
+integer_keys = 'hope', 'stress', 'armor', 'recall', 'level', 'mastery', 'hitpoints'
 def generic_convert(key, value):
     if value is None:
         return None
@@ -108,6 +108,14 @@ if __name__ == "__main__":
     with open('daggerheart/domain cards.csv', newline='', encoding='utf-8-sig', errors='replace') as csvfile:
         reader = csv.reader(csvfile)
         data.update(convert_cards(reader))
+
+    with open('daggerheart/new_cards.csv', mode="w", newline='', encoding='utf-8-sig') as csvfile:
+        writer = csv.DictWriter(csvfile, fieldnames=["name","domain","type","level","description","category","source", "recall"])
+        writer.writeheader()
+        for name, row in data.items():
+            record = row 
+            record["name"]=name
+            writer.writerow(record)
 
     with open('daggerheart/7a5a3d45-7ad0-4db9-9c9a-dc37294a216e.gvar',mode='w',newline='') as jsonFile:
         jsonFile.write(json.dumps(data, indent='\t'))

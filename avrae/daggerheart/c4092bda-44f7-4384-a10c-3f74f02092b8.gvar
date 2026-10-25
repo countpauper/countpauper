@@ -772,6 +772,7 @@ def damage_targets(targets, damage_dice):
 
 #################### Fromating functions ##################
 # These convert Daggerheart structures to user facing text
+nl='\n'
 
 # Format roll without dice as simple totals
 def format_roll(roll):
@@ -780,7 +781,6 @@ def format_roll(roll):
     else:
         return str(roll)
 
-nl='\n'
 degrees=['Failure', 'Success', 'Critical']
 def format_goals(goals):
     return [(f"VS {format_roll(goal)}",f"{degrees[success]}!") for goal, success in goals.items()]
@@ -834,6 +834,19 @@ def format_card(card_name, card, C):
     else:
         lines.append("Source: Unknown")
     return lines
+
+def embed_card(name, card, C=character()):
+    lines=format_card(name, card, C)
+    footer=f""" -footer "{lines[-1]}" """
+    lines=lines[0:-1]
+
+    if img:=card.get('thumb'):
+        thumb = f""" -thumb {img}"""
+    else:
+        thumb = ""
+
+    return f"""embed -title "{name.title()}" -desc "{nl.join(lines)}"{footer}{thumb}"""
+
 
 def format_dice(hope=None, fear=None, bonus=[], goals=[]):
     summation=[]
