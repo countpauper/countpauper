@@ -60,8 +60,8 @@ class Power : public NewBinaryOperator
 public:
     Power() : NewBinaryOperator(L'↑', true)
     {
-        static const Expression _identity{Integer(1)};
-        identity = &_identity;
+        // static const Expression _identity{Integer(1)};
+        // identity = &_identity;
         static const Exp _exp;
         unary = &_exp;
         precedence = 70; 
