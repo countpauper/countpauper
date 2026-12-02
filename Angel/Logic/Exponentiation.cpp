@@ -68,7 +68,7 @@ public:
         description = "power";
         
         SetInvertible(L'↓', L'↑');
-        right_associative = true;
+        right_associative = false;
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 
     {

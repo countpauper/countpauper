@@ -29,7 +29,7 @@ TEST(Logarithm, Logarithms)
 TEST(Logarithm, Simplify)
 {
     EXPECT_EQ((Logarithm({Real(2.1)})).Simplify(), Real(std::log(2.1)));
-    EXPECT_EQ((Logarithm({Integer(1000), Integer(10)})).Simplify(), Integer(3));
+    EXPECT_EQ((Logarithm({Integer(10), Integer(1000)})).Simplify(), Integer(3));
 }
 
 TEST(Logarithm, Substitute)
@@ -41,22 +41,22 @@ TEST(Logarithm, Substitute)
 TEST(Logarithm, Match)
 {
 	EXPECT_EQ(Logarithm({Integer(2), Integer(2)}).Matches(Integer(1), {}).Simplify(), True);
-	EXPECT_EQ(Logarithm({Variable("Eight"), Integer(2)}).Matches(Integer(3), {Equal{Variable("Eight"), Integer(8)}}).Simplify(), True);
-	// TODO inverse EXPECT_EQ((Logarithm({Integer(8), Variable("Two")}).Matches(Integer(3), {}).Simplify(), (Equal{Variable("Two"), Integer(2)})));
+	EXPECT_EQ(Logarithm({Variable("Three"), Integer(9)}).Matches(Integer(2), {Equal{Variable("Three"), Integer(3)}}).Simplify(), True);
+	EXPECT_EQ(Logarithm({Integer(2), Variable("Eight")}).Matches(Integer(3), {Equal{Variable("Eight"), Integer(8)}}).Simplify(), True);
 }
 
 TEST(Logarithm, MatchArgument)
 {
-	EXPECT_EQ(Predicate("log", {Logarithm({Integer(1), Integer(2)})}).Matches(
+	EXPECT_EQ(Predicate("log", {Logarithm({Integer(2), Integer(1)})}).Matches(
                 Predicate("log", {Integer(0)}),{}).Simplify(), True);
 	EXPECT_EQ(Predicate("log", {Integer(4)}).Matches(
-                Predicate("log", {Logarithm({Integer(16), Integer(2)})}),{}).Simplify(), True);
+                Predicate("log", {Logarithm({Integer(2), Integer(16)})}),{}).Simplify(), True);
 }
 
 TEST(Logarithm, Inference)
 {
-    Knowledge k { Association(Predicate("cat"), Integer(2)) };
-    EXPECT_EQ(k.Infer(Logarithm({Integer(4), Predicate("cat")})), Integer(2));
+    Knowledge k { Association(Predicate("cat"), Integer(4)) };
+    EXPECT_EQ(k.Infer(Logarithm({Integer(2), Predicate("cat")})), Integer(2));
 }
 
 TEST(Logarithm, Solve)

@@ -55,36 +55,36 @@ public:
     Expression(const Operator ope, Tuple&& operands);
     Expression& operator=(const Expression& e);
 
-    using ExpressionVariant::Is;
     using ExpressionVariant::GetIf;
     using ExpressionVariant::Get;
 
-    template<is_alternative<Number> CT>
+    template<typename CT>
     bool Is() const
     {
-        auto sub = GetIf<Number>();
-        return (sub) && sub->template Is<CT>();
-    }
-
-    template<is_alternative<Container> CT>
-    bool Is() const
-    {
-        auto sub = GetIf<Container>();
-        return (sub) && sub->template Is<CT>();
-    }
-    
-    template<is_alternative<Operation> CT>
-    bool Is() const
-    {
-        auto sub = GetIf<Operation>();
-        return (sub) && sub->template Is<CT>();
-    }
-    
-    template<is_alternative<Ordering> CT>
-    bool Is() const
-    {
-        auto sub = GetIf<Ordering>();
-        return (sub) && sub->template Is<CT>();
+        if constexpr (is_alternative<CT, ExpressionVariant>)
+            return ExpressionVariant::template Is<CT>();
+        else if constexpr (is_alternative<CT, Number>)
+        {
+            auto sub = GetIf<Number>();
+            return (sub) && sub->template Is<CT>();
+        }
+        else if constexpr (is_alternative<CT, Container>)
+        {
+            auto sub = GetIf<Container>();
+            return (sub) && sub->template Is<CT>();
+        }
+        else if constexpr (is_alternative<CT, Operation>)
+        {
+            auto sub = GetIf<Operation>();
+            return (sub) && sub->template Is<CT>();
+        }
+        else if constexpr (is_alternative<CT, Ordering>)
+        {
+            auto sub = GetIf<Ordering>();
+            return (sub) && sub->template Is<CT>();
+        }
+        else
+            return false;
     }
 
     template<is_alternative<Number> T>

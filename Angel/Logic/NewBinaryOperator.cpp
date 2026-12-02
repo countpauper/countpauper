@@ -151,7 +151,7 @@ GenericOperation NewBinaryOperator::InvertRight(Expression&& lhs, Expression&& r
         return unary->InvertRight(std::move(lhs), std::move(rhs));
     if (!inverseRight)
         return GenericOperation();
-    return GenericOperation(*inverseRight, Tuple{ std::move(lhs), std::move(rhs)});    // TODO if lhs is a generic operation of the same type, then add all the elements
+    return GenericOperation(*inverseRight, Tuple{ std::move(rhs), std::move(lhs)});    // TODO if lhs is a generic operation of the same type, then add all the elements
 }
 
 }

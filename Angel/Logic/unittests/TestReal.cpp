@@ -30,7 +30,7 @@ TEST(Real, Arithmetic)
 	EXPECT_EQ(Real(1.25) * Real(4), Integer(5));
 	EXPECT_EQ(Real(5) / Real(2), Real(2.5));
 	EXPECT_EQ(Real(2.5) ^ Real(2), Real(6.25));
-	EXPECT_EQ(log(Real(6.25), Real(2.5)), Integer(2));
+	EXPECT_EQ(log(Real(2.5), Real(6.25)), Integer(2));
 }
 
 TEST(Real, Cast)

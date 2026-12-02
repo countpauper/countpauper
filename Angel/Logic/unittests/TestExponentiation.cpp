@@ -23,8 +23,8 @@ TEST(Exponentiation, Exponentiations)
     EXPECT_EQ(k.Infer(Exponentiation({Integer(2), Integer(-3)})), Real(1.0/8.0));
     EXPECT_DOUBLE_EQ(double(k.Infer(Exponentiation({Integer(-256), Integer(11)})).Get<Real>()), -3.09485009821345e26);
     EXPECT_EQ(k.Infer(Exponentiation({True, Integer(2)})), Integer(1));
-    // exponentiations is right associative
-    EXPECT_EQ(k.Infer(Exponentiation({Integer(2), Integer(3), Integer(2), Integer(1)})), Integer(512));
+    // exponentiations is left associative
+    EXPECT_EQ(k.Infer(Exponentiation({Integer(3), Integer(2), Integer(1), Integer(2)})), Integer(81));
     EXPECT_EQ(k.Infer(Exponentiation({Integer(2), Exponentiation({Integer(2), Integer(2)})})), Integer(16));
 }
 

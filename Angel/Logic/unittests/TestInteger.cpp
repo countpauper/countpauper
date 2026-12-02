@@ -27,7 +27,7 @@ TEST(Integer, Arithmetic)
 	EXPECT_EQ(Integer(2) * Integer(3), Number(Integer(6)));
 	EXPECT_EQ(Integer(6) / Integer(2), Number(Integer(3)));
 	EXPECT_EQ(Integer(-3) ^ Integer(2), Number(Integer(9)));
-	EXPECT_EQ(log(Integer(9), Integer(3)), Number(Integer(2)));
+	EXPECT_EQ(log(Integer(3), Integer(9)), Number(Integer(2)));
 }
 
 TEST(Integer, Cast)

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <optional>
+#include <typeinfo>
 #include <variant>
 #include "Logic/CastException.h"
 #include "Logic/Internal/VariantUtils.h"

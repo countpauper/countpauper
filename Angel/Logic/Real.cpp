@@ -99,6 +99,6 @@ Number log(const Real& lhs, const Real& rhs)
     assert(value>0);  // TODO: negative values require complex
     if (base == 10.0)
         return Real(std::log10(value));
-    return Number(std::log(base) / std::log(value));
+    return Number(std::log(value) / std::log(base));
 }
 }
