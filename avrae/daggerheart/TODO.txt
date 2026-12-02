@@ -97,11 +97,11 @@ Google sheet:
 [done] Target
 [done] Using an experience should cost a Hope 
 [done] advantages stack as kh1 and disadvantages ? 
-* Lower action counter by one (as suggested)
-* Add spell for spellbook.sb (spell attack bonus)
-* Now arguments separates by spaces are summed. The whole argument string could also be one big summation (subtraction)
+* Lower action counter by one (as suggested) [wut?]
+[done] Add spell for spellbook.sb (spell attack bonus)
+[done] Now arguments separates by spaces are summed. The whole argument string could also be one big summation (subtraction)
  This basically preparses the library for a "duality dice" string. This string is split in hope, fear and generic bonuses. 
-* +1f4 should add 1d4 to the basic 1d12 fear, not add it, but what is this syntax. Currently + are by default trunced off 
+* +1f4 should add 1d4 to the basic 1d12 fear, not add it, but what is this syntax. Currently + are by default trunced off. Should 1h12+1f12 be automatically added if first arg starts with '+' or '-'? 
 * If Seaborne/know the tide CC increase it on fear roll automatically. Then allow `tide` times to be added to add a +1 for each while reducing CC 
 
 
@@ -154,7 +154,49 @@ make new dh_use, generalize description formating. Perhaps put footer in last li
 If there are any resources like hope or stress or armor, use them (if the counter is sufficient)
 NB: Features that consume a stress to use simply can't be used if there is no stress left (can't use hp instead) see page 92
 If that includes duality dice then roll that. instead of trait it could be SPELL to pick the spell cast trait automatically
+If it starts with + it is added to duality dice
+multiple rolls possible. it's a list. 
+The first one is against the difficulty 
+replace variables starting with string $prof $spell $<trait> before rolling 
+$arg can also be used to use a variable number of resources by specifying it in !dh_use <card> <any number>
+
 Allow roll modifiers like duality (bonus. experience and advantage / trait spell in theory but rarely according to the rules)
+
+- variables: 
+- $prof = proficiency
+- $str(ength) agility and so on: trait bonus
+- $spell: spell bonus (but just spell is also handled by the roll engine, this is just for amount or max token of something)
+- $arg = argument passed to command with -arg (or something) 
+- arg1 arg2 is multiple arguments in order)
+- $attack: attack bonus with the weapon specified in the argument for instance `!use "reaper's strike" longsword 
+- $damage: damage dice of the weapon specified in the argument 
+- $hp : current hitpoints 
+- $maxhp : maximum hitpoints
+- $stress: current stress level 
+- $hope: current hope level 
+
+- [ ] Convert it from csv to a json automation list 
+  - roll: string 
+  - duality: { bonus: string, difficulty:string/number, success=[], fail=[]}
+  - reaction: { bonus: string, difficulty:string/number, success=[], fail=[]}
+  - stress: string/number
+  - hope: string/number
+  - hitpoints: string/number
+  - damage: string/number
+  - armor: string 
+  - use: {name:"name", max: count, delta: string, reset=string}, 
+  - text: string 
+  - choice: { name: [], ...}
+  - effect: (if in initative, apply and effect to self which can be added to rolls 
+    - bonus is bonus to attacks/spell attacks 
+    - d is bonus to damage (or proficiency?)
+    - ac is bonus to evasion 
+    - cb is bonus to mitigation across the board? 
+    - dc ? 
+    Its kind of limited and probably will be confusing togethre with avrae's default implementation that may already add bonuses 
+- [ ] Override or specify the DC with -dc 
+
+  - target: [] in initiative ... hitpoints can be subtracted at least. the target can probably also roll reactions and dualtiy as themselves (but not get hope/stress)
 
 [?] Split dh_card from dh_use for domain cards? (which is a separate gvar), but share the lookup and execution functions
 Some features need sub action `!dh_feat <card> [<option>] options like elemental druid or bard song choice 
@@ -194,8 +236,31 @@ Appearance: set rolls to embed or echo
 Appearance: icons for hope, fear, critical 
 Appearance:  Counter type overrides for !dh_update
 
-
-
+!dh_move [<character>...] <range> <target>|ground... [<range> <target>|ground...]
+Move a character (by default the one currently active in initiative)
+This keeps track of relative positions (I guess in the initiative metadata) https://avrae.readthedocs.io/en/latest/aliasing/api.html#aliasing.api.combat.SimpleCombat.set_metadata
+Ideally it's the last constraint given by someone with the move command (everyone not in the last start as unknown and setting it sets it) 
+When changing a distance to a target, other distances get adjusted with it by that distance (could be 1d, 3d or just a graph of softer constraints) 
+If multiple targets are given, then there are multiple hard constraints and it may not be possible to satisfy those, based on the last known distance between them 
+The ground is a special target. Everyone is assumed to start at "touch" range of the ground (0ft) (not RAW)
+Character that move to a range from the ground are flying or otherwise airborne.
+- Move to a target in initiative at the start
+- print out all known distsance from the mover 
+- Move to a target not in initiative at the start
+- Automatically pick current initiative as mover 
+- If no initiative automatically pick current character as move r
+- Automatically roll agility when moving more than very close (or whatever the rule is)
+- delete a non initiative target by moving it "out" of range (no target needed) 
+- Move another creature in initiative or not 
+- Change distance to one target just as memory 
+- Move away from the ground 
+- !dh_distance [<target>] To remind of distance to a specific target or all (incl ground)
+- Move to multiple targets at the same range 
+- Move to multiple targets at different ranges 
+- Fail impossible moves 
+- !dh_spot to spotlight a character in initiative 
+- Without a single target !dh_move foo bar <range> just constrian them all to that range of each other 
+= When grouping like that, still move away from other previous constraints (if any) but somehow with the least difference (find the center) 
 
 Hope and feat todo: 
 Features: 

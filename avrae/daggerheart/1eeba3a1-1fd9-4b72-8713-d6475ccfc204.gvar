@@ -37,10 +37,11 @@
 		"type": "feature",
 		"source": "SRD",
 		"class": "Guardian",
-		"hope": -3
+		"hope": -3,
+		"armor": 2
 	},
 	"hold them off": {
-		"description": "Spend 3 Hope when you succeed on an attack with a weapon to use that same roll against two additional adversaries wtihin range of the attack.",
+		"description": "Spend 3 Hope when you succeed on an attack with a weapon to use that same roll against two additional adversaries within range of the attack.",
 		"category": "class",
 		"type": "feature",
 		"source": "SRD",
@@ -156,7 +157,7 @@
 		"class": "Guardian"
 	},
 	"ranger's focus": {
-		"description": "Spend a Hope and make an attack against a target. One a success, deal your attack's normal damage and temporarily make the attack's target your Focus. Until this feature ends or you make a different creature your Focus, you gaint he following benefits against your Focus:\n\u25e6 You know precisely what direction they are in.\n\u25e6 When you deal damage to them, they must mark a Stress.\n\u25e6 When you fail an attack against them, you can end your Ranger's Focus feature to reroll your Duality Dice.",
+		"description": "Spend a Hope and make an attack against a target. One a success, deal your attack's normal damage and temporarily make the attack's target your Focus. Until this feature ends or you make a different creature your Focus, you gain he following benefits against your Focus:\n\u25e6 You know precisely what direction they are in.\n\u25e6 When you deal damage to them, they must mark a Stress.\n\u25e6 When you fail an attack against them, you can end your Ranger's Focus feature to reroll your Duality Dice.",
 		"category": "class",
 		"type": "feature",
 		"source": "SRD",
@@ -1471,7 +1472,8 @@
 		"category": "ancestry",
 		"type": "feature",
 		"source": "SRD",
-		"ancestry": "Aetheris"
+		"ancestry": "Aetheris",
+		"hope": -1
 	},
 	"efficient": {
 		"description": "When you take a short rest, you can choose a long rest move instead of a short rest move.",
@@ -1664,7 +1666,8 @@
 		"category": "community",
 		"type": "feature",
 		"source": "SRD",
-		"community": "Frostborne"
+		"community": "Frostborne",
+		"hitpoints": 1
 	},
 	"close-knit": {
 		"description": "Once per long rest, you can spend any number of Hope to grant an ally within Far range an equal number of Hope",
@@ -1734,14 +1737,16 @@
 		"category": "community",
 		"type": "feature",
 		"source": "SRD",
-		"community": "Wanderborne"
+		"community": "Wanderborne",
+		"hope": -1
 	},
 	"brave face": {
 		"description": "Once per session when you would be forced to mark a Stress, you can spend a Hope instead.",
 		"category": "community",
 		"type": "feature",
 		"source": "SRD",
-		"community": "Warborne"
+		"community": "Warborne",
+		"hope": -1
 	},
 	"lightfoot": {
 		"description": "Your movement is naturally silent. You have advantage on rolls to move without being heard.",

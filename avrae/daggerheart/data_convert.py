@@ -23,11 +23,14 @@ def generic_convert(key, value):
         if not value:
             return None 
         else:
-            return int(value)
+            try:
+                return int(value)
+            except ValueError:
+                return value
     else:
         return str(value).strip()
 
-def convert_generic(input, category ):
+def convert_features(input, category ):
     data = dict()
     for row in input:
         name, desc = parse_feature(row['Feature'])
@@ -64,26 +67,14 @@ def parse_cost(cost):
         raise NotImplementedError(f"Unsupported card cost format: '{cost}'")
     return result 
 
-def parse_domain(domain):
-    parts = domain.lower().split(' ')
-    if parts[0]!='level':
-        raise NotImplementedError(f"Unsupported card domain format: '{domain}'")
-    return dict(
-        level=int(parts[1]),
-        domain=parts[2],
-        type=parts[3]
-    )
-
-def convert_cards(input):
+def convert_generic(input, **kwargs):
     data = dict()
-    for line, row in enumerate(input):
-        row_str='\n'.join(row)
-        name, domain, cost, desc = row_str.split('\n',maxsplit=3)
-        card = dict(description=escape(desc),category='domain', source='SRD')
-        card.update(parse_cost(cost))
-        card.update(parse_domain(domain))
-        data[name.lower()] = card
-        # print(f"Complete {line} {name}")
+    for row in input:
+        name = row['name']
+        desc = row['description']
+        data[name] = dict(description=escape(desc))
+        data[name].update(**kwargs)
+        data[name].update({ k.lower():cv for k, v in row.items() if (cv:=generic_convert(k, v)) is not None})
     return data
 
 max_sub_classes=2
@@ -105,25 +96,17 @@ def convert_classes(input):
 
 if __name__ == "__main__":
     data = dict()
-    with open('daggerheart/domain cards.csv', newline='', encoding='utf-8-sig', errors='replace') as csvfile:
-        reader = csv.reader(csvfile)
-        data.update(convert_cards(reader))
-
-    with open('daggerheart/new_cards.csv', mode="w", newline='', encoding='utf-8-sig') as csvfile:
-        writer = csv.DictWriter(csvfile, fieldnames=["name","domain","type","level","description","category","source", "recall"])
-        writer.writeheader()
-        for name, row in data.items():
-            record = row 
-            record["name"]=name
-            writer.writerow(record)
-
+    with open('daggerheart/domain_cards.csv', newline='', encoding='utf-8-sig', errors='replace') as csvfile:
+        reader = csv.DictReader(csvfile)
+        data.update(convert_generic(reader, type='domain'))
+    
     with open('daggerheart/7a5a3d45-7ad0-4db9-9c9a-dc37294a216e.gvar',mode='w',newline='') as jsonFile:
         jsonFile.write(json.dumps(data, indent='\t'))
 
     data = dict()    # split in two gvars because it's too muc
     with open('daggerheart/class features.csv', newline='', encoding='utf-8-sig', errors='replace') as csvfile:
         reader = csv.DictReader(csvfile)
-        data.update(convert_generic(reader, 'class'))
+        data.update(convert_features(reader, 'class'))
 
     with open('daggerheart/subclass features.csv', newline='', encoding='utf-8-sig', errors='replace') as csvfile:
         reader = csv.DictReader(csvfile)
@@ -131,15 +114,15 @@ if __name__ == "__main__":
 
     with open('daggerheart/ancestry features.csv', newline='', encoding='utf-8-sig', errors='replace') as csvfile:
         reader = csv.DictReader(csvfile)
-        data.update(convert_generic(reader, 'ancestry'))
+        data.update(convert_features(reader, 'ancestry'))
 
     with open('daggerheart/community features.csv', newline='', encoding='utf-8-sig', errors='replace') as csvfile:
         reader = csv.DictReader(csvfile)
-        data.update(convert_generic(reader, 'community'))
+        data.update(convert_features(reader, 'community'))
 
     with open('daggerheart/transformation features.csv', newline='', encoding='utf-8-sig', errors='replace') as csvfile:
         reader = csv.DictReader(csvfile)
-        data.update(convert_generic(reader, 'transformation'))
+        data.update(convert_features(reader, 'transformation'))
 
     with open('daggerheart/1eeba3a1-1fd9-4b72-8713-d6475ccfc204.gvar',mode='w',newline='', encoding='utf-8-sig', errors='replace') as jsonFile:
         jsonFile.write(json.dumps(data, indent='\t'))
