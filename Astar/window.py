@@ -30,6 +30,9 @@ class Window(Window):
         self.controller.vertical(dy)
         self.controller.horizontal(dx)
 
+    def on_update(self, delta):
+        self.controller.update(delta)
+        
     def on_draw(self):
         """Render the screen."""
 
