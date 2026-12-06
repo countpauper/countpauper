@@ -1,0 +1,174 @@
+# Astar
+
+A game that won't take my years to not finish. 
+
+# Design 
+
+## Rendering 
+python arcade
+Polygon (texture) plane and line lasers, bullets 
+Rotating textures for particles 
+Distant stars at different scale are just dots of white to gray colors with a little yellow/red/blue hue perhaps 
+
+
+## Physics 
+Asteroids (and explosions) particle system. Start easy with just asteroids and splitting. 
+Particles collide with player and each other and take damage,change speed, rotation. Normally the asteroids are sparse. 
+Projectiles are also particles
+Explosions also, but also force wave
+
+Use pymunk.space for the ships and asteroids 
+Use space.segment_query for fast projectiles without friction/impulse to detect impact 
+
+## Collision 
+Asteroids hitting each other and ship doesn't hurt too much due to large surface and low velocity.
+But they are heavy so a lot of momentum  
+Bullets hit fast, more damage (but low weight so no force)
+Ships in the middle. Faster and medium weight. 
+Lasers do heat damage, no momentum 
+Explosions do heat damage and force 
+
+## Astedestroyed 
+Momentum partially preserved (divided) but small explosion vector in a random direction added to each new particle, which also determines the starting location inside the original. 
+
+## Damage 
+Bullets do kinetic damage 
+Lasers and plasma do heat damage 
+Explosions do half half 
+Mostly doesnt matter except force fields stop kinetic damage and some passive mods 
+
+Low armor requires about 3 gatling gun bullets to destroy, medium 7 and heavy 10.
+One bullet is 0.5 second of weak laser, one small explosion (depending on distance fall off)  
+A glancing asteroid is about 1 gatling damage, but a head on hit at full speed can be up to 5
+
+Heat shield armor halves laser damage. 
+Force field negates kinetic damage. 
+
+# Game 
+
+## Inspiration
+
+* [Classic asteroids](https://www.youtube.com/watch?v=jkI7IKC-9Mo).
+* [Bratwurst](https://www.youtube.com/watch?v=_Uy5QB3trQg)
+* Eve Online mining 
+* [Xenon II](https://www.youtube.com/watch?v=v9nD9DQwd80) weapons 
+
+
+## Concept 
+
+
+### Controls 
+Player controls a small plane with 
+- turn left right
+- Accelate/decelarate 
+- (perhaps boost left right optional)
+- Primary fire 
+- Secondary fire 
+
+### Asteroids
+The map is basically endless (circular?) blackness (with some procedural star dots in the distant background)
+It's in an asteroid belt, where asteroids spawn in (near the player) and move somewhat slowly and rotate
+Asteroids start as basic rock type with a random size (rather larger 5-20% of the screen) vector and rotation speed
+The player can shoot the asteroids and they get damaged and break 
+When they break they fall apart into smaller asteroids of different random types (depending on the size)
+- More rocks 
+- Metal (small hard) 
+- Minerals ($)
+- Ores ($)
+- Dust (free cloak)
+- A mysterious treasure chest (if shot, health, ammo, $ if dont need either)
+- ...
+- Space Monster (rare)
+
+
+Rocks fall apart again. Minerals can be destroyed further and fall apart into gems & dust. The gems disappear and give points (money)
+Ores fall apart into precious metals, base metals and dust. The precious metals disappear and give points (money)
+
+If the rocks hit the player the ship is damaged/destroyed. The players has a number of lives. 
+This is already similar to asteroid, more depth. 
+
+## Ships 
+With the money the player can buy: different ships. The basic ship is slow, medium agility, low armor, low weapon, no cost. (1+2+1+1=5)
+The ships probably come best in archetypes: 
+- Racer: high speed, high agility, low armor, low weapon, medium cost       (3+3+1+1-2 =5)
+- Fighter: medium speed, medium agility, medium armor, low weapon, medium cost  (2+2+2+1-2 =5)
+- Miner: low speed, mediu agility, high armor, low weapon, medium cost (1+2+3+1-2 =5)
+- Pirate: medium speed, medium agility, low armor, medium weapon, medium cost (2+2+1+2-2 =5)
+- Cruiser: low speed, low agility, high armor, high weapon, high cost (1+1+3+3-3 = 5)
+- Bomber: medium speed, low agility, low armor, high weapon, medium cost (2+1+1+3-2 = 5)
+
+Each has a sprite. that just rotates, perhaps with a little engine flame to show turn/accelerate/decelerate
+
+## Weapons 
+The player can also buy many weapons (see Xenon, Lager) 
+- Rail gun: fast projectile, low damage, straight, medium rate (2Hz)
+- Gatling, bullets at high rate, slightly slower and less damage (like 50% damage, but 6Hz)  
+- Canon: slower projectile (shell) 1Hz small explosion (epxlosions can cause movement to asteroids/enemies)
+- Laser: Line (infinite speed) low damage, straight, low rate cooldown (but sustained, red = weak, green medium, blue (cyan) high. Higher damage = longer cooldown + higher price /size) 
+- Rockets: Bought per shot (cheaper) medium big exploding unguided
+- Missiles: bought per shot, fast exploding guided (expensive). Will lock on nearest enemies first, then nearest asteroid  
+- Torpedo:  Slow expensive, guided, very big explosion 
+- Mines: left behind, proximity, exploding (medium = cheap, large=expensive) 
+- Laser mine: proximity left behind: Shoots aiming lasers 
+- Magnetic mine: Proximity slow enemy down (and attract metal and ore asteroids and bullets) 
+- Plasma: big slow blob, high damage 
+- Gun turret: auto aim like gattling 
+- Laser turret: auto aim like laser (colors) 
+
+- Force field: briefly invulnerable, push back bullets and asteroids. Doesnt work on lasers  
+- Cloak: Briefly invisible (lose drone, missile, turret, enemy AI lock)
+- Gravity beam: Pull enemy/asteroid towards you 
+- Drones (Buy each), orbit player and then orbit nearest enemy in range until killed. Can still crash or get shot. Maximum 1 per weapon slot active.
+- Time field: Briefly slow all particles (and yourself) down in a radius 
+- Wormhole: Slow cooldown and charge, teleport far away. 
+- Turbo boost (Higher maximum speed, lower agility)
+
+Low weapons is 1 weapon, medium weapons is 1 weapon + secondary, high weapons is double primary (for double the weapon price) 
+
+Passive modules (kind of lame except with PvP as a strategic choice): 
+Heat shield (some explosive and lots laser resist)
+Race stripes (higher maximum speed)
+Tuning (Higher agility) 
+Armor plates (3 more health) 
+
+## Enemies 
+The controls in lager/bratwurst were a bit meh and online play takes too much effort. Instead AI enemies, but they are somewhat rare (at first) 
+
+- Pirates: enemies ship of one of those types (random) that try to shoot the player and avoid asteroids. precious metals (reward) 
+- UFOs: Fast special enemies with tractor beams and shields, burst into gems 
+- Monsters: Creepy enemies with a melee attack and or plasma (see xenon II)
+
+## End of the level 
+
+The level ends when a money target is made, dividing the progression up into a wealth race. You need to make enough money to buy new lives. Any money spent will make the next level longer? 
+
+# Plan 
+- [ ] Ship sprite 
+- [ ] Rotate 
+- [ ] Stars background (to show movent) 
+- [ ] Accelerate/Decelerate 
+- [ ] Background moves at a percentage of speed
+- [ ] Shoot bullets 
+- [ ] Spawn asteroids immobile 
+- [ ] Shoot asteroids 
+- [ ] Asteroids move 
+- [ ] Asteroids rotate 
+- [ ] Asteroids fall apart into smaller 
+
+
+# Build 
+
+## Windows
+
+Tested with [python 3.14](https://www.python.org/downloads/windows/) 
+This currently requires building pymunk from source, on windows with [MSVC](https://visualstudio.microsoft.com/visual-cpp-build-tools/) 
+From a terminal (e.g. git bash) with virtual environment activated (automatic in vscode)
+pip install -r requirements.txt
+
+## Linux 
+TODO, propbably easier with apt install python gcc 
+
+
+# Credits 
+
+* Ship art: Stephen Challener (Redshrike), hosted by [OpenGameArt.org](https://opengameart.org/content/space-ship-building-bits-volume-1)
