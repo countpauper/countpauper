@@ -2,6 +2,7 @@ import sys
 from window import *
 import arcade
 from ship import *
+from control import Control
 from pathlib import Path
 global window   # keep alive 
 
@@ -14,6 +15,7 @@ def main(args):
 
     window = Window(width=512, title="A*")
     window.add_sprite(player.sprite)
+    window.control(Control(player))
 
     arcade.run() 
 

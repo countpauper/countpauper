@@ -143,8 +143,8 @@ The controls in lager/bratwurst were a bit meh and online play takes too much ef
 The level ends when a money target is made, dividing the progression up into a wealth race. You need to make enough money to buy new lives. Any money spent will make the next level longer? 
 
 # Plan 
-- [ ] Ship sprite 
-- [ ] Rotate 
+- [x] Ship sprite 
+- [x] Rotate 
 - [ ] Stars background (to show movent) 
 - [ ] Accelerate/Decelerate 
 - [ ] Background moves at a percentage of speed
