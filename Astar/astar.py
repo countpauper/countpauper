@@ -5,6 +5,8 @@ from ship import *
 from control import Control
 from pathlib import Path
 global window   # keep alive 
+from stars import Stars
+
 
 def main(args):
     print("A star 0.1")
@@ -14,7 +16,9 @@ def main(args):
     player = Ship(Model())
 
     window = Window(width=512, title="A*")
-    window.add_sprite(player.sprite)
+    stars = Stars(10000, 10000.0)
+    window.add(player)
+    window.add(stars)
     window.control(Control(player))
 
     arcade.run() 

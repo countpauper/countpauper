@@ -145,10 +145,10 @@ The level ends when a money target is made, dividing the progression up into a w
 # Plan 
 - [x] Ship sprite 
 - [x] Rotate 
-- [ ] Stars background (to show movent) 
+- [x] Stars background (to show movent) 
 - [ ] Accelerate/Decelerate 
-- [ ] Background moves at a percentage of speed
 - [ ] Shoot bullets 
+- [ ] Background moves at a percentage of speed
 - [ ] Spawn asteroids immobile 
 - [ ] Shoot asteroids 
 - [ ] Asteroids move 

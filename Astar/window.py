@@ -14,6 +14,9 @@ class Window(Window):
                         kwargs.get('title','game'))
         self.background_color = kwargs.get('bg',csscolor.BLACK)
         self.sprites=SpriteList()
+        self.drawlist=[]
+        self.updatelist=[]
+
         self.set_exclusive_mouse(exclusive=True)
         self.camera = Camera2D(
             projection=types.LBWH(-width//2, -height//2, width, height),
@@ -31,14 +34,23 @@ class Window(Window):
         self.controller.horizontal(dx)
 
     def on_update(self, delta):
+        for object in self.updatelist:
+            object.update(delta)
         self.controller.update(delta)
-        
+
     def on_draw(self):
         """Render the screen."""
 
         self.clear()
         self.camera.use()
+        for obj in self.drawlist:
+            obj.draw()
         self.sprites.draw()
 
-    def add_sprite(self, sprite):
-        self.sprites.append(sprite)
+    def add(self, object):
+        if hasattr(object, "sprite"):
+            self.sprites.append(object.sprite)
+        if hasattr(object, "draw"):
+            self.drawlist.append(object)
+        if hasattr( object, "update"):
+            self.updatelist.append(object)
