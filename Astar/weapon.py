@@ -1,11 +1,17 @@
+from arcade import load_texture 
+
 class Ammo: 
     def __init__(self):
-        self.name = "bullet"
-        self.texture = None # TODO 
-        self.speed = 100 
-        self.kinetic = 2
-        self.heat = 0
-        self.radius = 0
+        self.name = "sabot"
+        self.texture = load_texture(":projectiles:sabot.png")
+        self.speed = 100    # m/sec
+        self.life = 5       # sec
+        self.kinetic = 2    # hp/hit at 0 distance
+        self.heat = 0       # hp/hit at 0 distance
+        self.radius = 0     # m
+
+    def spawn(self, x, y, angle):
+        pass
 
 class Weapon:   # TODO this is a basic gun. Others may have different timing (delay, sustained fire, different projectiles)
     def __init__(self):

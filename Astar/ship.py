@@ -1,11 +1,9 @@
 from weapon import *
 from model import *
 from arcade import Sprite
+from pyglet.math import Vec3, Mat3
+
 import math
-
-
-def length(v):
-    return math.sqrt(v[0]*v[0] + v[1]*v[1])
 
 class Ship:
     FUNCTION_FIRE1 = 1
@@ -26,23 +24,22 @@ class Ship:
         self.sprite.center_x = 0
         self.sprite.center_y = 0
         self.sprite.scale = model.length / self.sprite.texture.height
-        self.velocity  = (0,0)
+        self.velocity  = Vec3(0,0, 1.0)
 
     def rotate(self, degrees):
         self.sprite.turn_right(degrees)
 
     def accelerate(self, g):
-        theta = (90-self.sprite.angle) * math.pi / 180.0
-        dv = (math.cos(theta) * g[0] - math.sin(theta) * g[1],
-                    math.sin(theta) * g[0] - math.cos(theta) * g[1])
-        self.velocity = (self.velocity[0] + dv[0], self.velocity[1]+dv[1])
-        print(f"Accelerate {length(g)}, velocity {length(self.velocity)}")
+        theta = (90-self.sprite.angle)
+        rot = Mat3().rotate(theta)
+        dv = rot @ g
+        self.velocity += dv
+        print(f"Accelerate {g.length()}, velocity {self.velocity.length()}")
 
     def update(self, delta):
-        self.velocity = (self.velocity[0] * (1.0-self.model.friction * delta),
-                          self.velocity[1] * (1.0-self.model.friction * delta))
-        self.sprite.center_x += self.velocity[0] * delta
-        self.sprite.center_y += self.velocity[1] * delta
+        self.velocity *= (1.0-self.model.friction * delta)
+        self.sprite.center_x += self.velocity.x * delta
+        self.sprite.center_y += self.velocity.y * delta
 
         for weapon in self.weapons.values():
             if weapon: 
