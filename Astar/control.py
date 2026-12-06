@@ -1,4 +1,6 @@
 import math
+import arcade 
+from ship import Ship
 
 class Dummy:
     def horizontal(self, delta):
@@ -7,10 +9,10 @@ class Dummy:
     def vertical(self, delta):
         print(f"vertical {delta} ")
 
-    def button_down(self, button):
+    def button_down(self, button, modifiers):
         print(f"Button down {button} ")
 
-    def button_up(self, button):
+    def button_up(self, button, modifiers):
         print(f"Button up {button} ")
 
     def update(self, delta):
@@ -21,6 +23,8 @@ class Control(Dummy):
         self.ship = ship
         self.dh = 0 
         self.dv = 0
+        self.fire={arcade.MOUSE_BUTTON_LEFT:Ship.FUNCTION_FIRE1, 
+                   arcade.MOUSE_BUTTON_RIGHT:Ship.FUNCTION_FIRE2}
 
     def horizontal(self, delta):
         self.dh += delta 
@@ -28,6 +32,16 @@ class Control(Dummy):
     def vertical(self, delta):
         self.dv += delta
 
+    def button_down(self, button, modifiers):
+        for key, fn in self.fire.items():
+            if key == button:
+                self.ship.trigger(fn)
+
+    def button_up(self, button, modifiers):
+        for key, fn in self.fire.items():
+            if key == button:
+                self.ship.release(fn)
+            
     def update(self, delta):
         if self.dh:
             rotation = self.ship.model.rotation(self.dh / delta)
@@ -42,4 +56,3 @@ class Control(Dummy):
             acceleration *= delta 
             self.ship.accelerate((acceleration,0))
             self.dv = 0
-    

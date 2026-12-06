@@ -33,6 +33,18 @@ class Window(Window):
         self.controller.vertical(dy)
         self.controller.horizontal(dx)
 
+    def on_mouse_press(self, x, y, button, modifiers):
+        self.controller.button_down(button, modifiers)
+
+    def on_mouse_release(self, x, y, button, modifiers):
+        self.controller.button_up(button, modifiers)
+
+    def on_key_press(self, symbol, modifiers):
+        self.controller.button_down(symbol, modifiers)
+
+    def on_key_release(self, symbol, modifiers):
+        self.controller.button_up(symbol, modifiers)
+
     def on_update(self, delta):
         for object in self.updatelist:
             object.update(delta)
