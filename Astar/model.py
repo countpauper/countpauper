@@ -1,31 +1,48 @@
 from arcade import load_texture 
 import math
+from pyglet.math import Vec2
+
+
+class Thruster:
+    FUNCTION_FWD = 4
+    FUNCTION_BACK =5
+    FUNCTION_LEFT = 6 
+    FUNCTION_RIGHT = 7
+
+    def __init__(self, acceleration, agility=0.5):
+        self.acceleration = acceleration
+        self.agility = agility 
 
 class Model:
     def __init__(self):
         self.texture = load_texture(":ships:basic.png")
         self.rotation_agility = 0.5                 # power curve exponent
-        reference_rate = 2000 # pixels/sec 
-        rotation_speed = 360.0                  # linear rotation speed soft cap (degrees per second)
-        self.rotation_scalar = rotation_speed /  math.pow(reference_rate, self.rotation_agility)
-        self.acceleration_agility = 0.5
-        acceleration = 100                # soft cap acceleration in m/s^2
-        self.acceleration_scalar = acceleration / math.pow(reference_rate, self.acceleration_agility)
-        self.deceleration_agility = 0.5
-        deceleration_speed = 200                # soft cap deceleration in m/s^2
-        self.deceleration_scalar = deceleration_speed / math.pow(reference_rate, self.deceleration_agility)
+        self.rotation_speed = 360.0
+
+        self.thrusters={
+            Thruster.FUNCTION_FWD:Thruster(Vec2(100, 0), 0.5),
+            Thruster.FUNCTION_BACK:Thruster(Vec2(-200, 0), 0.5),
+            Thruster.FUNCTION_RIGHT:Thruster(Vec2(0, 50), 0.45),
+            Thruster.FUNCTION_LEFT:Thruster(Vec2(0, -50), 0.45)
+        } 
         self.friction = 0.1                 # temporary until auto pilot brakes to hover 
         self.length = 32    # meter 
 
     def rotation(self, rate):
+        REFERENCE_RATE = 2000   # approximate maximum mouse per impulse move in pixels/sec 
+        rotation_scalar = self.rotation_speed /  math.pow(REFERENCE_RATE, self.rotation_agility)
         if rate > 0:
-            return self.rotation_scalar * math.pow(rate, self.rotation_agility)
+            return rotation_scalar * math.pow(rate, self.rotation_agility)
         else:
-            return -self.rotation_scalar * math.pow(-rate, self.rotation_agility)
+            return -rotation_scalar * math.pow(-rate, self.rotation_agility)
 
     def thrust(self, rate):
+        REFERENCE_RATE = 2000   # approximate maximum mouse per impulse move in pixels/sec 
         if rate > 0:
-            return self.acceleration_scalar * math.pow(rate, self.acceleration_agility)
+            thruster = self.thrusters[Thruster.FUNCTION_FWD]
         else:
-            return -self.deceleration_scalar * math.pow(-rate, self.deceleration_agility)
+            thruster = self.thrusters[Thruster.FUNCTION_BACK]
+            rate = - rate 
+        acceleration_scalar = math.pow(rate, thruster.agility) /  math.pow(REFERENCE_RATE, thruster.agility)
+        return thruster.acceleration * acceleration_scalar
 

@@ -24,6 +24,10 @@ class Projectile:
         self.life = self.ammo.life 
 
 class Weapon:   # TODO this is a basic gun. Others may have different timing (delay, sustained fire, different projectiles)
+    FUNCTION_FIRE1 = 1
+    FUNCTION_FIRE2 = 2
+    FUNCTION_FIRE3 = 3
+
     def __init__(self):
         self.name = "railgun"
         self.rate = 2.0         # Hz

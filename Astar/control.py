@@ -1,4 +1,5 @@
-from ship import Ship
+from weapon import Weapon
+from model import Thruster
 import arcade 
 from pyglet.math import Vec3
 
@@ -23,8 +24,10 @@ class Control(Dummy):
         self.ship = ship
         self.dh = 0 
         self.dv = 0
-        self.fire={arcade.MOUSE_BUTTON_LEFT:Ship.FUNCTION_FIRE1, 
-                   arcade.MOUSE_BUTTON_RIGHT:Ship.FUNCTION_FIRE2}
+        self.map={arcade.MOUSE_BUTTON_LEFT:Weapon.FUNCTION_FIRE1, 
+                   arcade.MOUSE_BUTTON_RIGHT:Weapon.FUNCTION_FIRE2,
+                   arcade.MOUSE_BUTTON_MIDDLE:Weapon.FUNCTION_FIRE3}
+        
 
     def horizontal(self, delta):
         self.dh += delta 
@@ -33,12 +36,12 @@ class Control(Dummy):
         self.dv += delta
 
     def button_down(self, button, modifiers):
-        for key, fn in self.fire.items():
+        for key, fn in self.map.items():
             if key == button:
                 self.ship.trigger(fn)
 
     def button_up(self, button, modifiers):
-        for key, fn in self.fire.items():
+        for key, fn in self.map.items():
             if key == button:
                 self.ship.release(fn)
             
@@ -52,7 +55,6 @@ class Control(Dummy):
 
         if self.dv:
             acceleration = self.ship.model.thrust(self.dv / delta)
-            print(f"Vertical {self.dv} / {delta*1000}ms = {self.dv/delta} rate. Acceleration {acceleration} m/s^2")
             acceleration *= delta 
-            self.ship.accelerate(Vec3(acceleration, 0, 1.0))
+            self.ship.accelerate(acceleration)
             self.dv = 0

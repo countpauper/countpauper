@@ -7,20 +7,12 @@ from star_math import from_homogeneous
 import math
 
 class Ship:
-    FUNCTION_FIRE1 = 1
-    FUNCTION_FIRE2 = 2
-    FUNCTION_FIRE3 = 3
-    FUNCTION_THRUST_FWD = 4
-    FUNCTION_THRUST_READ =5
-    FUNCTION_THRUST_LEFT = 6 
-    FUNCTION_TRHUST_RIGHT = 7
-
     def __init__(self, model):
         self.model = model
         self.weapons = {
-            Ship.FUNCTION_FIRE1:Weapon(), 
-            Ship.FUNCTION_FIRE2:None, 
-            Ship.FUNCTION_FIRE3:None}
+            Weapon.FUNCTION_FIRE1:Weapon(), 
+            Weapon.FUNCTION_FIRE2:None, 
+            Weapon.FUNCTION_FIRE3:None}
         self.sprite = Sprite(self.model.texture)
         self.sprite.center_x = 0
         self.sprite.center_y = 0
@@ -33,8 +25,8 @@ class Ship:
     def accelerate(self, g):
         theta = (90-self.sprite.angle)
         rot = Mat3().rotate(theta)
+        g = Vec3(g.x, g.y, 1.0)
         self.sprite.velocity += from_homogeneous(rot@g)
-        print(f"Accelerate {g.length()}, velocity {self.sprite.velocity.length()}")
 
     def update(self, delta):
         self.sprite.velocity *= (1.0-self.model.friction * delta)
@@ -47,7 +39,11 @@ class Ship:
     def trigger(self, function):
         if weapon := self.weapons.get(function):
             weapon.trigger()
+        if thruster := self.model.thrusters.get(function):
+            thruster.trigger()
 
     def release(self, function):
         if weapon := self.weapons.get(function):
             weapon.release()
+        if thruster := self.model.thrusters.get(function):
+            thruster.trigger()
