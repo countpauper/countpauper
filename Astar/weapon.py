@@ -46,24 +46,25 @@ class Weapon:
     def __init__(self, name, rate, offset):
         self.name = name
         self.rate = rate        # Hz
-        self.cooldown = None    # if a number, then firing 
+        self.cooldown = 0       # sec
+        self.triggered = False
         self.offset = offset 
 
     def trigger(self):
-        self.cooldown = 0 
+        self.triggered = True 
 
     def release(self):
-        self.cooldown = None
+        self.triggered = False
 
-    def fire(self, delta):
-        if self.cooldown is None:
-            return None
-        
+    def fire(self, delta):        
         self.cooldown -= delta 
-        if self.cooldown <= 0: 
-            self.cooldown += 1.0/self.rate  
-            assert self.cooldown > 0 # rate higher than update rate 
-            return Ammo()
+        if self.cooldown <= 0:
+            if self.triggered: 
+                self.cooldown += 1.0/self.rate
+                assert self.cooldown > 0 # rate higher than update rate 
+                return Ammo()
+            else:
+                self.cooldown = 0
         else:
             return None 
         
