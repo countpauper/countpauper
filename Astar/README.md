@@ -151,10 +151,9 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Strafe buttons
 - [x] Accelerate decelerate with buttons
 - [x] Camera follow
-- [ ] Background moves at a percentage of speed
-- [ ] Auto pilot = brake in the direction(s) the ship is not facing (after a delay?) instead of friction
-- [ ] Spawn asteroids immobile 
+- [ ] Spawn asteroids immobile within distance (5000? would need 300+ to have on average one on the screen of 500x500. Counterpoint: 4k resolution?) of player 
 - [ ] Shoot asteroids 
+- [ ] Clear asteroids too far from player and respawn on other side + random 
 - [ ] Asteroids move 
 - [ ] Asteroids rotate 
 - [ ] Asteroids fall apart into smaller 
@@ -163,6 +162,9 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] inelastic bounce fraction causes damage 
 - [ ] Ship destroyed (small explosion)
 - [ ] Remaining ammo included in destroyed explosion 
+- [ ] Background moves at a percentage of speed
+- [ ] Background infinite 
+- [ ] Auto pilot = brake in the direction(s) the ship is not facing (after a delay?) instead of friction
 
 
 

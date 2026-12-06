@@ -1,4 +1,4 @@
-from arcade import Window, SpriteList, csscolor, Camera2D, types
+from arcade import Window, Sprite, SpriteList, csscolor, Camera2D, types
 from control import Dummy
 from pyglet.math import Vec2
 
@@ -16,7 +16,6 @@ class Window(Window):
         self.background_color = kwargs.get('bg',csscolor.BLACK)
         self.sprites=SpriteList()
         self.drawlist=[]
-        self.updatelist=[]
         self.focus = None
 
         self.set_exclusive_mouse(exclusive=True)
@@ -48,7 +47,7 @@ class Window(Window):
         self.controller.button_up(symbol, modifiers)
 
     def on_update(self, delta):
-        for object in self.updatelist:
+        for object in self.sprites:
             object.update(delta)
         self.controller.update(delta)
 
@@ -71,11 +70,9 @@ class Window(Window):
         self.sprites.draw()
 
     def add(self, object):
-        if hasattr(object, "sprite"):
-            self.sprites.append(object.sprite)
+        if isinstance(object, Sprite):
+            self.sprites.append(object)
             if self.focus is None:
-                self.focus = object.sprite # first one added is the focus   
+                self.focus = object # first one added is the focus   
         if hasattr(object, "draw"):
             self.drawlist.append(object)
-        if hasattr( object, "update"):
-            self.updatelist.append(object)

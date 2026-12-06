@@ -12,16 +12,20 @@ class Ammo:
         self.heat = 0       # hp/hit at 0 distance
         self.radius = 0     # m
 
-class Projectile:
-    def __init__(self, ammo, x, y, angle ,velocity):
+class Projectile(Sprite):
+    def __init__(self, ammo, pos, angle ,velocity):
         self.ammo = ammo 
-        self.sprite = Sprite(self.ammo.texture)
-        self.sprite.center_x = x
-        self.sprite.center_y = y
-        self.sprite.angle = angle
+        super(Projectile, self).__init__(self.ammo.texture)
+        self.position = pos
+        self.angle = angle
         rot = Mat3().rotate(90 - angle)
-        self.sprite.velocity = velocity + from_homogeneous(rot @ Vec3(self.ammo.speed, 0, 1))
+        self.velocity = velocity + from_homogeneous(rot @ Vec3(self.ammo.speed, 0, 1))
         self.life = self.ammo.life 
+
+    def update(self, delta):
+        self.life -= delta 
+        if self.life <= 0:
+            self.kill()
 
 
 class Weapon:
@@ -29,11 +33,12 @@ class Weapon:
     FUNCTION_FIRE2 = 2
     FUNCTION_FIRE3 = 3
 
-    def __init__(self, name, rate):
+    def __init__(self, name, rate, offset):
         self.name = name
         self.rate = rate        # Hz
         self.cooldown = None    # if a number, then firing 
-    
+        self.offset = offset 
+
     def trigger(self):
         self.cooldown = 0 
 
