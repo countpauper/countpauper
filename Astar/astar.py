@@ -15,11 +15,9 @@ def main(args):
     arcade.resources.add_resource_handle("projectiles", Path("assets/projectiles").resolve())
 
     player = Ship(Model())
-
     window = Window(width=512, title="A*")
-    stars = Stars(10000, 10000.0)
     window.add(player)
-    window.add(stars)
+    window.add(Stars(10000, 10000.0))
     window.control(Control(player))
 
     arcade.run() 

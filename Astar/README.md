@@ -148,9 +148,9 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Stars background (to show movent) 
 - [x] Accelerate/Decelerate 
 - [x] Shoot bullets 
-- [ ] Strafe buttons
-- [ ] Accelerate decelerate with buttons
-- [ ] Camera follow
+- [x] Strafe buttons
+- [x] Accelerate decelerate with buttons
+- [x] Camera follow
 - [ ] Background moves at a percentage of speed
 - [ ] Auto pilot = brake in the direction(s) the ship is not facing (after a delay?) instead of friction
 - [ ] Spawn asteroids immobile 

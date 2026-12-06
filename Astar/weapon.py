@@ -13,24 +13,25 @@ class Ammo:
         self.radius = 0     # m
 
 class Projectile:
-    def __init__(self, ammo, x, y, angle):
+    def __init__(self, ammo, x, y, angle ,velocity):
         self.ammo = ammo 
         self.sprite = Sprite(self.ammo.texture)
         self.sprite.center_x = x
         self.sprite.center_y = y
         self.sprite.angle = angle
         rot = Mat3().rotate(90 - angle)
-        self.sprite.velocity = from_homogeneous(rot @ Vec3(self.ammo.speed, 0, 1))
+        self.sprite.velocity = velocity + from_homogeneous(rot @ Vec3(self.ammo.speed, 0, 1))
         self.life = self.ammo.life 
 
-class Weapon:   # TODO this is a basic gun. Others may have different timing (delay, sustained fire, different projectiles)
+
+class Weapon:
     FUNCTION_FIRE1 = 1
     FUNCTION_FIRE2 = 2
     FUNCTION_FIRE3 = 3
 
-    def __init__(self):
-        self.name = "railgun"
-        self.rate = 2.0         # Hz
+    def __init__(self, name, rate):
+        self.name = name
+        self.rate = rate        # Hz
         self.cooldown = None    # if a number, then firing 
     
     def trigger(self):

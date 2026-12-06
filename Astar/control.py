@@ -26,25 +26,35 @@ class Control(Dummy):
         self.dv = 0
         self.map={arcade.MOUSE_BUTTON_LEFT:Weapon.FUNCTION_FIRE1, 
                    arcade.MOUSE_BUTTON_RIGHT:Weapon.FUNCTION_FIRE2,
-                   arcade.MOUSE_BUTTON_MIDDLE:Weapon.FUNCTION_FIRE3}
+                   arcade.MOUSE_BUTTON_MIDDLE:Weapon.FUNCTION_FIRE3,
+                   ord('w'):Thruster.FUNCTION_FWD,
+                   ord('s'):Thruster.FUNCTION_BACK,
+                   ord('a'):Thruster.FUNCTION_LEFT,
+                   ord('d'):Thruster.FUNCTION_RIGHT}
         
 
     def horizontal(self, delta):
         self.dh += delta 
 
-    def vertical(self, delta):
-        self.dv += delta
+    # def vertical(self, delta):
+    #     self.dv += delta
 
     def button_down(self, button, modifiers):
         for key, fn in self.map.items():
             if key == button:
                 self.ship.trigger(fn)
+                break
+        else:
+            super(Control, self).button_down(button, modifiers)
 
     def button_up(self, button, modifiers):
         for key, fn in self.map.items():
             if key == button:
                 self.ship.release(fn)
-            
+                break
+        else:
+            super(Control, self).button_down(button, modifiers)
+
     def update(self, delta):
         if self.dh:
             rotation = self.ship.model.rotation(self.dh / delta)

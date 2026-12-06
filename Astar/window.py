@@ -1,5 +1,6 @@
 from arcade import Window, SpriteList, csscolor, Camera2D, types
 from control import Dummy
+from pyglet.math import Vec2
 
 class Window(Window):
     """
@@ -16,6 +17,7 @@ class Window(Window):
         self.sprites=SpriteList()
         self.drawlist=[]
         self.updatelist=[]
+        self.focus = None
 
         self.set_exclusive_mouse(exclusive=True)
         self.camera = Camera2D(
@@ -60,6 +62,9 @@ class Window(Window):
         """Render the screen."""
 
         self.clear()
+        if self.focus:
+            self.camera.position = Vec2(self.focus.center_x, self.focus.center_y)
+
         self.camera.use()
         for obj in self.drawlist:
             obj.draw()
@@ -68,6 +73,8 @@ class Window(Window):
     def add(self, object):
         if hasattr(object, "sprite"):
             self.sprites.append(object.sprite)
+            if self.focus is None:
+                self.focus = object.sprite # first one added is the focus   
         if hasattr(object, "draw"):
             self.drawlist.append(object)
         if hasattr( object, "update"):
