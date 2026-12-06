@@ -50,6 +50,12 @@ class Window(Window):
             object.update(delta)
         self.controller.update(delta)
 
+        for sprite in self.sprites:
+            # sprite.update(delta_time=delta) this is dumb and uses velocity as per update frame ... 
+            dp = sprite.velocity * delta
+            sprite.center_x += dp.x
+            sprite.center_y += dp.y
+
     def on_draw(self):
         """Render the screen."""
 

@@ -1,17 +1,27 @@
-from arcade import load_texture 
+from arcade import load_texture, Sprite
+from pyglet.math import Vec3, Mat3
+from star_math import from_homogeneous 
 
 class Ammo: 
     def __init__(self):
         self.name = "sabot"
         self.texture = load_texture(":projectiles:sabot.png")
-        self.speed = 100    # m/sec
+        self.speed = 150    # m/sec
         self.life = 5       # sec
         self.kinetic = 2    # hp/hit at 0 distance
         self.heat = 0       # hp/hit at 0 distance
         self.radius = 0     # m
 
-    def spawn(self, x, y, angle):
-        pass
+class Projectile:
+    def __init__(self, ammo, x, y, angle):
+        self.ammo = ammo 
+        self.sprite = Sprite(self.ammo.texture)
+        self.sprite.center_x = x
+        self.sprite.center_y = y
+        self.sprite.angle = angle
+        rot = Mat3().rotate(90 - angle)
+        self.sprite.velocity = from_homogeneous(rot @ Vec3(self.ammo.speed, 0, 1))
+        self.life = self.ammo.life 
 
 class Weapon:   # TODO this is a basic gun. Others may have different timing (delay, sustained fire, different projectiles)
     def __init__(self):

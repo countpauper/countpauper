@@ -147,7 +147,9 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Rotate 
 - [x] Stars background (to show movent) 
 - [x] Accelerate/Decelerate 
-- [ ] Shoot bullets 
+- [x] Shoot bullets 
+- [ ] Strafe buttons
+- [ ] Accelerate decelerate with buttons
 - [ ] Auto pilot = brake in the direction(s) the ship is not facing (after a delay?) instead of friction
 - [ ] Background moves at a percentage of speed
 - [ ] Spawn asteroids immobile 
@@ -155,6 +157,12 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Asteroids move 
 - [ ] Asteroids rotate 
 - [ ] Asteroids fall apart into smaller 
+- [ ] Screen shake when asteroid destroyed or other explosions 
+- [ ] Asteroids colide with player, elastic 
+- [ ] inelastic bounce fraction causes damage 
+- [ ] Ship destroyed (small explosion)
+- [ ] Remaining ammo included in destroyed explosion 
+
 
 
 # Build 

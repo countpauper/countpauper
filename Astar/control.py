@@ -54,5 +54,5 @@ class Control(Dummy):
             acceleration = self.ship.model.thrust(self.dv / delta)
             print(f"Vertical {self.dv} / {delta*1000}ms = {self.dv/delta} rate. Acceleration {acceleration} m/s^2")
             acceleration *= delta 
-            self.ship.accelerate(Vec3(acceleration,0, 0.0))
+            self.ship.accelerate(Vec3(acceleration, 0, 1.0))
             self.dv = 0

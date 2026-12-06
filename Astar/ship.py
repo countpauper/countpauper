@@ -1,7 +1,8 @@
 from weapon import *
 from model import *
-from arcade import Sprite
-from pyglet.math import Vec3, Mat3
+from arcade import Sprite, get_window
+from pyglet.math import Vec2, Mat3
+from star_math import from_homogeneous
 
 import math
 
@@ -23,8 +24,8 @@ class Ship:
         self.sprite = Sprite(self.model.texture)
         self.sprite.center_x = 0
         self.sprite.center_y = 0
+        self.sprite.velocity = Vec2(0,0)
         self.sprite.scale = model.length / self.sprite.texture.height
-        self.velocity  = Vec3(0,0, 1.0)
 
     def rotate(self, degrees):
         self.sprite.turn_right(degrees)
@@ -32,19 +33,16 @@ class Ship:
     def accelerate(self, g):
         theta = (90-self.sprite.angle)
         rot = Mat3().rotate(theta)
-        dv = rot @ g
-        self.velocity += dv
-        print(f"Accelerate {g.length()}, velocity {self.velocity.length()}")
+        self.sprite.velocity += from_homogeneous(rot@g)
+        print(f"Accelerate {g.length()}, velocity {self.sprite.velocity.length()}")
 
     def update(self, delta):
-        self.velocity *= (1.0-self.model.friction * delta)
-        self.sprite.center_x += self.velocity.x * delta
-        self.sprite.center_y += self.velocity.y * delta
+        self.sprite.velocity *= (1.0-self.model.friction * delta)
 
         for weapon in self.weapons.values():
             if weapon: 
                 if ammo:= weapon.fire(delta):
-                    print(f"Fire {ammo.name}")
+                    get_window().add(Projectile(ammo, self.sprite.center_x, self.sprite.center_y, self.sprite.angle))
 
     def trigger(self, function):
         if weapon := self.weapons.get(function):
