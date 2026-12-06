@@ -13,13 +13,16 @@ class Ammo:
         self.radius = 0     # m
 
 class Projectile(Sprite):
-    def __init__(self, ammo, pos, angle ,velocity):
+    def __rotation_matrix(self):
+        return Mat3().rotate(90 - self.angle)
+
+    def __init__(self, ammo, pos, angle, velocity):
         self.ammo = ammo 
         super(Projectile, self).__init__(self.ammo.texture)
         self.position = pos
         self.angle = angle
-        rot = Mat3().rotate(90 - angle)
-        self.velocity = velocity + from_homogeneous(rot @ Vec3(self.ammo.speed, 0, 1))
+        self.velocity = velocity + from_homogeneous(self.__rotation_matrix() @ 
+                                                    Vec3(self.ammo.speed, 0, 1))
         self.life = self.ammo.life 
 
     def update(self, delta):

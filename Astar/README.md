@@ -151,22 +151,30 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Strafe buttons
 - [x] Accelerate decelerate with buttons
 - [x] Camera follow
-- [ ] Spawn asteroids immobile within distance (5000? would need 300+ to have on average one on the screen of 500x500. Counterpoint: 4k resolution?) of player 
-- [ ] Shoot asteroids 
-- [ ] Clear asteroids too far from player and respawn on other side + random 
-- [ ] Asteroids move 
-- [ ] Asteroids rotate 
+- [x] Spawn asteroids immobile within distance (5000? would need 300+ to have on average one on the screen of 500x500. Counterpoint: 4k resolution?) of player 
+- [ ] Bug: quick click shoots faster than rate (split trigger and cooldown)
+- [ ] Shoot asteroids (remain gone)
+- [ ] Clear asteroids too far from player, respawn on (approximately) other side/ player movement vector within ring (view radius... despawn radius) 
+- [ ] Respawn up to target total asteroid mass 
+- [x] Asteroids move 
+- [x] Asteroids rotate 
 - [ ] Asteroids fall apart into smaller 
 - [ ] Screen shake when asteroid destroyed or other explosions 
 - [ ] Asteroids colide with player, elastic 
 - [ ] inelastic bounce fraction causes damage 
 - [ ] Ship destroyed (small explosion)
-- [ ] Remaining ammo included in destroyed explosion 
+- [ ] Remaining ammo included in destroyed explosion size 
 - [ ] Background moves at a percentage of speed
 - [ ] Background infinite 
+- [ ] Minerals 
+- [ ] Gems = $
+- [ ] Dust particle effect/cloud
+- [ ] Iron meteorites (hard, shiny)
+- [ ] Treasure 
+- [ ] Loot: heart 
+- [ ] Loot: ammo 
+- [ ] Loot: $
 - [ ] Auto pilot = brake in the direction(s) the ship is not facing (after a delay?) instead of friction
-
-
 
 # Build 
 
@@ -184,3 +192,4 @@ TODO, propbably easier with apt install python gcc
 # Credits 
 
 * Ship art: Stephen Challener (Redshrike), hosted by [OpenGameArt.org](https://opengameart.org/content/space-ship-building-bits-volume-1)
+* Asteroid art: warspan hosted by [OpenGameArt.org](https://opengameart.org/content/asteroid)
