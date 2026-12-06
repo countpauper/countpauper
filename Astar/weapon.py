@@ -1,11 +1,17 @@
-from arcade import load_texture, Sprite
+from arcade import load_texture, Sprite, resources as arcade_resources
 from pyglet.math import Vec3, Mat3
 from star_math import from_homogeneous 
 
 class Ammo: 
+    @classmethod 
+    def load_resources(cls, path):
+        arcade_resources.add_resource_handle("projectiles", path.resolve())
+        cls.texture = {
+            "sabot":load_texture(":projectiles:sabot.png")
+        }
     def __init__(self):
         self.name = "sabot"
-        self.texture = load_texture(":projectiles:sabot.png")
+        self.texture = Ammo.texture.get(self.name)
         self.speed = 150    # m/sec
         self.life = 5       # sec
         self.kinetic = 2    # hp/hit at 0 distance
@@ -13,6 +19,7 @@ class Ammo:
         self.radius = 0     # m
 
 class Projectile(Sprite):
+
     def __rotation_matrix(self):
         return Mat3().rotate(90 - self.angle)
 

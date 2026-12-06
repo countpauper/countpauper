@@ -7,6 +7,12 @@ from star_math import from_homogeneous
 import math
 
 class Ship(Sprite):
+    @classmethod 
+    def load_resources(cls, ship_path, projectile_path):
+        Model.load_resources(ship_path)
+        Ammo.load_resources(projectile_path)
+
+
     def __init__(self, model):
         self.model = model
         super(Ship,self).__init__(self.model.texture)

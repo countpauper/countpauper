@@ -1,4 +1,4 @@
-from arcade import load_texture 
+from arcade import load_texture, resources as arcade_resources
 import math
 from pyglet.math import Vec2
 
@@ -14,8 +14,14 @@ class Thruster:
         self.agility = agility 
 
 class Model:
+
+    @classmethod 
+    def load_resources(cls, path):
+        arcade_resources.add_resource_handle("ships", path.resolve())
+        cls.texture = load_texture(":ships:basic.png")
+
     def __init__(self):
-        self.texture = load_texture(":ships:basic.png")
+        self.texture = Model.texture 
         self.rotation_agility = 0.5                 # power curve exponent
         self.rotation_speed = 360.0
 

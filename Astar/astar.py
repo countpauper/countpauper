@@ -13,9 +13,7 @@ import random
 def main(args):
     print("A star 0.1")
 
-    arcade.resources.add_resource_handle("ships", Path("assets/ships").resolve())
-    arcade.resources.add_resource_handle("projectiles", Path("assets/projectiles").resolve())
-
+    Ship.load_resources(Path("assets/ships"), Path("assets/projectiles"))
     Asteroid.load_resources(Path("assets/asteroids"))
 
     player = Ship(Model())
