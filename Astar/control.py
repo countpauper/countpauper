@@ -39,8 +39,8 @@ class Control(Dummy):
     def horizontal(self, delta):
         self.dh += delta 
 
-    # def vertical(self, delta):
-    #     self.dv += delta
+    def vertical(self, delta):
+         self.dv += delta
 
     def button_down(self, button, modifiers):
         for key, fn in self.map.items():
@@ -61,13 +61,13 @@ class Control(Dummy):
     def update(self, delta):
         if self.dh:
             rotation = self.ship.model.rotation(self.dh / delta)
-           #  print(f"Horizontal {self.dh} / {delta*1000}ms = {self.dh/delta} rate. Rotation {rotation} deg/sec")
             rotation *= delta
             self.ship.rotate(rotation)
             self.dh = 0
 
-        if self.dv:
-            acceleration = self.ship.model.thrust(self.dv / delta)
-            acceleration *= delta 
-            self.ship.accelerate(acceleration)
-            self.dv = 0
+        # disabled to avoid janky movement
+        # if self.dv:
+        #     acceleration = self.ship.model.thrust(self.dv / delta)
+        #     acceleration *= delta 
+        #     self.ship.accelerate(acceleration)
+        #     self.dv = 0

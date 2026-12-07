@@ -153,8 +153,8 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Spawn asteroids immobile within distance (5000? would need 300+ to have on average one on the screen of 500x500. Counterpoint: 4k resolution?) of player 
 - [x] Bug: quick click shoots faster than rate (split trigger and cooldown)
 - [x] split Space from Window 
-- [ ] Shoot asteroids (remain gone)
-- [ ] Clear asteroids too far from player, respawn on (approximately) other side/ player movement vector within ring (view radius... despawn radius) 
+- [x] Shoot asteroids (remain gone)
+- [x] Clear asteroids too far from player, respawn on (approximately) other side/ player movement vector within ring (view radius... despawn radius) 
 - [ ] Respawn up to target total asteroid mass 
 - [x] Asteroids move 
 - [x] Asteroids rotate 

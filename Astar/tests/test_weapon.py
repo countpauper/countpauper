@@ -18,7 +18,7 @@ def test_weapon_fire_rate():
     assert weapon.fire(0.3)
 
 def test_weapon_coolsdown_before_triggered():
-    weapon = Weapon("catapult", 1.0)
+    weapon = Weapon("slingshot", 1.0)
     weapon.trigger()
     assert weapon.fire(0.1)
     weapon.release()

@@ -33,7 +33,8 @@ class Model:
         } 
         self.friction = 0.1                 # temporary until auto pilot brakes to hover 
         self.length = 32    # meter 
-
+        self.armor = 5 
+        
     def rotation(self, rate):
         REFERENCE_RATE = 2000   # approximate maximum mouse per impulse move in pixels/sec 
         rotation_scalar = self.rotation_speed /  math.pow(REFERENCE_RATE, self.rotation_agility)

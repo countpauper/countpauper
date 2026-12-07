@@ -20,7 +20,7 @@ def main(args):
     window = Window(width=512, title="A*")
     space.add(player)
     space.add(Stars(10000, 10000.0))
-    for _ in range(100):
+    while space.mass() < 100000000000:
         space.add(Asteroid(range(-1000,1000), range(-1000, 1000)))
     window.control(Control(player))
 

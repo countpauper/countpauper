@@ -1,6 +1,8 @@
 from arcade import Sprite, SpriteList
 
 class Space:
+    asteroid_radius = 3000
+
     def __init__(self):
         self.sprites=SpriteList(use_spatial_hash=False)
         self.drawlist=[]
@@ -18,17 +20,22 @@ class Space:
         else:
             raise TypeError(f"Space object {object} is not drawable")
 
+    def mass(self):
+        return sum(s.mass() if hasattr(s, "mass") else 0 for s in self.sprites)
+
     def update(self, delta):
         for sprite in self.sprites:
             sprite.update(delta)
             # sprite.update(delta_time=delta) this is dumb and uses velocity as per update frame ... 
             if (collision:=sprite.collision(self.sprites)) and (collision[1] < delta):
+                collision[0].hurt(sprite.kinetic, sprite.heat)
                 sprite.kill() 
                 break
             else:
                 dp = sprite.velocity * delta
                 sprite.center_x += dp.x
                 sprite.center_y += dp.y
+        print(f"total mass {self.mass()}")
 
 
 global space

@@ -16,6 +16,8 @@ class Projectile(Sprite):
                                                     Vec3(self.ammo.speed, 0, 1))
         self.life = self.ammo.life 
         self.radius = 0
+        self.kinetic = ammo.kinetic
+        self.heat = ammo.heat
 
     def update(self, delta):
         self.life -= delta 

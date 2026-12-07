@@ -23,6 +23,7 @@ class Window(Window):
             position=(0, 0),
             zoom=1.0,
         )
+        self.camera.use()        
         self.controller = Dummy()
 
     def control(self, controller):
@@ -54,10 +55,11 @@ class Window(Window):
         """Render the screen."""
 
         self.clear()
+        self.camera.use()
         
         if focus := self.controller.ship:
             self.camera.position = Vec2(focus.center_x, focus.center_y)
 
-        self.camera.use()
+
         space.draw()
 

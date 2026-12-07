@@ -24,7 +24,7 @@ class Ship(Sprite):
         self.velocity = Vec2(0,0)
         self.scale = model.length / self.texture.height
         self.radius = model.length * 0.5 
-
+        self.hitpoints = model.armor
         self.weapons = {
             Weapon.FUNCTION_FIRE1:Weapon("railgun", 2.0, Vec2(18,0)), 
             Weapon.FUNCTION_FIRE2:None, 
@@ -48,6 +48,11 @@ class Ship(Sprite):
         g = Vec3(g.x, g.y, 1.0)
         self.velocity += from_homogeneous(self.__rotmatrix() @ g)
 
+    def hurt(self, kinetic, heat):
+        self.hitpoints -= kinetic + heat # TODO resistance 
+        if self.hitpoints <= 0: 
+            self.kill()
+    
     def update(self, delta):
         for thruster, triggered in self.thrusters.items(): 
             if triggered: 
