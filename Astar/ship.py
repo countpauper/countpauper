@@ -1,7 +1,9 @@
-from weapon import *
+from ammunition import Ammunition
+from weapon import Weapon
+from projectile import Projectile
 from model import *
 from arcade import Sprite
-from pyglet.math import Vec2, Mat3
+from pyglet.math import Vec2, Vec3, Mat3
 from star_math import from_homogeneous
 from space import space
 
@@ -11,7 +13,7 @@ class Ship(Sprite):
     @classmethod 
     def load_resources(cls, ship_path, projectile_path):
         Model.load_resources(ship_path)
-        Ammo.load_resources(projectile_path)
+        Ammunition.load_resources(projectile_path)
 
 
     def __init__(self, model):
@@ -21,6 +23,7 @@ class Ship(Sprite):
         self.center_y = 0
         self.velocity = Vec2(0,0)
         self.scale = model.length / self.texture.height
+        self.radius = model.length * 0.5 
 
         self.weapons = {
             Weapon.FUNCTION_FIRE1:Weapon("railgun", 2.0, Vec2(18,0)), 
@@ -38,6 +41,9 @@ class Ship(Sprite):
         theta = (90-self.angle)
         return Mat3().rotate(theta)
 
+    def collision(self, sprites):
+        return None
+    
     def accelerate(self, g):
         g = Vec3(g.x, g.y, 1.0)
         self.velocity += from_homogeneous(self.__rotmatrix() @ g)

@@ -25,8 +25,12 @@ class Space:
         for sprite in self.sprites:
             # sprite.update(delta_time=delta) this is dumb and uses velocity as per update frame ... 
             dp = sprite.velocity * delta
-            sprite.center_x += dp.x
-            sprite.center_y += dp.y
+            if collision:=sprite.collision(self.sprites):
+                if collision[1] < delta:
+                    sprite.kill()
+            else:
+                sprite.center_x += dp.x
+                sprite.center_y += dp.y
 
 
 global space

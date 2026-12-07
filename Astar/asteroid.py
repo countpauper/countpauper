@@ -21,6 +21,8 @@ class Asteroid(Sprite):
         self.change_angle = random.uniform(-10, 10)
         # TODO: random material composition for density? 
         self.scale = random.gauss(1.0, 0.5)
+        self.radius = self.texture.width * 0.5 * self.scale[0] # TODO more accurate graphics 
+
         # TODO: random discoloration in the low saturation colors, does it say something about loot? 
         self.rgb = Color(
             random.randrange(160, 255),
@@ -33,3 +35,6 @@ class Asteroid(Sprite):
 
     def update(self, delta):
         pass
+
+    def collision(self, sprites):
+        return None
