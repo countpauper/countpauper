@@ -19,16 +19,14 @@ class Space:
             raise TypeError(f"Space object {object} is not drawable")
 
     def update(self, delta):
-        for object in self.sprites:
-            object.update(delta)
-
         for sprite in self.sprites:
+            sprite.update(delta)
             # sprite.update(delta_time=delta) this is dumb and uses velocity as per update frame ... 
-            dp = sprite.velocity * delta
-            if collision:=sprite.collision(self.sprites):
-                if collision[1] < delta:
-                    sprite.kill()
+            if (collision:=sprite.collision(self.sprites)) and (collision[1] < delta):
+                sprite.kill() 
+                break
             else:
+                dp = sprite.velocity * delta
                 sprite.center_x += dp.x
                 sprite.center_y += dp.y
 

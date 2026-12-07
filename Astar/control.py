@@ -23,7 +23,6 @@ class Dummy:
         print(f"Tick {delta*1000} ms")
 
 class Control(Dummy):
-
     def __init__(self, ship):
         self.ship = ship
         self.dh = 0 

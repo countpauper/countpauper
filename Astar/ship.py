@@ -59,7 +59,8 @@ class Ship(Sprite):
             if weapon: 
                 if ammo:= weapon.fire(delta):
                     pos = self.position
-                    pos += from_homogeneous(self.__rotmatrix() @ Vec3(weapon.offset.x, weapon.offset.y, 1))
+                    if offset:= weapon.offset:
+                        pos += from_homogeneous(self.__rotmatrix() @ Vec3(offset.x, offset.y, 1))
                     space.add(Projectile(ammo, pos, self.angle, self.velocity))
 
     def trigger(self, function):
