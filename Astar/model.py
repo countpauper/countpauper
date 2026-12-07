@@ -28,8 +28,8 @@ class Model:
         self.thrusters={
             Thruster.FUNCTION_FWD:Thruster(Vec2(100, 0), 0.5),
             Thruster.FUNCTION_BACK:Thruster(Vec2(-200, 0), 0.5),
-            Thruster.FUNCTION_RIGHT:Thruster(Vec2(0, 50), 0.45),
-            Thruster.FUNCTION_LEFT:Thruster(Vec2(0, -50), 0.45)
+            Thruster.FUNCTION_RIGHT:Thruster(Vec2(0, -50), 0.45),
+            Thruster.FUNCTION_LEFT:Thruster(Vec2(0, 50), 0.45)
         } 
         self.friction = 0.1                 # temporary until auto pilot brakes to hover 
         self.length = 32    # meter 

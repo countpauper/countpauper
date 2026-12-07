@@ -1,6 +1,7 @@
-from arcade import Window, Sprite, SpriteList, csscolor, Camera2D, types
+from arcade import Window, Sprite, csscolor, Camera2D, types
 from control import Dummy
 from pyglet.math import Vec2
+from space import Space, space
 
 class Window(Window):
     """
@@ -14,9 +15,7 @@ class Window(Window):
         super().__init__(width, height,
                         kwargs.get('title','game'))
         self.background_color = kwargs.get('bg',csscolor.BLACK)
-        self.sprites=SpriteList()
-        self.drawlist=[]
-        self.focus = None
+
 
         self.set_exclusive_mouse(exclusive=True)
         self.camera = Camera2D(
@@ -47,32 +46,18 @@ class Window(Window):
         self.controller.button_up(symbol, modifiers)
 
     def on_update(self, delta):
-        for object in self.sprites:
-            object.update(delta)
         self.controller.update(delta)
 
-        for sprite in self.sprites:
-            # sprite.update(delta_time=delta) this is dumb and uses velocity as per update frame ... 
-            dp = sprite.velocity * delta
-            sprite.center_x += dp.x
-            sprite.center_y += dp.y
+        space.update(delta)
 
     def on_draw(self):
         """Render the screen."""
 
         self.clear()
-        if self.focus:
-            self.camera.position = Vec2(self.focus.center_x, self.focus.center_y)
+        
+        if focus := self.controller.ship:
+            self.camera.position = Vec2(focus.center_x, focus.center_y)
 
         self.camera.use()
-        for obj in self.drawlist:
-            obj.draw()
-        self.sprites.draw()
+        space.draw()
 
-    def add(self, object):
-        if isinstance(object, Sprite):
-            self.sprites.append(object)
-            if self.focus is None:
-                self.focus = object # first one added is the focus   
-        if hasattr(object, "draw"):
-            self.drawlist.append(object)

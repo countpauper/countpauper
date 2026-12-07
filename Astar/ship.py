@@ -1,8 +1,9 @@
 from weapon import *
 from model import *
-from arcade import Sprite, get_window
+from arcade import Sprite
 from pyglet.math import Vec2, Mat3
 from star_math import from_homogeneous
+from space import space
 
 import math
 
@@ -53,7 +54,7 @@ class Ship(Sprite):
                 if ammo:= weapon.fire(delta):
                     pos = self.position
                     pos += from_homogeneous(self.__rotmatrix() @ Vec3(weapon.offset.x, weapon.offset.y, 1))
-                    get_window().add(Projectile(ammo, pos, self.angle, self.velocity))
+                    space.add(Projectile(ammo, pos, self.angle, self.velocity))
 
     def trigger(self, function):
         if weapon := self.weapons.get(function):

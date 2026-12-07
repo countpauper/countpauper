@@ -5,11 +5,10 @@ A game that won't take my years to not finish.
 # Design 
 
 ## Rendering 
-python arcade
+python [Arcade](https://api.arcade.academy/en/stable/api_docs/api/sprites.html#arcade.Sprite)
 Polygon (texture) plane and line lasers, bullets 
-Rotating textures for particles 
-Distant stars at different scale are just dots of white to gray colors with a little yellow/red/blue hue perhaps 
-
+Rotating textures for asteroids 
+Distant stars at different scale are just dots of white to gray colors
 
 ## Physics 
 Asteroids (and explosions) particle system. Start easy with just asteroids and splitting. 
@@ -153,12 +152,14 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Camera follow
 - [x] Spawn asteroids immobile within distance (5000? would need 300+ to have on average one on the screen of 500x500. Counterpoint: 4k resolution?) of player 
 - [x] Bug: quick click shoots faster than rate (split trigger and cooldown)
+- [x] split Space from Window 
 - [ ] Shoot asteroids (remain gone)
 - [ ] Clear asteroids too far from player, respawn on (approximately) other side/ player movement vector within ring (view radius... despawn radius) 
 - [ ] Respawn up to target total asteroid mass 
 - [x] Asteroids move 
 - [x] Asteroids rotate 
 - [ ] Asteroids fall apart into smaller 
+- [ ] Realign&rescale asteroid to fit in 64pix radius circles
 - [ ] Screen shake when asteroid destroyed or other explosions 
 - [ ] Asteroids colide with player, elastic 
 - [ ] inelastic bounce fraction causes damage 

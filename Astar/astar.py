@@ -18,10 +18,10 @@ def main(args):
 
     player = Ship(Model())
     window = Window(width=512, title="A*")
-    window.add(player)
-    window.add(Stars(10000, 10000.0))
+    space.add(player)
+    space.add(Stars(10000, 10000.0))
     for _ in range(100):
-        window.add(Asteroid(range(-1000,1000), range(-1000, 1000)))
+        space.add(Asteroid(range(-1000,1000), range(-1000, 1000)))
     window.control(Control(player))
 
     arcade.run() 

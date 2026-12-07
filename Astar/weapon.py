@@ -31,7 +31,7 @@ class Projectile(Sprite):
         self.velocity = velocity + from_homogeneous(self.__rotation_matrix() @ 
                                                     Vec3(self.ammo.speed, 0, 1))
         self.life = self.ammo.life 
-
+        
     def update(self, delta):
         self.life -= delta 
         if self.life <= 0:
