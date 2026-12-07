@@ -1,4 +1,5 @@
 from arcade import load_texture, resources as arcade_resources
+from pathlib import Path
 
 class Ammunition: 
     texture = dict()
@@ -21,3 +22,5 @@ class Ammunition:
         self.kinetic = 2    # hp/hit at 0 distance
         self.heat = 0       # hp/hit at 0 distance
         self.radius = 0     # impact radius (m)
+
+Ammunition.load_resources(Path("assets/projectiles"))

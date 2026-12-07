@@ -3,18 +3,13 @@ from weapon import Weapon
 from projectile import Projectile
 from model import *
 from arcade import Sprite
-from pyglet.math import Vec2, Vec3, Mat3
-from star_math import from_homogeneous
+from star_math import rotate
 from space import space
+from pyglet.math import Vec2, Vec3, Mat3
 
 import math
 
 class Ship(Sprite):
-    @classmethod 
-    def load_resources(cls, ship_path, projectile_path):
-        Model.load_resources(ship_path)
-        Ammunition.load_resources(projectile_path)
-
 
     def __init__(self, model):
         self.model = model
@@ -37,16 +32,12 @@ class Ship(Sprite):
         self.turn_right(degrees)
 
 
-    def __rotmatrix(self):
-        theta = (90-self.angle)
-        return Mat3().rotate(theta)
 
     def collision(self, sprites):
         return None
     
     def accelerate(self, g):
-        g = Vec3(g.x, g.y, 1.0)
-        self.velocity += from_homogeneous(self.__rotmatrix() @ g)
+        self.velocity += rotate(g, 90 - self.angle)
 
     def hurt(self, kinetic, heat):
         self.hitpoints -= kinetic + heat # TODO resistance 
@@ -65,7 +56,7 @@ class Ship(Sprite):
                 if ammo:= weapon.fire(delta):
                     pos = self.position
                     if offset:= weapon.offset:
-                        pos += from_homogeneous(self.__rotmatrix() @ Vec3(offset.x, offset.y, 1))
+                        pos += rotate(offset, 90 - self.angle)
                     space.add(Projectile(ammo, pos, self.angle, self.velocity))
 
     def trigger(self, function):
@@ -79,3 +70,4 @@ class Ship(Sprite):
             weapon.release()
         if function in self.thrusters:
             self.thrusters[function] = False
+

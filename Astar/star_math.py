@@ -1,8 +1,11 @@
-from pyglet.math import Vec3, Vec2
+from pyglet.math import Vec3, Vec2, Mat3
 import math 
 
 def from_homogeneous(v3):
     return Vec2(v3.x/v3.z, v3.y/v3.z)
+
+def rotate(v, angle):
+    return from_homogeneous(Mat3().rotate(angle) @ Vec3(v[0], v[1], 1.0))
 
 def dot_product(v0, v1):
     return sum(e0*e1 for e0,e1 in zip(v0,v1))

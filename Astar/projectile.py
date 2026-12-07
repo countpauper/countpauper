@@ -1,19 +1,15 @@
 from arcade import Sprite
 from pyglet.math import Vec3, Mat3, Vec2
-from star_math import from_homogeneous, collision
+from star_math import from_homogeneous, collision, rotate
 
 class Projectile(Sprite):
-
-    def __rotation_matrix(self):
-        return Mat3().rotate(90 - self.angle)
 
     def __init__(self, ammo, pos, angle, velocity):
         self.ammo = ammo 
         super(Projectile, self).__init__(self.ammo.texture)
         self.position = pos
         self.angle = angle
-        self.velocity = velocity + from_homogeneous(self.__rotation_matrix() @ 
-                                                    Vec3(self.ammo.speed, 0, 1))
+        self.velocity = velocity + rotate((self.ammo.speed,0), 90 - self.angle)
         self.life = self.ammo.life 
         self.radius = 0
         self.kinetic = ammo.kinetic

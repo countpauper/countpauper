@@ -155,7 +155,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] split Space from Window 
 - [x] Shoot asteroids (remain gone)
 - [x] Clear asteroids too far from player, respawn on (approximately) other side/ player movement vector within ring (view radius... despawn radius) 
-- [ ] Respawn up to target total asteroid mass 
+- [x] Respawn up to target total asteroid mass 
 - [x] Asteroids move 
 - [x] Asteroids rotate 
 - [ ] Asteroids fall apart into smaller 

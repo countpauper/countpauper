@@ -1,6 +1,7 @@
 from arcade import load_texture, resources as arcade_resources
 import math
 from pyglet.math import Vec2
+from pathlib import Path
 
 
 class Thruster:
@@ -53,3 +54,5 @@ class Model:
         acceleration_scalar = math.pow(rate, thruster.agility) /  math.pow(REFERENCE_RATE, thruster.agility)
         return thruster.acceleration * acceleration_scalar
 
+
+Model.load_resources(Path("assets/ships"))
