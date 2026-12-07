@@ -12,14 +12,22 @@ class Projectile(Sprite):
         self.velocity = velocity + rotate((self.ammo.speed,0), 90 - self.angle)
         self.life = self.ammo.life 
         self.radius = 0
-        self.kinetic = ammo.kinetic
-        self.heat = ammo.heat
 
     def update(self, delta):
         self.life -= delta 
         if self.life <= 0:
             self.kill()
 
+    def damage(self, velocity):
+        return self.ammo.kinetic, self.ammo.heat
+
+    def hurt(self, damage):
+        self.kill()
+        return True
+
+    def explode(self, space):
+        self.life = 0
+        
     def collision(self, sprites):
         nearest = None 
         for sprite in sprites: 

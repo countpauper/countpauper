@@ -39,11 +39,17 @@ class Ship(Sprite):
     def accelerate(self, g):
         self.velocity += rotate(g, 90 - self.angle)
 
-    def hurt(self, kinetic, heat):
-        self.hitpoints -= kinetic + heat # TODO resistance 
-        if self.hitpoints <= 0: 
-            self.kill()
+    def damage(self, velocity):
+        return []
     
+    def hurt(self, damage):
+        self.hitpoints -= sum(damage) # TODO resistance 
+        # if self.hitpoints <= 0: 
+        #     self.kill()
+
+    def explode(self, space):
+        pass
+
     def update(self, delta):
         for thruster, triggered in self.thrusters.items(): 
             if triggered: 
