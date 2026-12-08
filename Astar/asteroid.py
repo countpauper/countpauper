@@ -15,18 +15,18 @@ class Asteroid(Sprite):
     @classmethod
     def load_resources(cls, path):
        arcade_resources.add_resource_handle("asteroids", path.resolve())
-       cls.sheet = load_spritesheet(":asteroids:asteroid_strip64.png")
-       cls.textures = cls.sheet.get_texture_grid((128,128), columns=64, count=64)
+       cls.sheet = load_spritesheet(":asteroids:asteroids.png")
+       cls.textures = cls.sheet.get_texture_grid((128,128), columns=16, count=64)
     
     def __init__(self, pos, radius=100):
-        # TODO: random texture
         super(Asteroid, self).__init__(random.choice(Asteroid.textures))
         self.position = pos
         self.angle = random.uniform(-180, 180)
         self.change_angle = random.uniform(-10, 10)
         # TODO: random material composition for density, color, loot
         self.density = 3000                         # kg/m^3
-        scale = (radius*2) / self.texture.width
+        margins = 4+4 # pixels where texture may exceed collision circle 
+        scale = (radius*2) / (self.texture.width - margins)
         self.scale = scale
         self.radius = radius # TODO more accurate graphics 
  
@@ -80,7 +80,10 @@ class Asteroid(Sprite):
             v=random_vector(random.uniform(1.0, self.radius * (1-s)))
             asteroid = Asteroid(self.position + v, self.radius * s)
             # TODO: explosion force applied to the mass of the new asteroids gives acceleration 
+            # Total Force could be linear to the mass difference between the original and the fragments
+            # TODO compute for the sizes what the % of remaining mass is
             asteroid.velocity = self.velocity + v
+            asteroid.rgb = self.rgb
             space.add(asteroid)
 
 Asteroid.load_resources(Path("assets/asteroids"))

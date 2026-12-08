@@ -52,8 +52,10 @@ class Space:
             
         self.add_asteroids(500, get_window().current_camera.position)
 
-        for sprite in self.sprites:
-            if (collision:=sprite.collision(self.sprites)) and (collision[1] < delta):
+        sprite_copy = list(self.sprites)
+        while sprite_copy:
+            sprite = sprite_copy.pop()
+            if (collision:=sprite.collision(sprite_copy)) and (collision[1] < delta):
                 bumpee = collision[0]
 
                 sprite.hurt(bumpee.damage(bumpee.velocity-sprite.velocity))

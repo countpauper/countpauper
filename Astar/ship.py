@@ -43,7 +43,7 @@ class Ship(Sprite):
         return []
     
     def hurt(self, damage):
-        self.hitpoints -= sum(damage) # TODO resistance 
+        self.hitpoints -= sum(damage)
         # if self.hitpoints <= 0: 
         #     self.kill()
 

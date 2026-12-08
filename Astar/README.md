@@ -158,23 +158,26 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Respawn up to target total asteroid mass 
 - [x] Asteroids move 
 - [x] Asteroids rotate 
-- [ ] Asteroids fall apart into smaller 
-- [ ] Realign&rescale asteroid to fit in 64pix radius circles
-- [ ] Screen shake when asteroid destroyed or other explosions 
+- [x] Asteroids fall apart into smaller 
+- [x] Realign&rescale asteroid to fit in 64pix radius circles
 - [ ] Asteroids colide with player, elastic 
 - [ ] inelastic bounce fraction causes damage 
 - [ ] Ship destroyed (small explosion)
-- [ ] Remaining ammo included in destroyed explosion size 
 - [ ] Background moves at a percentage of speed
 - [ ] Background infinite 
+- [ ] Add gems to 16/64 asteroids. Blue, green, cyan, white
 - [ ] Minerals 
-- [ ] Gems = $
+- [ ] Money sprite. Can just be credits ₵ sign if gem asteroid "explodes". Perhaps include amount on screen. Timeout after some seconds. No collision 
+- [ ] Gems = Money
+- [ ] Money display
 - [ ] Dust particle effect/cloud
-- [ ] Iron meteorites (hard, shiny)
+- [ ] Iron meteorites (hard, shiny, smooth out 16/64 asteroids)
+- [ ] Screen shake when asteroid destroyed or other explosions 
+- [ ] Remaining ammo included in destroyed ship explosion 
 - [ ] Treasure 
 - [ ] Loot: heart 
-- [ ] Loot: ammo 
-- [ ] Loot: $
+- [ ] Loot: ammo
+- [ ] Loot: money
 - [ ] Auto pilot = brake in the direction(s) the ship is not facing (after a delay?) instead of friction
 
 # Build 
