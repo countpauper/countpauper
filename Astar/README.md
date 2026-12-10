@@ -1,6 +1,25 @@
 # Astar
 
-A game that won't take my years to not finish. 
+A game that won't take me years to not finish. 
+
+# Build 
+
+## Windows
+
+Tested with [python 3.14](https://www.python.org/downloads/windows/) 
+This currently requires building pymunk from source, on windows with [MSVC](https://visualstudio.microsoft.com/visual-cpp-build-tools/) 
+From a terminal (e.g. git bash) with virtual environment activated (automatic in vscode)
+`pip install -r requirements.txt`
+
+## Linux 
+TODO, propbably easier with apt install python gcc 
+
+## Run 
+```
+source .venv/Scripts/activate
+python astar.py 
+```
+Use `python astar.py --help` for command line options.
 
 # Design 
 
@@ -185,11 +204,14 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Treasure 
 - [ ] Loot: heart 
 - [ ] Show health in HUD 
-- [ ] Simply buy screen (at any time) pauses game, space is a scene, use arcade gui ?
+- [ ] Simply buy screen (at any time) pauses game, space is a view, use arcade gui ?
 - [ ] Buy health/lives
 - [ ] Buy ship
 - [ ] All ships
 - [ ] Buy weapon
+- [ ] Sounds (Shoot, hit, asteroid destroyed, engine sound)
+- [ ] Sound volume & pan relative to camera 
+- [ ] Engine sound pitch with speed
 - [ ] All unguided projectile weapons (gattling, canon)
 - [ ] Rockets with ammo count
 - [ ] Show ammo in HUD 
@@ -207,17 +229,6 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Pirates fly towards player 
 - [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
 
-# Build 
-
-## Windows
-
-Tested with [python 3.14](https://www.python.org/downloads/windows/) 
-This currently requires building pymunk from source, on windows with [MSVC](https://visualstudio.microsoft.com/visual-cpp-build-tools/) 
-From a terminal (e.g. git bash) with virtual environment activated (automatic in vscode)
-pip install -r requirements.txt
-
-## Linux 
-TODO, propbably easier with apt install python gcc 
 
 
 # Credits 

@@ -10,10 +10,18 @@ class Window(Window):
 
     def __init__(self, **kwargs):
         # Call the parent class to set up the window
-        width = kwargs.get('width', 500)
+        width = kwargs.get('width', None)
         height = kwargs.get('height', width)
-        super().__init__(width, height,
-                        kwargs.get('title','game'))
+        if width is None:
+            width = 1920
+            height = 1080
+            fullscreen = True
+        else:
+            fullscreen = False
+        super().__init__(width=width, height=height,
+                        title=kwargs.get('title','game'),
+                        fullscreen=fullscreen,
+                        vsync=True)
         self.background_color = kwargs.get('bg',csscolor.BLACK)
 
 

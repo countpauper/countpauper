@@ -10,7 +10,7 @@
             "request": "launch",
             "program": "astar.py",
             "console": "internalConsole",
-            "args": []
+            "args": ["--width", "800"]
         }
     ]
 }

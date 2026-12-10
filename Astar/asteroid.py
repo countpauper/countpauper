@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 class Asteroid(Sprite):
-    spawn_radius = 2000
+    spawn_radius = 3000
     asteroids = 0
 
     @classmethod

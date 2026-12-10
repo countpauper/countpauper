@@ -1,6 +1,6 @@
 from asteroid import Asteroid
 from arcade import Sprite, SpriteList, get_window
-from star_math import rotate, bounce, first_collision
+from star_math import random_vector, bounce, first_collision
 import math
 import random
 from pyglet.math import Vec2
@@ -36,12 +36,11 @@ class Space:
     def mass(self):
         return sum(s.mass() if hasattr(s, "mass") else 0 for s in self.sprites)
 
-    def add_asteroids(self,  exclusion_range, center=Vec2(0,0)):
+    def spawn_asteroids(self,  exclusion_range, center=Vec2(0,0)):
         add_mass = Space.asteroid_mass - self.mass()
         while add_mass > 0:
             distance = random.choice(range(exclusion_range, Asteroid.spawn_radius))
-            angle = random.uniform(-180, 180)
-            pos = center + rotate((distance, 0), angle)
+            pos = center + random_vector(distance)
             asteroid = Asteroid(pos, max(10.0, random.gauss(64.0, 32.0)))
             collision = first_collision(asteroid, self.sprites, 1.0)
             if collision[0] is None:
@@ -93,7 +92,7 @@ class Space:
         for sprite in self.sprites:
             sprite.update(delta)
             
-        # self.add_asteroids(500, get_window().current_camera.position)
+        self.spawn_asteroids(get_window().width+200, get_window().current_camera.position)
 
         sprite_copy = list(self.sprites)
         while sprite_copy:
