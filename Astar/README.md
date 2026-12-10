@@ -188,13 +188,14 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Realign&rescale asteroid to fit in 64pix radius circles
 - [x] Asteroids colide with player, elastic 
 - [x] inelastic bounce fraction causes damage 
-- [ ] Command line option to change window size/WxH and document in README how to start
-- [ ] Background moves at a percentage of speed
+- [x] Command line option to change window size/WxH and document in README how to start
+- [x] Background moves at a percentage of speed
 - [ ] Background infinite 
-- [ ] Ship destroyed (small explosion)
+- [x] Ship destroyed (small explosion)
+- [ ] Ship explosion does heat damage
 - [ ] Add gems to 16/64 asteroids. Blue, green, cyan, white
 - [ ] Minerals 
-- [ ] Money sprite. Can just be credits ₵ sign if gem asteroid "explodes". Perhaps include amount on screen. Basic sprite. Timeout after some seconds. No collision 
+- [ ] Money sprite. Can just be credits ₵ sign if gem asteroid "explodes". Perhaps include amount on screen. Basic sprite. Timeout after some seconds. No collision (overlayer)
 - [ ] Gems = Money
 - [ ] Money display
 - [ ] Dust particle effect/cloud
@@ -235,3 +236,4 @@ The level ends when a money target is made, dividing the progression up into a w
 
 * Ship art: Stephen Challener (Redshrike), hosted by [OpenGameArt.org](https://opengameart.org/content/space-ship-building-bits-volume-1)
 * Asteroid art: warspan hosted by [OpenGameArt.org](https://opengameart.org/content/asteroid)
+* Particle art: JoesAlotofthing hosted by [OpenGameArt.org](https://opengameart.org/content/alot-of-particles-starour-special-effect-alotofparticles19)

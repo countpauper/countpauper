@@ -13,7 +13,6 @@ class Stars:
         self.normal = Stars.random(count * 0.4, size)
         self.bright = Stars.random(count * 0.1, size)
 
-    
     def draw(self):
         draw_points(self.dark, color.GRAY, size = 1.0)
         draw_points(self.dim, color.LIGHT_GRAY, size = 1.0)

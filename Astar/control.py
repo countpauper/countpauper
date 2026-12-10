@@ -1,5 +1,5 @@
 from weapon import Weapon
-from model import Thruster
+from model import Thruster, Model
 import arcade 
 from pyglet.math import Vec3
 
@@ -33,7 +33,8 @@ class Control(Dummy):
                    ord('w'):Thruster.FUNCTION_FWD,
                    ord('s'):Thruster.FUNCTION_BACK,
                    ord('a'):Thruster.FUNCTION_LEFT,
-                   ord('d'):Thruster.FUNCTION_RIGHT}
+                   ord('d'):Thruster.FUNCTION_RIGHT,
+                   65288:Model.FUNCTION_DESTRUCT}
         
 
     def horizontal(self, delta):

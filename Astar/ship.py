@@ -4,6 +4,7 @@ from model import *
 from arcade import Sprite
 from star_math import rotate, first_collision
 from space import space
+from explosion import Explosion
 from pyglet.math import Vec2
 
 import math
@@ -12,9 +13,8 @@ class Ship(Sprite):
 
     def __init__(self, model):
         self.model = model
-        super(Ship,self).__init__(self.model.texture)
-        self.center_x = 0
-        self.center_y = 0
+        super(Ship,self).__init__(self.model.texture, 
+                                  center_x = 0, center_y = 0, angle=0)
         self.velocity = Vec2(0,0)
         self.scale = model.length / self.texture.height
         self.radius = model.length * 0.5 
@@ -49,10 +49,12 @@ class Ship(Sprite):
         self.hitpoints -= sum(damage)
         if self.hitpoints <= 0: 
             print(f"{self.model.name} ship died {self.hitpoints}")
-            self.kill()
+            return True
+        return False
 
     def explode(self, space):
-        pass
+        self.kill()
+        space.add(Explosion(self.position, 100))
 
     def update(self, delta):
         for thruster, triggered in self.thrusters.items(): 
@@ -74,7 +76,9 @@ class Ship(Sprite):
             weapon.trigger()
         if function in self.thrusters:
             self.thrusters[function] = True
-
+        if function == Model.FUNCTION_DESTRUCT:
+            self.explode(space)
+    
     def release(self, function):
         if weapon := self.weapons.get(function):
             weapon.release()

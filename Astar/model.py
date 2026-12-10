@@ -9,13 +9,14 @@ class Thruster:
     FUNCTION_BACK =5
     FUNCTION_LEFT = 6 
     FUNCTION_RIGHT = 7
-
+    
     def __init__(self, acceleration, agility=0.5):
         self.acceleration = acceleration
         self.agility = agility
         self.mass = acceleration.length() * 100
 
 class Model:
+    FUNCTION_DESTRUCT = 8
 
     @classmethod 
     def load_resources(cls, path):

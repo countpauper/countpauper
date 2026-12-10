@@ -53,7 +53,11 @@ def first_collision(a, sprites, threshold):
 def bounce(mass1, velocity1, mass2, velocity2, normal, elasticity=1.0):
     if normal.length_squared()==0:
         return velocity1 
-
+    if mass1==0:
+        return Vec2(0,0)
+    if mass2==0:
+        return velocity1 
+    
     v_rel = velocity1 - velocity2
     vn = v_rel.dot(normal)
 

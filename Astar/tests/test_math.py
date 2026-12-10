@@ -27,6 +27,8 @@ def test_bounce():
     assert bounce(1, Vec2(1,0), 3, Vec2(0,0), Vec2(-1,0)) == Vec2(-0.5, 0)          # share momentum by weight 
     assert bounce(1, Vec2(1,0), 1, Vec2(0,0), Vec2(0,0)) == Vec2(1,0)               # not normal 
     assert bounce(1, Vec2(1,1), 1, Vec2(1,-1), Vec2(-1,0)) == Vec2(1,1)             # no relative along normal 
+    assert bounce(0, Vec2(1,0), 1, Vec2(0, 0), Vec2(-1,0)) == Vec2(0, 0)            # no mass
+    assert bounce(1, Vec2(0,1), 0, Vec2(0, 0), Vec2(0,-1)) == Vec2(0,1)             # no obstacle 
 
 def test_random_vector():
     assert random_vector(1).length() == approx(1.0)

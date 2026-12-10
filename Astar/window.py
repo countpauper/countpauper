@@ -31,6 +31,13 @@ class Window(Window):
             position=(0, 0),
             zoom=1.0,
         )
+        self.star_camera = Camera2D(
+            projection=types.LBWH(-width//2, -height//2, width, height),
+            position = (0,0),
+            zoom=1.0,
+        )
+        self.star_perspective = 0.2
+
         self.camera.use()        
         self.controller = Dummy()
 
@@ -63,11 +70,11 @@ class Window(Window):
         """Render the screen."""
 
         self.clear()
-        self.camera.use()
+
         
         if focus := self.controller.ship:
             self.camera.position = Vec2(focus.center_x, focus.center_y)
-
+        self.star_camera.position = self.camera.position * self.star_perspective      
 
         space.draw()
 

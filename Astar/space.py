@@ -21,8 +21,10 @@ class Space:
         self.drawlist=[]
 
     def draw(self):
+        get_window().star_camera.use()
         for obj in self.drawlist:
             obj.draw()
+        get_window().camera.use()        
         self.sprites.draw()
 
     def add(self, object):
