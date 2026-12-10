@@ -12,7 +12,8 @@ class Thruster:
 
     def __init__(self, acceleration, agility=0.5):
         self.acceleration = acceleration
-        self.agility = agility 
+        self.agility = agility
+        self.mass = acceleration.length() * 100
 
 class Model:
 
@@ -23,7 +24,7 @@ class Model:
 
     def __init__(self):
         self.texture = Model.texture 
-        self.rotation_agility = 0.5                 # power curve exponent
+        self.rotation_agility = 0.5                 # power curve exponent. TODO from mass/engine size
         self.rotation_speed = 360.0
 
         self.thrusters={
@@ -35,7 +36,15 @@ class Model:
         self.friction = 0.1                 # temporary until auto pilot brakes to hover 
         self.length = 32    # meter 
         self.armor = 5 
-        
+
+        self.elasticity = 0.5 
+        self.brittleness = 2                # roughly linear with Charpy impact energy (J)
+
+    def mass(self): 
+        # 1m thick hardned steel sphere + engines 
+        # TODO armor amount ?
+        return math.pi * self.length * self.length * 7900 + sum(t.mass for t in self.thrusters.values())    
+ 
     def rotation(self, rate):
         REFERENCE_RATE = 2000   # approximate maximum mouse per impulse move in pixels/sec 
         rotation_scalar = self.rotation_speed /  math.pow(REFERENCE_RATE, self.rotation_agility)

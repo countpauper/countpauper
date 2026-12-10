@@ -91,13 +91,20 @@ With the money the player can buy: different ships. The basic ship is slow, medi
 The ships probably come best in archetypes: 
 - Racer: high speed, high agility, low armor, low weapon, medium cost       (3+3+1+1-2 =5)
 - Fighter: medium speed, medium agility, medium armor, low weapon, medium cost  (2+2+2+1-2 =5)
-- Miner: low speed, mediu agility, high armor, low weapon, medium cost (1+2+3+1-2 =5)
+- Miner: low speed, low agility, Very high armor, low weapon, medium cost (1+1+4+1-2 =5)
 - Pirate: medium speed, medium agility, low armor, medium weapon, medium cost (2+2+1+2-2 =5)
 - Cruiser: low speed, low agility, high armor, high weapon, high cost (1+1+3+3-3 = 5)
 - Bomber: medium speed, low agility, low armor, high weapon, medium cost (2+1+1+3-2 = 5)
 
+## Ship statistics 
+- Speed: mostly maximum speed in meters per second. There is only one maximum speed in space, but there's a drop off. Perhaps this is just 1/mass 
+- agility: strength of thrusters (N) determines acceleration/turning speed 
+- Armor: thickness/hardness determines amount of energy causing damage VS the target in kinetic collisions 
+- Weapon: Number of weapon points
+- Cost: Credits. Could be slightly exponential  e.g price = basic * 2^n, so a cruiser is 8x the price of a basic 
+ 
 Each has a sprite. that just rotates, perhaps with a little engine flame to show turn/accelerate/decelerate
-
+- 
 ## Weapons 
 The player can also buy many weapons (see Xenon, Lager) 
 - Rail gun: fast projectile, low damage, straight, medium rate (2Hz)
@@ -167,7 +174,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Background infinite 
 - [ ] Add gems to 16/64 asteroids. Blue, green, cyan, white
 - [ ] Minerals 
-- [ ] Money sprite. Can just be credits ₵ sign if gem asteroid "explodes". Perhaps include amount on screen. Timeout after some seconds. No collision 
+- [ ] Money sprite. Can just be credits ₵ sign if gem asteroid "explodes". Perhaps include amount on screen. Basic sprite. Timeout after some seconds. No collision 
 - [ ] Gems = Money
 - [ ] Money display
 - [ ] Dust particle effect/cloud
@@ -178,6 +185,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Loot: heart 
 - [ ] Loot: ammo
 - [ ] Loot: money
+- [ ] Engine exhaust locations and flames/sizes (color?) 
 - [ ] Auto pilot = brake in the direction(s) the ship is not facing (after a delay?) instead of friction
 
 # Build 

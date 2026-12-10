@@ -1,6 +1,6 @@
 from arcade import Sprite
-from pyglet.math import Vec3, Mat3, Vec2
-from star_math import from_homogeneous, collision, rotate
+from pyglet.math import Vec2
+from star_math import first_collision, rotate
 
 class Projectile(Sprite):
 
@@ -11,6 +11,7 @@ class Projectile(Sprite):
         self.angle = angle
         self.velocity = velocity + rotate((self.ammo.speed,0), 90 - self.angle)
         self.life = self.ammo.life 
+        self.hp = 1
         self.radius = 0
 
     def update(self, delta):
@@ -18,8 +19,18 @@ class Projectile(Sprite):
         if self.life <= 0:
             self.kill()
 
+    def mass(self):
+        return self.ammo.mass 
+
+    def elasticity(self):
+        return self.ammo.elasticity
+
+    def brittleness(self):
+        return self.ammo.brittleness
+
     def damage(self, velocity):
-        return self.ammo.kinetic, self.ammo.heat
+        kinetic = self.mass() * velocity
+        return kinetic, self.ammo.heat
 
     def hurt(self, damage):
         self.kill()
@@ -29,15 +40,4 @@ class Projectile(Sprite):
         self.life = 0
         
     def collision(self, sprites):
-        nearest = None 
-        for sprite in sprites: 
-            if (radius:=sprite.radius) and sprite is not self:
-                hit = collision(Vec2(*self.position), self.radius, self.velocity, 
-                            Vec2(*sprite.position), radius, sprite.velocity)
-                if hit is not None:
-                    if nearest is None or hit < nearest[1]:
-                        nearest = sprite, hit 
-        if nearest is None:
-            return None 
-        else:
-            return nearest
+        return first_collision(self, sprites)

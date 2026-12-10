@@ -39,4 +39,17 @@ def collision(p0, r0, v0, p1, r1, v1):
         else:
             return 0     # inside 
 
+def first_collision(a, sprites):
+    first = None 
+    for b in sprites: 
+        if (radius:=b.radius) and b is not a:
+            hit = collision(Vec2(*a.position), a.radius, a.velocity, 
+                        Vec2(*b.position), radius, b.velocity)
+            if hit is not None:
+                if first is None or hit < first[1]:
+                    first = b, hit 
+    if first is None:
+        return None 
+    else:
+        return first
 

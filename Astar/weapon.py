@@ -25,7 +25,7 @@ class Weapon:
             if self.triggered: 
                 self.cooldown += 1.0/self.rate
                 assert self.cooldown > 0 # rate higher than update rate 
-                return Ammunition(name="sabot", speed=1000)
+                return Ammunition(name="dart", speed=1000)
             else:
                 self.cooldown = 0
         else:

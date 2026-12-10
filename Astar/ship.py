@@ -31,8 +31,16 @@ class Ship(Sprite):
     def rotate(self, degrees):
         self.turn_right(degrees)
 
+    def mass(self):
+        return self.model.mass() # ammo is negligeble 
 
+    def elasticity(self):
+        return self.model.elasticity 
 
+    def brittleness(self):
+        return self.model.brittleness 
+     
+    
     def collision(self, sprites):
         return None
     
@@ -64,7 +72,7 @@ class Ship(Sprite):
                     if offset:= weapon.offset:
                         pos += rotate(offset, 90 - self.angle)
                     space.add(Projectile(ammo, pos, self.angle, self.velocity))
-
+        print(f"Flying at {self.velocity.length()}m/s")
     def trigger(self, function):
         if weapon := self.weapons.get(function):
             weapon.trigger()

@@ -8,7 +8,7 @@ class Ammunition:
     def load_resources(cls, path):
         arcade_resources.add_resource_handle("projectiles", path.resolve())
         cls.texture = {
-            "sabot":load_texture(":projectiles:sabot.png")
+            "dart":load_texture(":projectiles:dart.png")
         }
     
     def __init__(self, **kwargs):
@@ -16,11 +16,13 @@ class Ammunition:
         if self.name:
             self.texture = Ammunition.texture.get(self.name)
         else:
-            self.texture = Ammunition.texture.get("sabot")
+            self.texture = Ammunition.texture.get("dart")
         self.speed = kwargs.get("speed", 1000)    # m/sec
         self.life = kwargs.get("life", 1)        # sec
-        self.kinetic = 2    # hp/hit at 0 distance
         self.heat = 0       # hp/hit at 0 distance
         self.radius = 0     # impact radius (m)
-
+        self.mass = 150     # kg 10cm diameter x 1m tungsten/uranium dart 
+        self.elasticity = 0.1
+        self.brittleness = 0.1
+     
 Ammunition.load_resources(Path("assets/projectiles"))

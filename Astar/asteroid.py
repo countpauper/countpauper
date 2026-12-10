@@ -44,6 +44,12 @@ class Asteroid(Sprite):
     def mass(self):
         return self.density * self.volume()
 
+    def elasticity(self):
+        return 0.3
+
+    def brittleness(self):
+        return 9
+    
     def despawn_distant(self, radius):
         camera_distance = (get_window().current_camera.position - self.position).length()
         if  camera_distance > radius:
@@ -58,7 +64,9 @@ class Asteroid(Sprite):
         return None
     
     def damage(self, velocity):
-        return []
+        kinetic = self.mass() * velocity
+        return kinetic, 0
+
 
     def hurt(self, damage):
         self.hitpoints -= sum(damage)

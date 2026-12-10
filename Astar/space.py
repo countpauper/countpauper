@@ -45,8 +45,26 @@ class Space:
             return True
         return False
 
-    def update(self, delta):
+    def collide(self, a, b, normal):
+        rel_vel = a.velocity - b.velocity
+          # TODO: If not destroyed, apply elastic dv mirrored across normal to both 
+        elasticity = a.elasticity() * b.elasticity()
+        inelastic = 1.0-elasticity * rel_vel.dot(normal)
+        a_brittle = a.brittleness()/(a.brittleness()+b.brittleness())
+        b_brittle = 1.0 - a_brittle 
 
+        some_factor = 0.0005 
+
+        if a.hurt(b.damage(a_brittle * inelastic* some_factor)):
+            a.explode(self)
+        else:
+            pass # elastic 
+        if b.hurt(a.damage(b_brittle * inelastic * some_factor)):
+            b.explode(self)
+        else:
+            pass # TODO elastic b.velocity += dv 
+
+    def update(self, delta):
         for sprite in self.sprites:
             sprite.update(delta)
             
@@ -56,14 +74,14 @@ class Space:
         while sprite_copy:
             sprite = sprite_copy.pop()
             if (collision:=sprite.collision(sprite_copy)) and (collision[1] < delta):
-                bumpee = collision[0]
+                # TODO compute collision normal: p0 + collision[1] * v1
 
-                sprite.hurt(bumpee.damage(bumpee.velocity-sprite.velocity))
-                if bumpee.hurt(sprite.damage(bumpee.velocity-sprite.velocity)):
-                    bumpee.explode(self)
+                normal = sprite.position + sprite.velocity * collision[1] 
+                normal -= collision[0].position + collision[0].velocity * collision[1] 
+                self.collide(sprite, collision[0], normal.normalize())
                 break
             else:
-                # Sprite.update(delta_time=delta) this is dumb and uses velocity as per update frame. 
+                # sprite.update(delta_time=delta) this is dumb and uses velocity sprites per update frame. 
                 # overridden sprites do not call super 
                 dp = sprite.velocity * delta
                 sprite.center_x += dp.x
