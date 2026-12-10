@@ -14,7 +14,7 @@ def main(args):
     window = Window(width=512, title="A*")
     space.add(player)
     space.add(Stars(10000, 10000.0))
-    space.add_asteroids(100)    
+    space.add_asteroids(300)    
     window.control(Control(player))
 
     arcade.run() 

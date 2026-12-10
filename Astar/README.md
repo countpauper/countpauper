@@ -167,11 +167,12 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Asteroids rotate 
 - [x] Asteroids fall apart into smaller 
 - [x] Realign&rescale asteroid to fit in 64pix radius circles
-- [ ] Asteroids colide with player, elastic 
-- [ ] inelastic bounce fraction causes damage 
-- [ ] Ship destroyed (small explosion)
+- [x] Asteroids colide with player, elastic 
+- [x] inelastic bounce fraction causes damage 
+- [ ] Command line option to change window size/WxH and document in README how to start
 - [ ] Background moves at a percentage of speed
 - [ ] Background infinite 
+- [ ] Ship destroyed (small explosion)
 - [ ] Add gems to 16/64 asteroids. Blue, green, cyan, white
 - [ ] Minerals 
 - [ ] Money sprite. Can just be credits ₵ sign if gem asteroid "explodes". Perhaps include amount on screen. Basic sprite. Timeout after some seconds. No collision 
@@ -183,10 +184,28 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Remaining ammo included in destroyed ship explosion 
 - [ ] Treasure 
 - [ ] Loot: heart 
+- [ ] Show health in HUD 
+- [ ] Simply buy screen (at any time) pauses game, space is a scene, use arcade gui ?
+- [ ] Buy health/lives
+- [ ] Buy ship
+- [ ] All ships
+- [ ] Buy weapon
+- [ ] All unguided projectile weapons (gattling, canon)
+- [ ] Rockets with ammo count
+- [ ] Show ammo in HUD 
 - [ ] Loot: ammo
+- [ ] Mines 
+- [ ] Lasers
+- [ ] Guides projectiles
+- [ ] Show health on damaged asteroids
 - [ ] Loot: money
+- [ ] Thruster agility based on physical strength and model mass (a=F/m)
 - [ ] Engine exhaust locations and flames/sizes (color?) 
 - [ ] Auto pilot = brake in the direction(s) the ship is not facing (after a delay?) instead of friction
+- [ ] Pirates spawn
+- [ ] Pirates aim and shoot
+- [ ] Pirates fly towards player 
+- [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
 
 # Build 
 

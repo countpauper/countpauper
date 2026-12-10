@@ -1,11 +1,10 @@
-from ammunition import Ammunition
 from weapon import Weapon
 from projectile import Projectile
 from model import *
 from arcade import Sprite
-from star_math import rotate
+from star_math import rotate, first_collision
 from space import space
-from pyglet.math import Vec2, Vec3, Mat3
+from pyglet.math import Vec2
 
 import math
 
@@ -39,21 +38,18 @@ class Ship(Sprite):
 
     def brittleness(self):
         return self.model.brittleness 
-     
     
-    def collision(self, sprites):
-        return None
+    def collision(self, sprites, dt):
+        return first_collision(self, sprites, dt)
     
     def accelerate(self, g):
         self.velocity += rotate(g, 90 - self.angle)
 
-    def damage(self, velocity):
-        return []
-    
     def hurt(self, *damage):
         self.hitpoints -= sum(damage)
-        # if self.hitpoints <= 0: 
-        #     self.kill()
+        if self.hitpoints <= 0: 
+            print(f"{self.model.name} ship died {self.hitpoints}")
+            self.kill()
 
     def explode(self, space):
         pass
@@ -72,7 +68,7 @@ class Ship(Sprite):
                     if offset:= weapon.offset:
                         pos += rotate(offset, 90 - self.angle)
                     space.add(Projectile(ammo, pos, self.angle, self.velocity))
-        print(f"Flying at {self.velocity.length()}m/s")
+
     def trigger(self, function):
         if weapon := self.weapons.get(function):
             weapon.trigger()

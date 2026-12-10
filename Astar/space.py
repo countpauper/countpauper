@@ -1,6 +1,6 @@
 from asteroid import Asteroid
 from arcade import Sprite, SpriteList, get_window
-from star_math import rotate
+from star_math import rotate, bounce, first_collision
 import math
 import random
 from pyglet.math import Vec2
@@ -43,8 +43,10 @@ class Space:
             angle = random.uniform(-180, 180)
             pos = center + rotate((distance, 0), angle)
             asteroid = Asteroid(pos, max(10.0, random.gauss(64.0, 32.0)))
-            space.add(asteroid)
-            add_mass -= asteroid.mass()
+            collision = first_collision(asteroid, self.sprites, 1.0)
+            if collision[0] is None:
+                space.add(asteroid)
+                add_mass -= asteroid.mass()
 
     def despawn_distant(self, object, radius):
         camera_distance = (get_window().current_camera.position - object.position).length()
@@ -65,47 +67,48 @@ class Space:
         # The physical formula is energy = 1/2 * m * v^2.
         # For game balance the power scales are applied to m, to v^2 and to the finale energy 
         # And the relative brittleness between a and b is factored into the velocity factor 
+        a_mass = a.mass()
+        b_mass = b.mass()
+
         a_penetration = a_brittle * velocity_factor
-        a_energy= 0.5 * math.pow(b.mass(), mass_power_scale) * a_penetration 
+        a_energy= 0.5 * math.pow(b_mass, mass_power_scale) * a_penetration 
         a_damage = math.pow(a_energy, kinetic_energy_scale)
 
         b_brittle = 1.0 - a_brittle 
         b_penetration = b_brittle * velocity_factor
-        b_energy = 0.5 * math.pow(a.mass(), mass_power_scale) * b_penetration
+        b_energy = 0.5 * math.pow(a_mass, mass_power_scale) * b_penetration
         b_damage = math.pow(b_energy, kinetic_energy_scale)
         # TODO: If not destroyed, apply elastic dv mirrored across normal to both 
         if a.hurt(a_damage):
             a.explode(self)
         else:
-            pass # elastic 
+            a.velocity = bounce(a_mass, a.velocity, b_mass, b.velocity, normal, elasticity)
+
         if b.hurt(b_damage):
             b.explode(self)
         else:
-            pass # TODO elastic b.velocity += dv 
+            b.velocity = bounce(b_mass, b.velocity, a_mass, a.velocity, -normal, elasticity)
 
     def update(self, delta):
         for sprite in self.sprites:
             sprite.update(delta)
             
-        self.add_asteroids(500, get_window().current_camera.position)
+        # self.add_asteroids(500, get_window().current_camera.position)
 
         sprite_copy = list(self.sprites)
         while sprite_copy:
             sprite = sprite_copy.pop()
-            if (collision:=sprite.collision(sprite_copy)) and (collision[1] < delta):
-                # TODO compute collision normal: p0 + collision[1] * v1
-
-                normal = sprite.position + sprite.velocity * collision[1] 
-                normal -= collision[0].position + collision[0].velocity * collision[1] 
-                self.collide(sprite, collision[0], normal.normalize())
-                break
-            else:
+            target, t = sprite.collision(sprite_copy, delta)
+            if target is None:
                 # sprite.update(delta_time=delta) this is dumb and uses velocity sprites per update frame. 
                 # overridden sprites do not call super 
-                dp = sprite.velocity * delta
-                sprite.center_x += dp.x
-                sprite.center_y += dp.y
-
+                sprite.position += sprite.velocity * delta 
+            else:
+                sprite.position+=sprite.velocity * t
+                normal = sprite.position 
+                normal -= target.position + target.velocity * t 
+                self.collide(sprite, target, normal.normalize())
+                sprite.position+=sprite.velocity * (delta - t)
 global space
 space = Space()
 

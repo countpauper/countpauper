@@ -1,5 +1,6 @@
 from pyglet.math import Vec3, Vec2, Mat3
 import math 
+import random
 
 def from_homogeneous(v3):
     return Vec2(v3.x/v3.z, v3.y/v3.z)
@@ -39,17 +40,38 @@ def collision(p0, r0, v0, p1, r1, v1):
         else:
             return 0     # inside 
 
-def first_collision(a, sprites):
-    first = None 
+def first_collision(a, sprites, threshold):
+    first = None, threshold
     for b in sprites: 
         if (radius:=b.radius) and b is not a:
-            hit = collision(Vec2(*a.position), a.radius, a.velocity, 
-                        Vec2(*b.position), radius, b.velocity)
-            if hit is not None:
-                if first is None or hit < first[1]:
+            if hit := collision(Vec2(*a.position), a.radius, a.velocity, 
+                        Vec2(*b.position), radius, b.velocity):
+                if hit < first[1]:
                     first = b, hit 
-    if first is None:
-        return None 
-    else:
-        return first
+    return first
 
+def bounce(mass1, velocity1, mass2, velocity2, normal, elasticity=1.0):
+    if normal.length_squared()==0:
+        return velocity1 
+
+    v_rel = velocity1 - velocity2
+    vn = v_rel.dot(normal)
+
+    if vn >= 0.0:
+        return velocity1
+
+    j = ((1.0 + elasticity) * vn) / ((1.0 / mass1) + (1.0 / mass2))
+    return velocity1 - normal * (j / mass1)
+
+def random_vector(size):
+    """Give a random vector of length size"""
+    direction = random.uniform(-180.0, 180.0)
+    return rotate((size, 0), direction)
+
+def overlap(c1, s1, circles):
+    """Compute whether there is an overlap between circle c1,s1 and any of the circles [(c2,s2), ...]"""
+    for c2,s2 in circles:
+        d = s1+s2
+        if (c2-c1).length_squared() < d*d:
+            return (c2, s2)
+    return None

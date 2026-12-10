@@ -28,10 +28,6 @@ class Projectile(Sprite):
     def brittleness(self):
         return self.ammo.brittleness
 
-    def damage(self, velocity):
-        kinetic = self.mass() * velocity
-        return kinetic, self.ammo.heat
-
     def hurt(self, *damage):
         self.kill()
         return True
@@ -39,5 +35,5 @@ class Projectile(Sprite):
     def explode(self, space):
         self.life = 0
         
-    def collision(self, sprites):
-        return first_collision(self, sprites)
+    def collision(self, sprites, dt):
+        return first_collision(self, sprites, dt)

@@ -23,6 +23,7 @@ class Model:
         cls.texture = load_texture(":ships:basic.png")
 
     def __init__(self):
+        self.name = "basic"
         self.texture = Model.texture 
         self.rotation_agility = 0.5                 # power curve exponent. TODO from mass/engine size
         self.rotation_speed = 360.0
@@ -41,7 +42,7 @@ class Model:
 
     def mass(self): 
         # 1m thick hardned steel sphere + engines 
-        # TODO armor amount ?
+        # TODO armor amount as weight? 
         return math.pi * self.length * self.length * 7900 + sum(t.mass for t in self.thrusters.values())    
  
     def rotation(self, rate):
