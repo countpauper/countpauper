@@ -32,7 +32,7 @@ class Projectile(Sprite):
         kinetic = self.mass() * velocity
         return kinetic, self.ammo.heat
 
-    def hurt(self, damage):
+    def hurt(self, *damage):
         self.kill()
         return True
 

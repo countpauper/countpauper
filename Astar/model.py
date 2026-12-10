@@ -35,8 +35,7 @@ class Model:
         } 
         self.friction = 0.1                 # temporary until auto pilot brakes to hover 
         self.length = 32    # meter 
-        self.armor = 5 
-
+        self.armor = 10000 
         self.elasticity = 0.5 
         self.brittleness = 2                # roughly linear with Charpy impact energy (J)
 

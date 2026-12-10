@@ -23,6 +23,6 @@ class Ammunition:
         self.radius = 0     # impact radius (m)
         self.mass = 150     # kg 10cm diameter x 1m tungsten/uranium dart 
         self.elasticity = 0.1
-        self.brittleness = 0.1
+        self.brittleness = 0.2
      
 Ammunition.load_resources(Path("assets/projectiles"))

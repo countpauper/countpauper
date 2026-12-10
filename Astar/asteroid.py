@@ -36,7 +36,7 @@ class Asteroid(Sprite):
             random.randrange(224, 255)
         )
         self.velocity = random_vector(math.sqrt(random.uniform(0,1000)))
-        self.hitpoints = scale * 10
+        self.hitpoints = scale * 5000
 
     def volume(self):
         return (4 * math.pi * self.radius ** 3) /3
@@ -68,7 +68,7 @@ class Asteroid(Sprite):
         return kinetic, 0
 
 
-    def hurt(self, damage):
+    def hurt(self, *damage):
         self.hitpoints -= sum(damage)
         if self.hitpoints <= 0:
             self.kill()

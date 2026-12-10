@@ -1,9 +1,17 @@
 from asteroid import Asteroid
 from arcade import Sprite, SpriteList, get_window
 from star_math import rotate
+import math
 import random
 from pyglet.math import Vec2
 
+# These are important constants for balance.
+# They cause diminishing returns for factors in the collision
+# This makes bumping into asteroids and other ships less destructive 
+# While keeping bullets effective and scaleable 
+velocity_power_scale = 0.9      # The effect of speed on the impact is (v*v)^velocity_power_scale
+mass_power_scale = 0.4          # The effect of mass on the impact is m^mass_power_scale
+kinetic_energy_scale = 0.5      # The effect of kinetic energy is further scalled as E^kinetic_energy_scale 
 
 class Space:
     asteroid_mass = 300000000000
@@ -47,19 +55,30 @@ class Space:
 
     def collide(self, a, b, normal):
         rel_vel = a.velocity - b.velocity
-          # TODO: If not destroyed, apply elastic dv mirrored across normal to both 
         elasticity = a.elasticity() * b.elasticity()
-        inelastic = 1.0-elasticity * rel_vel.dot(normal)
+
+        normal_speed = rel_vel.dot(normal)
+        inelastic = 1.0-elasticity
         a_brittle = a.brittleness()/(a.brittleness()+b.brittleness())
+        velocity_factor = inelastic * math.pow(normal_speed * normal_speed, velocity_power_scale)
+
+        # The physical formula is energy = 1/2 * m * v^2.
+        # For game balance the power scales are applied to m, to v^2 and to the finale energy 
+        # And the relative brittleness between a and b is factored into the velocity factor 
+        a_penetration = a_brittle * velocity_factor
+        a_energy= 0.5 * math.pow(b.mass(), mass_power_scale) * a_penetration 
+        a_damage = math.pow(a_energy, kinetic_energy_scale)
+
         b_brittle = 1.0 - a_brittle 
-
-        some_factor = 0.0005 
-
-        if a.hurt(b.damage(a_brittle * inelastic* some_factor)):
+        b_penetration = b_brittle * velocity_factor
+        b_energy = 0.5 * math.pow(a.mass(), mass_power_scale) * b_penetration
+        b_damage = math.pow(b_energy, kinetic_energy_scale)
+        # TODO: If not destroyed, apply elastic dv mirrored across normal to both 
+        if a.hurt(a_damage):
             a.explode(self)
         else:
             pass # elastic 
-        if b.hurt(a.damage(b_brittle * inelastic * some_factor)):
+        if b.hurt(b_damage):
             b.explode(self)
         else:
             pass # TODO elastic b.velocity += dv 
