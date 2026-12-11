@@ -13,6 +13,31 @@ velocity_power_scale = 0.9      # The effect of speed on the impact is (v*v)^vel
 mass_power_scale = 0.4          # The effect of mass on the impact is m^mass_power_scale
 kinetic_energy_scale = 0.5      # The effect of kinetic energy is further scalled as E^kinetic_energy_scale 
 
+def kinetic_damage(a, b, normal):
+    rel_vel = a.velocity - b.velocity
+    normal_speed = rel_vel.dot(normal)
+
+    elasticity = a.elasticity() * b.elasticity()
+    inelastic = 1.0-elasticity
+
+    brittle = a.brittleness()/(a.brittleness()+b.brittleness())
+    velocity_factor = inelastic * math.pow(normal_speed * normal_speed, velocity_power_scale)
+
+    # The physical formula is energy = 1/2 * m * v^2.
+    # For game balance the power scales are applied to m, to v^2 and to the finale energy 
+    # And the relative brittleness between a and b is factored into the velocity factor 
+    mass = b.mass()
+
+    penetration = brittle * velocity_factor
+    energy= 0.5 * math.pow(mass, mass_power_scale) * penetration 
+    kinetic = math.pow(energy, kinetic_energy_scale)
+    return kinetic
+
+def heat_damage(a, b, delta):
+    if not hasattr(b, "heat"):
+        return 0
+    return b.heat * delta # TODO heat fall off from distance, while moving 
+
 class Space:
     asteroid_mass = 300000000000
 
@@ -56,36 +81,21 @@ class Space:
             return True
         return False
 
-    def collide(self, a, b, normal):
-        rel_vel = a.velocity - b.velocity
-        elasticity = a.elasticity() * b.elasticity()
-
-        normal_speed = rel_vel.dot(normal)
-        inelastic = 1.0-elasticity
-        a_brittle = a.brittleness()/(a.brittleness()+b.brittleness())
-        velocity_factor = inelastic * math.pow(normal_speed * normal_speed, velocity_power_scale)
-
-        # The physical formula is energy = 1/2 * m * v^2.
-        # For game balance the power scales are applied to m, to v^2 and to the finale energy 
-        # And the relative brittleness between a and b is factored into the velocity factor 
+    def collide(self, a, b, normal, dt):
+        elasticity =  a.elasticity() * b.elasticity()
         a_mass = a.mass()
         b_mass = b.mass()
-
-        a_penetration = a_brittle * velocity_factor
-        a_energy= 0.5 * math.pow(b_mass, mass_power_scale) * a_penetration 
-        a_damage = math.pow(a_energy, kinetic_energy_scale)
-
-        b_brittle = 1.0 - a_brittle 
-        b_penetration = b_brittle * velocity_factor
-        b_energy = 0.5 * math.pow(a_mass, mass_power_scale) * b_penetration
-        b_damage = math.pow(b_energy, kinetic_energy_scale)
-        # TODO: If not destroyed, apply elastic dv mirrored across normal to both 
-        if a.hurt(a_damage):
+        
+        a_kinetic = kinetic_damage(a, b, normal)
+        a_heat = heat_damage(a, b, dt)
+        if a.hurt(a_kinetic, a_heat):
             a.explode(self)
         else:
             a.velocity = bounce(a_mass, a.velocity, b_mass, b.velocity, normal, elasticity)
 
-        if b.hurt(b_damage):
+        b_kinetic = kinetic_damage(b, a, normal)
+        b_heat = heat_damage(b, a, dt)
+        if b.hurt(b_kinetic, b_heat):
             b.explode(self)
         else:
             b.velocity = bounce(b_mass, b.velocity, a_mass, a.velocity, -normal, elasticity)
@@ -108,8 +118,9 @@ class Space:
                 sprite.position+=sprite.velocity * t
                 normal = sprite.position 
                 normal -= target.position + target.velocity * t 
-                self.collide(sprite, target, normal.normalize())
+                self.collide(sprite, target, normal.normalize(), delta - t)
                 sprite.position+=sprite.velocity * (delta - t)
+
 global space
 space = Space()
 

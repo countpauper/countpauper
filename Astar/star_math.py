@@ -20,9 +20,9 @@ def collision(p0, r0, v0, p1, r1, v1):
     if a == 0:
         return 0 if p.length_squared() <= r * r else None
 
-    b = 2* dot_product(p, v)
+    b = 2 * dot_product(p, v)
     c = p.length_squared() - r * r
-    D = b*b - 4*a*c
+    D = b * b - 4 * a * c
 
     if D < 0:
         return None 
@@ -44,8 +44,9 @@ def first_collision(a, sprites, threshold):
     first = None, threshold
     for b in sprites: 
         if (radius:=b.radius) and b is not a:
-            if hit := collision(Vec2(*a.position), a.radius, a.velocity, 
-                        Vec2(*b.position), radius, b.velocity):
+            hit = collision(Vec2(*a.position), a.radius, a.velocity, 
+                        Vec2(*b.position), radius, b.velocity)
+            if hit is not None:
                 if hit < first[1]:
                     first = b, hit 
     return first

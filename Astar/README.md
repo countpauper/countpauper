@@ -192,7 +192,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Background moves at a percentage of speed
 - [ ] Background infinite 
 - [x] Ship destroyed (small explosion)
-- [ ] Ship explosion does heat damage
+- [ ] Ship explosion does heat damage (overlap area/distance)
 - [ ] Add gems to 16/64 asteroids. Blue, green, cyan, white
 - [ ] Minerals 
 - [ ] Money sprite. Can just be credits ₵ sign if gem asteroid "explodes". Perhaps include amount on screen. Basic sprite. Timeout after some seconds. No collision (overlayer)
