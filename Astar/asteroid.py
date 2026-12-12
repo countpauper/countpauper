@@ -36,6 +36,13 @@ class Composition:
             random.choice(self.colors[1]),
             random.choice(self.colors[2]),
         )
+    def random_debris(self):
+        chance = random.uniform(0.0, 1.0)
+        for option in self.debris:
+            if chance < option[0]:
+                return option[1], random.uniform(option[2][0], option[2][1])
+            chance -= option[0]
+        return None,0
 
 class Asteroid(Sprite):
     spawn_radius = 3000
@@ -104,33 +111,39 @@ class Asteroid(Sprite):
             pass
 
     def explode(self, space):
-        if self.radius>64:
-            sizes = [0.4, 0.3, 0.2, 0.1]
-        elif self.radius>32:
-            sizes=[0.4, 0.3, 0.2]
-        elif self.radius>15:
-            sizes=[0.3, 0.2]
-        else:
-            sizes=[]
         created = list()
-        for s in sizes:
-            while True:
-                vel = random_vector(random.uniform(1.0, self.radius * (1-s)))
-                pos = self.position + vel
-                size = self.radius * s
-                if not overlap(pos, size, created):
+
+        while (len(created)<5 and    
+            sum(creation[1] for creation in created) < self.radius): 
+            debris, size = self.composition.random_debris()
+            if debris is None:
+                created.append((None, 0))
+            if isinstance(debris, Composition):
+                radius = self.radius * size
+                while True:
+                    if radius < debris.sizes[0]:
+                        pos = None  # Can't place it anymore, still count
+                        break
+                    vel = random_vector(random.uniform(1.0, self.radius * (1-size)))
+                    pos = self.position + vel
+                    if not overlap(pos, radius, created):
+                        break
+                    size *= 0.9
+                    radius = self.radius * size
+
+                if pos is None:
                     break
-            created.append((pos, size))
-            asteroid = Asteroid(pos, Asteroid.mineral, radius=size, velocity=vel, color=self.rgb)
-            # TODO: explosion force applied to the mass of the new asteroids gives acceleration 
-            # Total Force could be linear to the mass difference between the original and the fragments
-            # TODO compute for the sizes what the % of remaining mass is
-            space.add(asteroid)
+                created.append((pos, radius))
+                asteroid = Asteroid(pos, debris, radius=radius, velocity=vel)
+                # TODO: explosion force applied to the mass of the new asteroids gives acceleration 
+                # Total Force could be linear to the mass difference between the original and the fragments
+                space.add(asteroid)
+        print(f"Destruction of {self.radius} Created {created}")
 
     rock = Composition(
         shapes = range(0,16),
         colors= (range(160,255), [255], range(224,255)),  # TODO: Maybe HSV with colorsys.hsv_to_rgb4
-        sizes = (10, 64.0, 32.0),
+        sizes = (5, 64.0, 32.0),
         value = 0,
         density = 3000,
         hitpoints = 5000,
@@ -150,7 +163,7 @@ class Asteroid(Sprite):
     metal = Composition(
         shapes = range(48,64),
         colors= ([255], [255], [255]), 
-        sizes = (10, 32.0, 16.0),
+        sizes = (5, 32.0, 16.0),
         value = 0,
         density = 7000,
         hitpoints = 10000,
@@ -158,16 +171,25 @@ class Asteroid(Sprite):
         brittleness=4)
  
     rock.debris=[
-        (0.5, rock, range(0.2,0.5)),
-        (0.3, mineral, range(0.3, 0.4))
-        (0.2, metal, range(0.1, 0.2))
+        (0.5, rock, (0.2,0.5)),
+        (0.3, mineral, (0.3, 0.4)),
+        (0.2, metal, (0.1, 0.2))
+        # TODO dust 
         # TODO treasure 
         # TODO monster
     ]
 
+    mineral.debris=[
+        # TODO gems 
+        # TODO rock 
+        # TODO dust 
+    ]
+
     metal.debis=[
-        (0.5, rock, range(0.3, 0.5)),
-        (0.5, metal, range(0.2, 0.4))
+        (0.5, rock, (0.3, 0.5)),
+        (0.5, metal, (0.2, 0.4))
+        # TODO high chance for treasure
+        # TODO dust 
     ]
 
 Composition.load_resources(Path("assets/asteroids"))

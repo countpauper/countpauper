@@ -36,7 +36,7 @@ def test_random_vector():
 
 def test_overlap():
     assert not overlap(Vec2(0,0), 0, []) 
-    assert not overlap(Vec2(0,0), 1, []) 
+    assert not overlap(Vec2(0,0), 1, [(None, 0)]) 
     assert overlap(Vec2(0,0), 1, [(Vec2(0,0), 0)]) 
     assert not overlap(Vec2(0,0), 0, [(Vec2(0,0), 0)]) 
     assert overlap(Vec2(0,0), 1, [(Vec2(0.5,0), 0)]) 

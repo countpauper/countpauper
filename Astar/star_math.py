@@ -76,7 +76,9 @@ def random_vector(size):
 def overlap(c1, s1, circles):
     """Compute whether there is an overlap between circle c1,s1 and any of the circles [(c2,s2), ...]"""
     for c2,s2 in circles:
-        d = s1+s2
-        if (c2-c1).length_squared() < d*d:
+        if c2 is None:
+            continue
+        s = s1 + s2
+        if (c2-c1).length_squared() < s*s:
             return (c2, s2)
     return None
