@@ -1,5 +1,6 @@
-from arcade import Sprite, load_spritesheet, resources as arcade_resources, get_window
+from arcade import Sprite, load_spritesheet, resources as arcade_resources, get_window, create_text_sprite
 from arcade.types import Color
+from banner import Banner
 import random
 import math
 from star_math import first_collision,  random_vector
@@ -69,12 +70,18 @@ class Asteroid(Sprite):
         self.radius = radius 
         self.hitpoints = scale * self.composition.hitpoints
 
+    def owner(self):
+        return None
+
     def volume(self):
         return (4 * math.pi * self.radius ** 3) /3
 
     def mass(self):
         return self.composition.density * self.volume()
 
+    def value(self):
+        return int(self.mass() * self.composition.value)
+      
     def elasticity(self):
         return self.composition.elasticity
 
@@ -97,16 +104,16 @@ class Asteroid(Sprite):
         else:
             return None, math.inf
 
-    def hurt(self, *damage):
+    def hurt(self,*damage):
         self.hitpoints -= sum(damage)
         if self.hitpoints <= 0:
-            self.destroy()
             return True
         return False
 
-    def destroy(self):
+    def destroy(self, who, space):
         if self.sprite_lists:
             self.kill()
+            self.explode(who, space)
             Asteroid.asteroids-=1
         else:
             pass
@@ -132,7 +139,7 @@ class Asteroid(Sprite):
 
             return None
         
-    def explode(self, space):
+    def explode(self, who, space):
         created = list()
 
         while (len(created)<5 and    
@@ -142,7 +149,10 @@ class Asteroid(Sprite):
                 space.add(asteroid)                
             else:
                 break
-        print(f"Destruction of {self.radius} Created {created}")
+        if who and (value:=self.value()):
+            space.add_overlay(Banner(self.position, f"₵{value}", 2.71828))
+            who.pay(value)
+        #print(f"Destruction of {self.radius} Created {created} and ₵{value}")
 
     rock = Composition(
         shapes = range(0,16),
@@ -158,7 +168,7 @@ class Asteroid(Sprite):
         shapes = range(16,32),
         colors= ([255], [255], [255]), 
         sizes = (10, 32.0, 16.0),
-        value = 1000,
+        value = 0.000001,
         density = 2800,
         hitpoints = 8000,
         elasticity=0.4,

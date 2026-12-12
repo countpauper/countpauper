@@ -26,7 +26,11 @@ class Ship(Sprite):
         self.thrusters = {
             thruster: False for thruster in self.model.thrusters
         }
+        self.credits = 0
 
+    def owner(self):
+        return self
+    
     def rotate(self, degrees):
         self.turn_right(degrees)
 
@@ -45,16 +49,16 @@ class Ship(Sprite):
     def accelerate(self, g):
         self.velocity += rotate(g, 90 - self.angle)
 
-    def hurt(self, *damage):
+    def hurt(self, who, *damage):
         self.hitpoints -= sum(damage)
         if self.hitpoints <= 0: 
             print(f"{self.model.name} ship died {self.hitpoints}")
             return True
         return False
 
-    def explode(self, space):
+    def destroy(self, who, space):
         self.kill()
-        space.add(Explosion(self.position, 100))
+        space.add(Explosion(self.position, 100, self.owner()))
 
     def update(self, delta):
         for thruster, triggered in self.thrusters.items(): 
@@ -69,7 +73,7 @@ class Ship(Sprite):
                     pos = self.position
                     if offset:= weapon.offset:
                         pos += rotate(offset, 90 - self.angle)
-                    space.add(Projectile(ammo, pos, self.angle, self.velocity))
+                    space.add(Projectile(ammo, pos, self.angle, self.velocity, self.owner()))
 
     def trigger(self, function):
         if weapon := self.weapons.get(function):
@@ -77,7 +81,7 @@ class Ship(Sprite):
         if function in self.thrusters:
             self.thrusters[function] = True
         if function == Model.FUNCTION_DESTRUCT:
-            self.explode(space)
+            self.destroy(self.owner(), space)
     
     def release(self, function):
         if weapon := self.weapons.get(function):
@@ -85,3 +89,6 @@ class Ship(Sprite):
         if function in self.thrusters:
             self.thrusters[function] = False
 
+    def pay(self, earned):
+        self.credits += earned 
+        print(f"Credits +{earned} = {self.credits}")

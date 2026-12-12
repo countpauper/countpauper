@@ -4,7 +4,7 @@ from star_math import first_collision, rotate
 
 class Projectile(Sprite):
 
-    def __init__(self, ammo, pos, angle, velocity):
+    def __init__(self, ammo, pos, angle, velocity, owner):
         self.ammo = ammo 
         super(Projectile, self).__init__(self.ammo.texture)
         self.position = pos
@@ -13,11 +13,15 @@ class Projectile(Sprite):
         self.life = self.ammo.life 
         self.hp = 1
         self.radius = 0
+        self._owner = owner
 
     def update(self, delta):
         self.life -= delta 
         if self.life <= 0:
             self.kill()
+
+    def owner(self):
+        return self._owner
 
     def mass(self):
         return self.ammo.mass 
@@ -29,10 +33,10 @@ class Projectile(Sprite):
         return self.ammo.brittleness
 
     def hurt(self, *damage):
-        self.kill()
         return True
 
-    def explode(self, space):
+    def destroy(self, who, space):
+        self.kill()
         self.life = 0
         
     def collision(self, sprites, dt):

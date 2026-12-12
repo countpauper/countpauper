@@ -43,6 +43,7 @@ class Space:
 
     def __init__(self):
         self.sprites=SpriteList(use_spatial_hash=False)
+        self.overlay=SpriteList(use_spatial_hash=False)
         self.drawlist=[]
 
     def draw(self):
@@ -51,6 +52,7 @@ class Space:
             obj.draw()
         get_window().camera.use()        
         self.sprites.draw()
+        self.overlay.draw() 
 
     def add(self, object):
         if isinstance(object, Sprite):
@@ -59,6 +61,9 @@ class Space:
             self.drawlist.append(object)
         else:
             raise TypeError(f"Space object {object} is not drawable")
+
+    def add_overlay(self, object):
+        self.overlay.append(object)
 
     def mass(self):
         return sum(s.mass() if hasattr(s, "mass") else 0 for s in self.sprites)
@@ -89,21 +94,23 @@ class Space:
         a_kinetic = kinetic_damage(a, b, normal)
         a_heat = heat_damage(a, b, dt)
         if a.hurt(a_kinetic, a_heat):
-            a.explode(self)
+            a.destroy(b.owner(), self)
         else:
             a.velocity = bounce(a_mass, a.velocity, b_mass, b.velocity, normal, elasticity)
 
         b_kinetic = kinetic_damage(b, a, normal)
         b_heat = heat_damage(b, a, dt)
         if b.hurt(b_kinetic, b_heat):
-            b.explode(self)
+            b.destroy(a.owner(), self)
         else:
             b.velocity = bounce(b_mass, b.velocity, a_mass, a.velocity, -normal, elasticity)
 
     def update(self, delta):
         for sprite in self.sprites:
             sprite.update(delta)
-            
+        for sprite in self.overlay:
+            sprite.update(delta)
+
         self.spawn_asteroids(get_window().width+200, get_window().current_camera.position)
 
         sprite_copy = list(self.sprites)

@@ -24,7 +24,7 @@ class Explosion(Sprite):
                   53,55,55,54,51,
                   48,44,40,37,30,
                   24,20,13,10, 0]
-    def __init__(self, pos, radius, heat= 10000, duration = 2.0, color="white"):
+    def __init__(self, pos, radius, owner, heat= 10000, duration = 2.0, color="white"):
         super(Explosion, self).__init__(center_x = pos[0],
                                         center_y = pos[1],
                                         angle=random.uniform(-180,180))
@@ -37,7 +37,8 @@ class Explosion(Sprite):
         self.set_texture(0)
         self.velocity = Vec2(0, 0)
         self.heat = heat 
-
+        self._owner = owner
+        
     def update(self, delta):
         self.frame += delta * self.frame_rate
         frame_nr = int(self.frame)
@@ -46,6 +47,9 @@ class Explosion(Sprite):
         else:
             self.set_texture(frame_nr)
             self.radius = Explosion.frame_radius[frame_nr]  * self.scale[0]
+
+    def owner(self):
+        return self._owner
 
     def collision(self, sprites, dt):
         col =  first_collision(self, sprites, dt)
@@ -62,9 +66,9 @@ class Explosion(Sprite):
     
 
     def hurt(self, *damage):
-        pass
+        return False
 
-    def explode(self, space):
+    def destory(self, who, space):
         pass
    
 
