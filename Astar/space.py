@@ -68,7 +68,7 @@ class Space:
         while add_mass > 0:
             distance = random.choice(range(exclusion_range, Asteroid.spawn_radius))
             pos = center + random_vector(distance)
-            asteroid = Asteroid(pos, max(10.0, random.gauss(64.0, 32.0)))
+            asteroid = Asteroid(pos, Asteroid.rock)
             collision = first_collision(asteroid, self.sprites, 1.0)
             if collision[0] is None:
                 space.add(asteroid)

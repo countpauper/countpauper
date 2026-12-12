@@ -192,16 +192,15 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Background moves at a percentage of speed
 - [ ] Background infinite 
 - [x] Ship destroyed (small explosion)
-- [ ] Ship explosion does heat damage (overlap area/distance)
+- [x] Ship explosion does heat damage (overlap area/distance)
 - [ ] Add gems to 16/64 asteroids. Blue, green, cyan, white
-- [ ] Minerals 
+- [ ] Mineral sprite if gem asteroid destroyed (pick up or move to you or always get)
 - [ ] Money sprite. Can just be credits ₵ sign if gem asteroid "explodes". Perhaps include amount on screen. Basic sprite. Timeout after some seconds. No collision (overlayer)
 - [ ] Gems = Money
-- [ ] Money display
-- [ ] Dust particle effect/cloud
-- [ ] Iron meteorites (hard, shiny, smooth out 16/64 asteroids)
+- [ ] Money display in HUD
+- [ ] Dust particle effect/cloud when asteroid explodes
+- [ ] Metal meteorites (hard, shiny, smooth out 16/64 asteroids)
 - [ ] Screen shake when asteroid destroyed or other explosions 
-- [ ] Remaining ammo included in destroyed ship explosion 
 - [ ] Treasure 
 - [ ] Loot: heart 
 - [ ] Show health in HUD 
@@ -216,6 +215,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] All unguided projectile weapons (gattling, canon)
 - [ ] Rockets with ammo count
 - [ ] Show ammo in HUD 
+- [ ] Remaining ammo included in destroyed ship explosion 
 - [ ] Loot: ammo
 - [ ] Mines 
 - [ ] Lasers
