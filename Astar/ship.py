@@ -91,4 +91,3 @@ class Ship(Sprite):
 
     def pay(self, earned):
         self.credits += earned 
-        print(f"Credits +{earned} = {self.credits}")

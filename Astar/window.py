@@ -1,8 +1,30 @@
-from arcade import Window, Sprite, csscolor, Camera2D, types
+from arcade import Window, set_background_color, csscolor, Camera2D, types, gui
 from control import Dummy
 from pyglet.math import Vec2
 from space import Space, space
 
+
+class GameView(gui.UIView):
+    def __init__(self, **kwargs):
+        super().__init__()
+        self.credits = gui.UILabel(text="test", x=0, y=0)
+
+        self.anchor = self.ui.add(gui.UIAnchorLayout())
+
+        self.anchor.add(
+            anchor_x="left",
+            anchor_y="top",            
+            child=self.credits
+        )
+    
+    def on_show_view(self):
+        super().on_show_view()
+
+    def on_draw_before_ui(self):
+        self.window.on_draw_before_ui()
+        self.credits.text = f"₵{self.window.controller.ship.credits:07d}"
+
+    
 class Window(Window):
     """
     Main application class.
@@ -12,6 +34,7 @@ class Window(Window):
         # Call the parent class to set up the window
         width = kwargs.get('width', None)
         height = kwargs.get('height', width)
+
         if width is None:
             width = 1920
             height = 1080
@@ -22,8 +45,9 @@ class Window(Window):
                         title=kwargs.get('title','game'),
                         fullscreen=fullscreen,
                         vsync=True)
-        self.background_color = kwargs.get('bg',csscolor.BLACK)
-
+        set_background_color(kwargs.get('bg', csscolor.BLACK))        
+        current_view = GameView(bg=kwargs.get('bg', csscolor.BLACK))
+        self.show_view(current_view)
 
         self.set_exclusive_mouse(exclusive=True)
         self.camera = Camera2D(
@@ -66,12 +90,8 @@ class Window(Window):
 
         space.update(delta)
 
-    def on_draw(self):
+    def on_draw_before_ui(self):
         """Render the screen."""
-
-        self.clear()
-
-        
         if focus := self.controller.ship:
             self.camera.position = Vec2(focus.center_x, focus.center_y)
         self.star_camera.position = self.camera.position * self.star_perspective      

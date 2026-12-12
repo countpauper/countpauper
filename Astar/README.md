@@ -213,8 +213,9 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Sound volume & pan relative to camera 
 - [ ] Engine sound pitch with speed
 - [ ] All unguided projectile weapons (gattling, canon)
+- [ ] Show primary & secondary weapon with an icon in GUI 
 - [ ] Rockets with ammo count
-- [ ] Show ammo in HUD 
+- [ ] Show ammo in HUD under ammo 
 - [ ] Remaining ammo included in destroyed ship explosion 
 - [ ] Loot: ammo
 - [ ] Mines 
