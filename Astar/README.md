@@ -199,6 +199,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Money display in HUD
 - [ ] Dust particle effect/cloud when asteroid explodes
 - [x] Metal meteorites (hard, shiny, smooth out 16/64 asteroids)
+- [ ] space asteroid spawn has change for gem and metal asteroids (and dust?)
 - [ ] Screen shake when asteroid destroyed or other explosions 
 - [ ] Treasure 
 - [ ] Loot: heart 

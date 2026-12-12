@@ -2,7 +2,7 @@ from arcade import Sprite, load_spritesheet, resources as arcade_resources, get_
 from arcade.types import Color
 import random
 import math
-from star_math import first_collision, overlap, random_vector
+from star_math import first_collision,  random_vector
 from pathlib import Path
 
 
@@ -53,20 +53,21 @@ class Asteroid(Sprite):
         self.position = pos
         self.angle = random.uniform(-180, 180)
         self.change_angle = random.uniform(-10, 10)
-        # TODO: random material composition for density, color, loot
-        margins = 4+4 # pixels where texture may exceed collision circle 
-        radius = override.get('radius', composition.random_radius())
 
-        scale = (radius*2) / (self.texture.width - margins)
-        self.scale = scale
-        self.radius = radius 
+        self.composition = composition 
+        self.set_radius(override.get('radius', composition.random_radius()))
         self.rgb = override.get('color', composition.random_color())
         self.velocity = override.get('velocity', random_vector(math.sqrt(random.uniform(0,1000))))
-        self.hitpoints = scale * override.get('hitpoints', composition.hitpoints)
-        self.composition = composition 
 
         print(f"Asteroid[{Asteroid.asteroids}] @{self.position} {self.radius}m {self.mass()/1000}T ")
         Asteroid.asteroids += 1
+
+    def set_radius(self, radius):
+        margins = 4+4 # pixels where texture may exceed collision circle 
+        scale = (radius*2) / (self.texture.width - margins)
+        self.scale = scale
+        self.radius = radius 
+        self.hitpoints = scale * self.composition.hitpoints
 
     def volume(self):
         return (4 * math.pi * self.radius ** 3) /3
@@ -110,34 +111,37 @@ class Asteroid(Sprite):
         else:
             pass
 
+    def spawn_debris(self, siblings):
+        debris, size = self.composition.random_debris()
+        if debris is None:
+            return None
+        if isinstance(debris, Composition):
+            asteroid = Asteroid(self.position, debris)
+            for _ in range(10):
+                vel = random_vector(random.uniform(1.0, self.radius * (1-size)))
+                asteroid.set_radius(self.radius * size)
+                if asteroid.radius < debris.sizes[0]:
+                    return None
+                asteroid.position = self.position + vel
+                asteroid.velocity = vel
+
+                collision = first_collision(asteroid, siblings, 0.1)
+                if collision[0] is None:
+                    return asteroid
+                size *= 0.9
+
+            return None
+        
     def explode(self, space):
         created = list()
 
         while (len(created)<5 and    
-            sum(creation[1] for creation in created) < self.radius): 
-            debris, size = self.composition.random_debris()
-            if debris is None:
-                created.append((None, 0))
-            if isinstance(debris, Composition):
-                radius = self.radius * size
-                while True:
-                    if radius < debris.sizes[0]:
-                        pos = None  # Can't place it anymore, still count
-                        break
-                    vel = random_vector(random.uniform(1.0, self.radius * (1-size)))
-                    pos = self.position + vel
-                    if not overlap(pos, radius, created):
-                        break
-                    size *= 0.9
-                    radius = self.radius * size
-
-                if pos is None:
-                    break
-                created.append((pos, radius))
-                asteroid = Asteroid(pos, debris, radius=radius, velocity=vel)
-                # TODO: explosion force applied to the mass of the new asteroids gives acceleration 
-                # Total Force could be linear to the mass difference between the original and the fragments
-                space.add(asteroid)
+            sum(creation.radius for creation in created) < self.radius): 
+            if asteroid := self.spawn_debris(created):
+                created.append(asteroid)
+                space.add(asteroid)                
+            else:
+                break
         print(f"Destruction of {self.radius} Created {created}")
 
     rock = Composition(
@@ -171,9 +175,9 @@ class Asteroid(Sprite):
         brittleness=4)
  
     rock.debris=[
-        (0.5, rock, (0.2,0.5)),
-        (0.3, mineral, (0.3, 0.4)),
-        (0.2, metal, (0.1, 0.2))
+        (0.5, rock, (0.2,0.65)),
+        (0.3, mineral, (0.3, 0.5)),
+        (0.2, metal, (0.1, 0.4))
         # TODO dust 
         # TODO treasure 
         # TODO monster

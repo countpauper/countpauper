@@ -72,13 +72,3 @@ def random_vector(size):
     """Give a random vector of length size"""
     direction = random.uniform(-180.0, 180.0)
     return rotate((size, 0), direction)
-
-def overlap(c1, s1, circles):
-    """Compute whether there is an overlap between circle c1,s1 and any of the circles [(c2,s2), ...]"""
-    for c2,s2 in circles:
-        if c2 is None:
-            continue
-        s = s1 + s2
-        if (c2-c1).length_squared() < s*s:
-            return (c2, s2)
-    return None

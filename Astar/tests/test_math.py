@@ -33,13 +33,3 @@ def test_bounce():
 def test_random_vector():
     assert random_vector(1).length() == approx(1.0)
     assert random_vector(0.5).length() == approx(0.5) 
-
-def test_overlap():
-    assert not overlap(Vec2(0,0), 0, []) 
-    assert not overlap(Vec2(0,0), 1, [(None, 0)]) 
-    assert overlap(Vec2(0,0), 1, [(Vec2(0,0), 0)]) 
-    assert not overlap(Vec2(0,0), 0, [(Vec2(0,0), 0)]) 
-    assert overlap(Vec2(0,0), 1, [(Vec2(0.5,0), 0)]) 
-    assert not overlap(Vec2(0,0), 1, [(Vec2(2.0,0), 1)]) 
-    assert overlap(Vec2(0,0), 1, [(Vec2(1.0,1.00), 2)]) 
-    assert overlap(Vec2(0,0), 1, [(Vec2(2.0,0), 1), (Vec2(1.0,1.0,),2)]) 
