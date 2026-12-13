@@ -49,7 +49,7 @@ class Ship(Sprite):
     def accelerate(self, g):
         self.velocity += rotate(g, 90 - self.angle)
 
-    def hurt(self, who, *damage):
+    def hurt(self, *damage):
         self.hitpoints -= sum(damage)
         if self.hitpoints <= 0: 
             print(f"{self.model.name} ship died {self.hitpoints}")
@@ -58,6 +58,7 @@ class Ship(Sprite):
 
     def destroy(self, who, space):
         self.kill()
+        self.hitpoints = 0
         space.add(Explosion(self.position, 100, self.owner()))
 
     def update(self, delta):

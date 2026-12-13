@@ -196,19 +196,18 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Add gems to 16/64 asteroids.
 - [ ] Mineral sprite if gem asteroid destroyed (pick up or move to you or always get)
 - [x] Money sprite. Can just be credits ₵ sign if gem asteroid "explodes". Perhaps include amount on screen. Basic sprite. Timeout after some seconds. No collision (overlayer)
-- [ ] Money display in HUD
+- [x] Money display in HUD
+- [x] Show health in HUD 
 - [ ] Dust particle effect/cloud when asteroid explodes
 - [x] Metal meteorites (hard, shiny, smooth out 16/64 asteroids)
 - [ ] space asteroid spawn has change for gem and metal asteroids (and dust?)
-- [ ] Screen shake when asteroid destroyed or other explosions 
 - [ ] Treasure 
 - [ ] Loot: heart 
-- [ ] Show health in HUD 
 - [ ] Simply buy screen (at any time) pauses game, space is a view, use arcade gui ?
 - [ ] Buy health/lives
 - [ ] Buy ship
-- [ ] All ships
 - [ ] Buy weapon
+- [ ] All ships
 - [ ] Sounds (Shoot, hit, asteroid destroyed, engine sound)
 - [ ] Sound volume & pan relative to camera 
 - [ ] Engine sound pitch with speed
@@ -225,16 +224,19 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Loot: money
 - [ ] Thruster agility based on physical strength and model mass (a=F/m)
 - [ ] Engine exhaust locations and flames/sizes (color?) 
+- [ ] Screen shake when asteroid destroyed or other explosions 
 - [ ] Auto pilot = brake in the direction(s) the ship is not facing (after a delay?) instead of friction
 - [ ] Pirates spawn
 - [ ] Pirates aim and shoot
 - [ ] Pirates fly towards player 
 - [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
-
-
+- [ ] UFOs 
+- [ ] Tractor beams 
+- [ ] Space monsters spawn 
 
 # Credits 
 
 * Ship art: Stephen Challener (Redshrike), hosted by [OpenGameArt.org](https://opengameart.org/content/space-ship-building-bits-volume-1)
 * Asteroid art: warspan hosted by [OpenGameArt.org](https://opengameart.org/content/asteroid)
-* Particle art: JoesAlotofthing hosted by [OpenGameArt.org](https://opengameart.org/content/alot-of-particles-starour-special-effect-alotofparticles19)
+* Flash particle art: JoesAlotofthing hosted by [OpenGameArt.org](https://opengameart.org/content/alot-of-particles-starour-special-effect-alotofparticles19)
+* Smoke particle art: Beast, hosted by [OpenGameArt.org](https://opengameart.org/content/smoke-aura)

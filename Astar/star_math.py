@@ -72,3 +72,9 @@ def random_vector(size):
     """Give a random vector of length size"""
     direction = random.uniform(-180.0, 180.0)
     return rotate((size, 0), direction)
+
+def lerp(fraction, a, b):
+    return a*(1.0-fraction) + b*fraction
+
+def color_lerp(fraction, a, b):
+    return tuple(int(lerp(fraction, ca, cb)) for ca, cb in zip(a,b))

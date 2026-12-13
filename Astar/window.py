@@ -1,28 +1,8 @@
 from arcade import Window, set_background_color, csscolor, Camera2D, types, gui
 from control import Dummy
+from hud import HUD
 from pyglet.math import Vec2
-from space import Space, space
-
-
-class GameView(gui.UIView):
-    def __init__(self, **kwargs):
-        super().__init__()
-        self.credits = gui.UILabel(text="test", x=0, y=0)
-
-        self.anchor = self.ui.add(gui.UIAnchorLayout())
-
-        self.anchor.add(
-            anchor_x="left",
-            anchor_y="top",            
-            child=self.credits
-        )
-    
-    def on_show_view(self):
-        super().on_show_view()
-
-    def on_draw_before_ui(self):
-        self.window.on_draw_before_ui()
-        self.credits.text = f"₵{self.window.controller.ship.credits:07d}"
+from space import  space
 
     
 class Window(Window):
@@ -46,7 +26,7 @@ class Window(Window):
                         fullscreen=fullscreen,
                         vsync=True)
         set_background_color(kwargs.get('bg', csscolor.BLACK))        
-        current_view = GameView(bg=kwargs.get('bg', csscolor.BLACK))
+        current_view = HUD()
         self.show_view(current_view)
 
         self.set_exclusive_mouse(exclusive=True)
