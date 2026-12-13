@@ -1,5 +1,5 @@
 from asteroid import Asteroid
-from arcade import Sprite, SpriteList, get_window
+from arcade import BasicSprite, SpriteList, get_window
 from star_math import random_vector, bounce, first_collision
 import math
 import random
@@ -47,20 +47,24 @@ class Space:
         self.drawlist=[]
 
     def draw(self):
-        get_window().star_camera.use()
         for obj in self.drawlist:
             obj.draw()
-        get_window().camera.use()        
         self.sprites.draw()
         self.overlay.draw() 
 
     def add(self, object):
-        if isinstance(object, Sprite):
+        if isinstance(object, BasicSprite):
             self.sprites.append(object)
         elif hasattr(object, "draw"):
             self.drawlist.append(object)
         else:
             raise TypeError(f"Space object {object} is not drawable")
+
+    def remove(self, object):
+        if isinstance(object, BasicSprite):
+            self.sprites.append(object)
+        else:
+            self.drawlist.remove(object)
 
     def add_overlay(self, object):
         self.overlay.append(object)
@@ -108,6 +112,9 @@ class Space:
     def update(self, delta):
         for sprite in self.sprites:
             sprite.update(delta)
+        for drawing in self.drawlist:
+            if not drawing.update(delta):
+                self.drawlist.remove(drawing)
         for sprite in self.overlay:
             sprite.update(delta)
 

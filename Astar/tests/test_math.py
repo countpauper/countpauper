@@ -33,3 +33,11 @@ def test_bounce():
 def test_random_vector():
     assert random_vector(1).length() == approx(1.0)
     assert random_vector(0.5).length() == approx(0.5) 
+
+def test_lerp():
+    assert lerp(0.0, -1.0, 1.0) == -1.0
+    assert lerp(1.0, -1.0, 1.0) ==  1.0
+    assert lerp(0.5, -1.0, 1.0) ==  0.0
+
+def test_color_lerp():
+    assert color_lerp(0.5, (200,0, 50), (0,200,100)) == (100, 100, 75)

@@ -1,0 +1,54 @@
+from arcade import BasicSprite, SpriteList, load_spritesheet, resources as arcade_resources
+from star_math import random_vector
+import random
+from pathlib import Path
+
+class Particle(BasicSprite):
+
+    def __init__(self, position, velocity, life, texture, scale=1.0):
+        super().__init__(center_x = position[0],
+                        center_y = position[1],
+                        texture=texture,
+                        scale=scale)
+        self.velocity = velocity
+        self.life = life 
+        self.dalpha = 250 / self.life 
+
+    def update(self, delta):
+        self.life -= delta 
+        if self.life<0:
+            self.kill()
+        else:
+            self.alpha -= self.dalpha * delta
+            self.position += self.velocity * delta 
+        
+class Particles(SpriteList):
+    @classmethod
+    def load_resources(cls, path):
+        arcade_resources.add_resource_handle("particles", path.resolve())
+        cls.textures = dict()
+        sheet = load_spritesheet(":particles:Smoke45Frames.png") 
+        cls.textures["smoke"] = sheet.get_texture_grid((256,256), 7 , count=45)
+    
+    # TODO: amount, size, velocty, life and other paramters should be random float 
+    # generators of the uniform or gaussian type (and then be clipped)
+    def __init__(self, center, amount, size, texture_sheet, velocity, life):
+        super().__init__(use_spatial_hash=False)
+        for _ in range(amount):
+            texture = random.choice(Particles.textures[texture_sheet])
+            self.append(Particle(position = center,
+                                 velocity = random_vector(velocity),
+                                 life=life,
+                                 texture=texture,
+                                 scale=size / float(texture.width)))
+
+    def update(self, delta):
+        for particle in self:
+            particle.update(delta)
+        return len(self)>0
+
+
+    def draw(self):
+        super().draw()
+
+Particles.load_resources(Path("assets/particles"))

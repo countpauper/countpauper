@@ -63,13 +63,12 @@ class Explosion(Sprite):
 
     def brittleness(self):
         return 0
-    
 
     def hurt(self, *damage):
         return False
 
-    def destory(self, who, space):
-        pass
+    def destroy(self, who, space):
+        self.kill()
    
 
 Explosion.load_resources(Path("assets/particles"))

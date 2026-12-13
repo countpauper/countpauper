@@ -4,7 +4,6 @@ from hud import HUD
 from pyglet.math import Vec2
 from space import  space
 
-    
 class Window(Window):
     """
     Main application class.

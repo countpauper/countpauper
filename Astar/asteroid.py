@@ -1,6 +1,7 @@
 from arcade import Sprite, load_spritesheet, resources as arcade_resources, get_window, create_text_sprite
 from arcade.types import Color
 from banner import Banner
+from particles import Particles
 import random
 import math
 from star_math import first_collision,  random_vector
@@ -149,9 +150,18 @@ class Asteroid(Sprite):
                 space.add(asteroid)                
             else:
                 break
+        space.add(Particles(
+            center=self.position, 
+            amount=5, 
+            size=self.radius*0.75, 
+            texture_sheet="smoke", 
+            velocity=20, 
+            life=5 ))
+
         if who and (value:=self.value()):
             space.add_overlay(Banner(self.position, f"₵{value}", 2.71828))
             who.pay(value)
+        
         #print(f"Destruction of {self.radius} Created {created} and ₵{value}")
 
     rock = Composition(
