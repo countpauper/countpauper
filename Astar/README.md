@@ -10,6 +10,8 @@ Tested with [python 3.14](https://www.python.org/downloads/windows/)
 This currently requires building pymunk from source, on windows with [MSVC](https://visualstudio.microsoft.com/visual-cpp-build-tools/) 
 From a terminal (e.g. git bash) with virtual environment activated (automatic in vscode)
 `pip install -r requirements.txt`
+Optionally, for development, run 
+`pip install pyright[nodejs]`
 
 ## Linux 
 TODO, propbably easier with apt install python gcc 

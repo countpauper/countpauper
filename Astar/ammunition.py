@@ -7,16 +7,16 @@ class Ammunition:
     @classmethod 
     def load_resources(cls, path):
         arcade_resources.add_resource_handle("projectiles", path.resolve())
-        cls.texture = {
-            "dart":load_texture(":projectiles:dart.png")
-        }
+        cls.textures = dict(
+            dart=load_texture(":projectiles:dart.png")
+        )
     
     def __init__(self, **kwargs):
         self.name = kwargs.get("name")
         if self.name:
-            self.texture = Ammunition.texture.get(self.name)
+            self.texture = Ammunition.textures[self.name]
         else:
-            self.texture = Ammunition.texture.get("dart")
+            self.texture = Ammunition.textures["dart"]
         self.speed = kwargs.get("speed", 1000)    # m/sec
         self.life = kwargs.get("life", 1)        # sec
         self.heat = 0       # hp/hit at 0 distance

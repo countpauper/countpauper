@@ -1,6 +1,7 @@
 from arcade import BasicSprite, SpriteList, load_spritesheet, resources as arcade_resources
 from star_math import random_vector
 import random
+from parameter import RandomFloat, RandomInt, RandomStr
 from pathlib import Path
 
 class Particle(BasicSprite):
@@ -30,17 +31,16 @@ class Particles(SpriteList):
         sheet = load_spritesheet(":particles:Smoke45Frames.png") 
         cls.textures["smoke"] = sheet.get_texture_grid((256,256), 7 , count=45)
     
-    # TODO: amount, size, velocty, life and other paramters should be random float 
-    # generators of the uniform or gaussian type (and then be clipped)
-    def __init__(self, center, amount, size, texture_sheet, velocity, life):
+    def __init__(self, center, amount:RandomInt, size:RandomFloat, texture_sheet:RandomStr, velocity:RandomFloat, life):
+        """Initialize particles. Center is a a Vec2, the rest"""
         super().__init__(use_spatial_hash=False)
-        for _ in range(amount):
-            texture = random.choice(Particles.textures[texture_sheet])
+        for _ in range(amount()):
+            texture = random.choice(Particles.textures[texture_sheet()])
             self.append(Particle(position = center,
-                                 velocity = random_vector(velocity),
+                                 velocity = random_vector(velocity()),
                                  life=life,
                                  texture=texture,
-                                 scale=size / float(texture.width)))
+                                 scale=size() / float(texture.width)))
 
     def update(self, delta):
         for particle in self:

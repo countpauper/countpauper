@@ -1,5 +1,6 @@
 import sys 
-from window import *
+from window import StarWindow
+from space import space
 import arcade
 from control import Control
 global window   # keep alive 
@@ -24,7 +25,7 @@ def main(args):
     args = parse_arguments()
 
     player = Ship(Model())
-    window = Window(width=args.width, height=args.height or args.width, title="A*")
+    window = StarWindow(width=args.width, height=args.height or args.width, title="A*")
     space.add(player)
     space.add(Stars(10000, 10000.0))
     space.spawn_asteroids(300)    

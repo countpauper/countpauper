@@ -5,15 +5,16 @@ from pyglet.math import Vec2
 import random
 
 class Explosion(Sprite):
+    texture_sheets=dict()
+
     @classmethod
     def load_resources(cls, path):
         arcade_resources.add_resource_handle("particles", path.resolve())
 
-        cls.textures = dict()
         colors = ["White", "Cyan"]
         for color in colors: 
             sheet = load_spritesheet(f":particles:StarOut{color}.png")
-            cls.textures[color.lower()] = sheet.get_texture_grid((192,192), columns=5, count=40)
+            cls.texture_sheets[color.lower()] = sheet.get_texture_grid((192,192), columns=5, count=40)
 
     # radius of (bright) pixels in center of texture
     frame_radius=[ 0, 1, 2, 3, 5,
@@ -28,7 +29,7 @@ class Explosion(Sprite):
         super(Explosion, self).__init__(center_x = pos[0],
                                         center_y = pos[1],
                                         angle=random.uniform(-180,180))
-        self.textures = Explosion.textures[color]
+        self.textures = Explosion.texture_sheets[color]
         self.frame = 0
         self.frame_rate = len(Explosion.frame_radius) / duration     # TODO subsets animations for shorter durations of 1, 2 and 3 secs
         scale = radius / max(Explosion.frame_radius)

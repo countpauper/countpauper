@@ -2,6 +2,7 @@ from arcade import Sprite, load_spritesheet, resources as arcade_resources, get_
 from arcade.types import Color
 from banner import Banner
 from particles import Particles
+from parameter import *
 import random
 import math
 from star_math import first_collision,  random_vector
@@ -152,10 +153,10 @@ class Asteroid(Sprite):
                 break
         space.add(Particles(
             center=self.position, 
-            amount=5, 
-            size=self.radius*0.75, 
-            texture_sheet="smoke", 
-            velocity=20, 
+            amount=ParamChoice(range(3,8)),
+            size=ParamGauss(self.radius*0.75, 10), 
+            texture_sheet=Param("smoke"), 
+            velocity=ParamUniform(10,20), 
             life=5 ))
 
         if who and (value:=self.value()):
@@ -209,7 +210,7 @@ class Asteroid(Sprite):
         # TODO dust 
     ]
 
-    metal.debis=[
+    metal.debris=[
         (0.5, rock, (0.3, 0.5)),
         (0.5, metal, (0.2, 0.4))
         # TODO high chance for treasure

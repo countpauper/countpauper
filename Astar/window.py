@@ -4,7 +4,7 @@ from hud import HUD
 from pyglet.math import Vec2
 from space import  space
 
-class Window(Window):
+class StarWindow(Window):
     """
     Main application class.
     """
@@ -14,7 +14,7 @@ class Window(Window):
         width = kwargs.get('width', None)
         height = kwargs.get('height', width)
 
-        if width is None:
+        if width is None or height is None:
             width = 1920
             height = 1080
             fullscreen = True
