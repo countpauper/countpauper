@@ -74,7 +74,13 @@ def random_vector(size):
     return rotate((size, 0), direction)
 
 def lerp(fraction, a, b):
-    return a*(1.0-fraction) + b*fraction
-
-def color_lerp(fraction, a, b):
-    return tuple(int(lerp(fraction, ca, cb)) for ca, cb in zip(a,b))
+    """Linear interpolation between a and b. will clamp if fraction<0 or fraction>1. 
+    a and b can (both) be iterable, in which case a tuple is returned with interpolated elements"""
+    if hasattr(a,"__iter__"):
+        return tuple(lerp(fraction, ea, eb) for ea, eb in zip(a,b))
+    elif fraction <= 0:
+        return a
+    elif fraction >= 1:
+        return b
+    else:
+        return a*(1.0-fraction) + b*fraction

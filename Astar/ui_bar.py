@@ -1,6 +1,6 @@
 from arcade import gui
 from arcade.types import Color
-from star_math import color_lerp
+from star_math import lerp
 from pyglet.math import clamp
 
 class HorizontalBar(gui.UIAnchorLayout):
@@ -18,5 +18,5 @@ class HorizontalBar(gui.UIAnchorLayout):
             self.bar.visible = False
         else:
             self.bar.width = int(self.width * fraction)  
-            self.bar.with_background(color=Color(*color_lerp(fraction, self.empty_color, self.full_color)))
+            self.bar.with_background(color=Color(*lerp(fraction, self.empty_color, self.full_color)))
     

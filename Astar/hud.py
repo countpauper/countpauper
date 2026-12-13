@@ -20,7 +20,7 @@ class HUD(gui.UIView):
             child=self.health_bar
         )
         self.top_box.add(
-            child=gui.UILabel(text="test")
+            child=gui.UILabel(text="A☆")
         )
     def on_show_view(self):
         super().on_show_view()

@@ -1,5 +1,6 @@
 
 import random 
+from star_math import lerp
 from collections.abc import Sequence
 
 class Param[T]:
@@ -19,6 +20,16 @@ class ParamUniform:
     def __call__(self) -> float:
         return random.uniform(self.begin, self.end)
 
+class ParamLerp[T]:
+    """A random interpolated value or iterable between a and b"""
+    def __init__(self, a:T, b:T):
+        self.a=a
+        self.b=b
+
+    def __call__(self) -> T:
+        return lerp(random.uniform(0.0, 1.0), self.a, self.b)
+    
+        
 class ParamGauss:
     """A parameter generated in a gaussian distribution with average mu and stddev sigma"""
     def __init__(self, mu:float, sigma:float):
@@ -36,7 +47,7 @@ class ParamChoice[T]:
     def __call__(self) -> T:
         return random.choice(self.options)
 
-type RandomFloat = Param[float] | ParamUniform | ParamGauss | ParamChoice[float]
+type RandomFloat = Param[float] | ParamUniform | ParamGauss | ParamChoice[float] | ParamLerp[float]
 type RandomInt = Param[int] | ParamChoice[int] 
 type RandomStr = Param[str] | ParamChoice[str]
-type RandomAny = Param | ParamUniform | ParamGauss | ParamChoice
+type RandomAny = Param | ParamUniform | ParamGauss | ParamChoice | ParamLerp

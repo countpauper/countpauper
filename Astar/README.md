@@ -200,7 +200,9 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Money sprite. Can just be credits ₵ sign if gem asteroid "explodes". Perhaps include amount on screen. Basic sprite. Timeout after some seconds. No collision (overlayer)
 - [x] Money display in HUD
 - [x] Show health in HUD 
-- [ ] Dust particle effect/cloud when asteroid explodes
+- [x] Dust particle effect/cloud when asteroid explodes
+- [ ] Amount of dust determined by unused debris
+- [x] Use Param random for Debris options 
 - [x] Metal meteorites (hard, shiny, smooth out 16/64 asteroids)
 - [ ] Reimplement explosion with TextureAnimation
 - [ ] space asteroid spawn has change for gem and metal asteroids (and dust?)
