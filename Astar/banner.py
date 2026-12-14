@@ -16,8 +16,8 @@ def create_text_ure(content):
 class Banner(BasicSprite):
     def __init__(self, pos, banner_text, life):
         self.life = life 
-        label_tex = create_text_ure(banner_text)
-        super(Banner, self).__init__(center_x=pos[0], center_y=pos[1], texture=label_tex)
+        if label_tex:=create_text_ure(banner_text):
+            super(Banner, self).__init__(center_x=pos[0], center_y=pos[1], texture=label_tex)
 
     def update(self, delta):
         self.life-=delta

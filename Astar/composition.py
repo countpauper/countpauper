@@ -10,7 +10,7 @@ class Composition:
     def load_resources(cls, path):
        arcade_resources.add_resource_handle("asteroids", path.resolve())
        cls.sheet = load_spritesheet(":asteroids:asteroids.png")
-       cls.textures = cls.sheet.get_texture_grid((128,128), columns=16, count=70)
+       cls.texture_sheet = cls.sheet.get_texture_grid((128,128), columns=16, count=70)
     
     def __init__(self, shapes:RandomInt, color:RandomAny, minimum_size, size:RandomFloat, loot, density, hitpoints, elasticity, brittleness):
         self.shapes = shapes        # random texture index
@@ -25,7 +25,7 @@ class Composition:
         self.debris = None           # ParamPopulation of composition/object, size spawned on destruction
     
     def texture(self):
-        return Composition.textures[self.shapes()]
+        return Composition.texture_sheet[self.shapes()]
     
     def radius(self):
         return max(self.minimum_size, self.size())
@@ -65,7 +65,7 @@ mineral = Composition(
 
 metal = Composition(
     shapes = ParamChoice(range(48,64)),
-    color= Param((255,255,255)),
+    color= ParamLerp((200,200,225),(255,255,255)),
     minimum_size = 5.0, 
     size = ParamGauss(32.0, 16.0),
     loot = None,

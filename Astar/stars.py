@@ -13,12 +13,13 @@ class Stars:
         self.bright = random_stars(count * 0.1, size)
 
     def draw(self):
+        old_camera = get_window().current_camera
         get_window().star_camera.use()
         draw_points(self.dark, color.GRAY, size = 1.0)
         draw_points(self.dim, color.LIGHT_GRAY, size = 1.0)
         draw_points(self.normal, color.WHITE, size = 1.0)
         draw_points(self.bright, color.WHITE, size = 2.0)
-        get_window().camera.use()        
+        old_camera.use()        
 
     def update(self, delta):
         return True

@@ -39,5 +39,5 @@ class Projectile(Sprite):
         self.kill()
         self.life = 0
         
-    def collision(self, sprites, dt):
-        return first_collision(self, sprites, dt)
+    def collision(self, sprites, delta):
+        return first_collision(self, sprites, delta)

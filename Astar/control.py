@@ -8,19 +8,19 @@ class Dummy:
         self.ship = None
         
     def horizontal(self, delta):
-        print(f"horizontal {delta} ")
+        pass
 
     def vertical(self, delta):
-        print(f"vertical {delta} ")
+        pass
 
     def button_down(self, button, modifiers):
-        print(f"Button down {button} ")
+        pass
 
     def button_up(self, button, modifiers):
-        print(f"Button up {button} ")
+        pass
 
     def update(self, delta):
-        print(f"Tick {delta*1000} ms")
+        pass
 
 class Control(Dummy):
     def __init__(self, ship):
@@ -44,20 +44,16 @@ class Control(Dummy):
          self.dv += delta
 
     def button_down(self, button, modifiers):
-        for key, fn in self.map.items():
-            if key == button:
-                self.ship.trigger(fn)
-                break
+        if fn := self.map.get(button):
+            self.ship.trigger(fn)
         else:
             super(Control, self).button_down(button, modifiers)
 
     def button_up(self, button, modifiers):
-        for key, fn in self.map.items():
-            if key == button:
-                self.ship.release(fn)
-                break
+        if fn := self.map.get(button):
+             self.ship.release(fn)
         else:
-            super(Control, self).button_down(button, modifiers)
+            super(Control, self).button_up(button, modifiers)
 
     def update(self, delta):
         if self.dh:

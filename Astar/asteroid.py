@@ -11,15 +11,15 @@ from pathlib import Path
 class Asteroid(Sprite):
     spawn_radius = 3000
 
-    def __init__(self, pos, composition, velocity, **override):
+    def __init__(self, pos, composition, velocity, radius=None, color=None):
         self.composition = composition() 
         super(Asteroid, self).__init__(self.composition.texture())
         self.position = pos
         self.angle = random.uniform(-180, 180)
         self.change_angle = random.uniform(-10, 10)
 
-        self.set_radius(override.get('radius', self.composition.radius()))
-        self.rgb = override.get('color', self.composition.color())
+        self.set_radius(self.composition.radius() if radius is None else radius)
+        self.rgb = self.composition.color() if color is None else color
         self.velocity = random_vector(velocity())
 
     def set_radius(self, radius):
@@ -54,9 +54,9 @@ class Asteroid(Sprite):
     def update(self, delta):
         self.despawn_distant( Asteroid.spawn_radius )
 
-    def collision(self, sprites, dt):
+    def collision(self, sprites, delta):
         if self.sprite_lists:
-            return first_collision(self, sprites, dt)
+            return first_collision(self, sprites, delta)
         else:
             return None, math.inf
 
@@ -119,4 +119,5 @@ class Asteroid(Sprite):
             msg = loot.award(who, self.mass())
             if msg:
                 space.add_overlay(Banner(self.position, msg, 2.71828))
-        #print(f"Destruction of {self.radius} Created {created} and ₵{value}")
+        else:
+            msg = "nothing"

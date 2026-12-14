@@ -1,7 +1,7 @@
-import sys 
+from sys import exit
+from arcade import run
 from window import StarWindow
 from space import space
-import arcade
 from control import Control
 global window   # keep alive 
 from stars import Stars
@@ -18,10 +18,10 @@ def parse_arguments():
     args =  parser.parse_args()
     if hasattr(args, "help"):
         parser.print_help()
-        sys.exit(0)
+        exit(0)
     return args
 
-def main(args):
+def main():
     args = parse_arguments()
 
     player = Ship(Model())
@@ -31,7 +31,7 @@ def main(args):
     space.spawn_asteroids(300)    
     window.control(Control(player))
 
-    arcade.run() 
+    run() 
 
 if __name__ == "__main__":
-    main(sys.argv)
+    main()

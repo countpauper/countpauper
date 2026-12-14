@@ -50,14 +50,15 @@ class ParamChoice[T]:
 
 class ParamPopulation[T]:
     """A weighted random selection from a number of (chance, result) tuples arguments
-    chances are normalized over the total, so they can be fractions, percentages or any other scale""" 
+    chances are normalized over the total, so they can be fractions, percentages or any other scale.
+    Population items with chance 0 are not considered. If no population with chance>0 is available the result is always None""" 
     def __init__(self, *table: tuple[float, T]):
         self.population = [option for chance,option in table if chance>0]
-        self.cum_weights = list(accumulate([chance for chance,_ in table if chance>0]))
-
-    def __call__(self) -> T | None:
         if not self.population:
-            return None 
+            raise ValueError("Population is too small to chose from")
+        self.cum_weights = list(accumulate([chance for chance,_ in table if chance>0]))
+            
+    def __call__(self) -> T:
         return random.choices(self.population, cum_weights=self.cum_weights, k=1)[0]
 
     

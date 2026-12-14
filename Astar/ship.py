@@ -43,8 +43,8 @@ class Ship(Sprite):
     def brittleness(self):
         return self.model.brittleness 
     
-    def collision(self, sprites, dt):
-        return first_collision(self, sprites, dt)
+    def collision(self, sprites, delta):
+        return first_collision(self, sprites, delta)
     
     def accelerate(self, g):
         self.velocity += rotate(g, 90 - self.angle)
@@ -52,7 +52,6 @@ class Ship(Sprite):
     def hurt(self, *damage):
         self.hitpoints -= sum(damage)
         if self.hitpoints <= 0: 
-            print(f"{self.model.name} ship died {self.hitpoints}")
             return True
         return False
 

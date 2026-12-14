@@ -53,8 +53,8 @@ class Explosion(Sprite):
     def owner(self):
         return self._owner
 
-    def collision(self, sprites, dt):
-        col =  first_collision(self, sprites, dt)
+    def collision(self, sprites, delta):
+        col =  first_collision(self, sprites, delta)
         return col 
     
     def mass(self):

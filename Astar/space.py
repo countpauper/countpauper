@@ -54,24 +54,22 @@ class Space:
         self.sprites.draw()
         self.overlay.draw() 
 
-    def add(self, object):
-        if isinstance(object, BasicSprite):
-            self.sprites.append(object)
-            if isinstance(object, Asteroid):
-                print(f"Asteroid[{len(self.sprites)-1}] @ {object.position} {object.radius}m {object.mass()/1000}T ")
-        elif hasattr(object, "draw"):
-            self.drawlist.append(object)
+    def add(self, body):
+        if isinstance(body, BasicSprite):
+            self.sprites.append(body)
+        elif hasattr(body, "draw"):
+            self.drawlist.append(body)
         else:
-            raise TypeError(f"Space object {object} is not drawable")
+            raise TypeError(f"Space body {body} is not drawable")
 
-    def remove(self, object):
-        if isinstance(object, BasicSprite):
-            self.sprites.append(object)
+    def remove(self, body):
+        if isinstance(body, BasicSprite):
+            self.sprites.remove(body)
         else:
-            self.drawlist.remove(object)
+            self.drawlist.remove(body)
 
-    def add_overlay(self, object):
-        self.overlay.append(object)
+    def add_overlay(self, overlay):
+        self.overlay.append(overlay)
 
     def mass(self):
         return sum(s.mass() if hasattr(s, "mass") else 0 for s in self.sprites)
@@ -89,39 +87,44 @@ class Space:
                 space.add(asteroid)
                 add_mass -= asteroid.mass()
 
-    def despawn_distant(self, object, radius):
-        camera_distance = (get_window().current_camera.position - object.position).length()
+    def despawn_distant(self, body, radius):
+        camera_distance = (get_window().current_camera.position - body.position).length()
         if  camera_distance > radius:
-            object.kill()
+            body.kill()
             return True
         return False
 
-    def collide(self, a, b, normal, dt):
+    def collide(self, a, b, normal, delta):
         elasticity =  a.elasticity() * b.elasticity()
         a_mass = a.mass()
         b_mass = b.mass()
         
         a_kinetic = kinetic_damage(a, b, normal)
-        a_heat = heat_damage(a, b, dt)
+        a_heat = heat_damage(a, b, delta)
         if a.hurt(a_kinetic, a_heat):
             a.destroy(b.owner(), self)
         else:
             a.velocity = bounce(a_mass, a.velocity, b_mass, b.velocity, normal, elasticity)
 
         b_kinetic = kinetic_damage(b, a, normal)
-        b_heat = heat_damage(b, a, dt)
+        b_heat = heat_damage(b, a, delta)
         if b.hurt(b_kinetic, b_heat):
             b.destroy(a.owner(), self)
         else:
             b.velocity = bounce(b_mass, b.velocity, a_mass, a.velocity, -normal, elasticity)
 
     def update(self, delta):
-        for sprite in self.sprites:
+        remove_list=[]
+        for sprite in list(self.sprites):
             sprite.update(delta)
+        
         for drawing in self.drawlist:
             if not drawing.update(delta):
-                self.drawlist.remove(drawing)
-        for sprite in self.overlay:
+                remove_list.append(drawing)
+        for item in remove_list:
+            self.drawlist.remove(item)
+
+        for sprite in list(self.overlay):
             sprite.update(delta)
 
         self.spawn_asteroids(get_window().width+200, get_window().current_camera.position)
