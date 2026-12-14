@@ -31,13 +31,14 @@ class Particles(SpriteList):
         sheet = load_spritesheet(":particles:Smoke45Frames.png") 
         cls.textures["smoke"] = sheet.get_texture_grid((256,256), 7 , count=45)
     
-    def __init__(self, center, amount:RandomInt, size:RandomFloat, texture_sheet:RandomStr, velocity:RandomFloat, life):
+    def __init__(self, center, radius:RandomFloat, amount:RandomInt, size:RandomFloat, texture_sheet:RandomStr, velocity:RandomFloat, life):
         """Initialize particles. Center is a a Vec2, the rest"""
         super().__init__(use_spatial_hash=False)
         for _ in range(amount()):
             texture = random.choice(Particles.textures[texture_sheet()])
-            self.append(Particle(position = center,
-                                 velocity = random_vector(velocity()),
+            direction=random_vector(1)
+            self.append(Particle(position = center + direction * radius(),
+                                 velocity = direction * velocity(),
                                  life=life,
                                  texture=texture,
                                  scale=size() / float(texture.width)))

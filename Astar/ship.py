@@ -59,7 +59,7 @@ class Ship(Sprite):
     def destroy(self, who, space):
         self.kill()
         self.hitpoints = 0
-        space.add(Explosion(self.position, 100, self.owner()))
+        space.add(Explosion(self.position, radius=100, owner=self.owner(), duration=1.5))
 
     def update(self, delta):
         for thruster, triggered in self.thrusters.items(): 
@@ -92,3 +92,10 @@ class Ship(Sprite):
 
     def pay(self, earned):
         self.credits += earned 
+        return earned 
+    
+    def repair(self, hitpoints):
+        repair = min(self.model.armor - self.hitpoints, hitpoints)
+        self.hitpoints += repair
+        return repair 
+    

@@ -2,6 +2,7 @@
 import random 
 from star_math import lerp
 from collections.abc import Sequence
+from itertools import accumulate 
 
 class Param[T]:
     """A fixed parameter value"""
@@ -42,12 +43,25 @@ class ParamGauss:
 class ParamChoice[T]:
     """A random parameter generator option selected from a collection or range()"""
     def __init__(self, options: Sequence[T]):
-            self.options = options
+        self.options = options
         
     def __call__(self) -> T:
         return random.choice(self.options)
 
-type RandomFloat = Param[float] | ParamUniform | ParamGauss | ParamChoice[float] | ParamLerp[float]
-type RandomInt = Param[int] | ParamChoice[int] 
-type RandomStr = Param[str] | ParamChoice[str]
-type RandomAny = Param | ParamUniform | ParamGauss | ParamChoice | ParamLerp
+class ParamPopulation[T]:
+    """A weighted random selection from a number of (chance, result) tuples arguments
+    chances are normalized over the total, so they can be fractions, percentages or any other scale""" 
+    def __init__(self, *table: tuple[float, T]):
+        self.population = [option for chance,option in table if chance>0]
+        self.cum_weights = list(accumulate([chance for chance,_ in table if chance>0]))
+
+    def __call__(self) -> T | None:
+        if not self.population:
+            return None 
+        return random.choices(self.population, cum_weights=self.cum_weights, k=1)[0]
+
+    
+type RandomFloat = Param[float] | ParamUniform | ParamGauss | ParamChoice[float] | ParamPopulation[float] | ParamLerp[float]
+type RandomInt = Param[int] | ParamChoice[int] | ParamPopulation[int]
+type RandomStr = Param[str] | ParamChoice[str] | ParamPopulation[str]
+type RandomAny = Param | ParamUniform | ParamGauss | ParamChoice | ParamLerp | ParamPopulation

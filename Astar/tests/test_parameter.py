@@ -15,3 +15,7 @@ def test_choice():
     assert ParamChoice(("foo", "bar"))() in ("foo, bar")
     assert ParamChoice(["baz"])() is "baz"
 
+def test_percentage():
+    assert ParamPopulation((10, "foo"), (90,"bar"), (0,"baz"))() in ("foo", "bar")
+    assert ParamPopulation()() is None 
+    assert ParamPopulation((0,"fool"))() is None 

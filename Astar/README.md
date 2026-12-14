@@ -201,18 +201,21 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Money display in HUD
 - [x] Show health in HUD 
 - [x] Dust particle effect/cloud when asteroid explodes
-- [ ] Amount of dust determined by unused debris
+- [x] Amount of dust determined by unused debris
 - [x] Use Param random for Debris options 
 - [x] Metal meteorites (hard, shiny, smooth out 16/64 asteroids)
-- [ ] Reimplement explosion with TextureAnimation
-- [ ] space asteroid spawn has change for gem and metal asteroids (and dust?)
-- [ ] Treasure 
-- [ ] Loot: heart 
-- [ ] Simply buy screen (at any time) pauses game, space is a view, use arcade gui ?
-- [ ] Buy health/lives
-- [ ] Buy ship
+- [x] Reimplement explosion with TextureAnimation [meh, still also has self.textures]
+- [x] space asteroid spawn has chance for gem and metal asteroids
+- [x] Treasure (is a special graphics composition asteroid)
+- [x] Loot: heart 
+- [ ] Simple buy screen (at any time) pauses game, space is a view, use arcade gui ?
+- [ ] Buy health
+- [ ] Respawn
+- [ ] Lives counter 
+- [ ] Buy lives / insurance
+- [ ] Buy ship upgrade (=lives?)
 - [ ] Buy weapon
-- [ ] All ships
+- [ ] All ships in shop
 - [ ] Sounds (Shoot, hit, asteroid destroyed, engine sound)
 - [ ] Sound volume & pan relative to camera 
 - [ ] Engine sound pitch with speed
@@ -235,9 +238,9 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Pirates aim and shoot
 - [ ] Pirates fly towards player 
 - [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
-- [ ] UFOs 
+- [ ] Aliens (is a special ship with a lot of speed and agility)
 - [ ] Tractor beams 
-- [ ] Space monsters spawn 
+- [ ] Space monsters spawn (is an asteroid type that can also spawn in belt, it just homes in on ships)
 
 # Credits 
 

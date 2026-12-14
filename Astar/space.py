@@ -1,6 +1,8 @@
 from asteroid import Asteroid
 from arcade import BasicSprite, SpriteList, get_window
 from star_math import random_vector, bounce, first_collision
+from composition import rock, mineral, metal
+from parameter import ParamPopulation, ParamGauss
 import math
 import random
 from pyglet.math import Vec2
@@ -55,6 +57,8 @@ class Space:
     def add(self, object):
         if isinstance(object, BasicSprite):
             self.sprites.append(object)
+            if isinstance(object, Asteroid):
+                print(f"Asteroid[{len(self.sprites)-1}] @ {object.position} {object.radius}m {object.mass()/1000}T ")
         elif hasattr(object, "draw"):
             self.drawlist.append(object)
         else:
@@ -72,12 +76,14 @@ class Space:
     def mass(self):
         return sum(s.mass() if hasattr(s, "mass") else 0 for s in self.sprites)
 
+    belt=((0.8,rock),(0.1,mineral),(0.1,metal))
+
     def spawn_asteroids(self,  exclusion_range, center=Vec2(0,0)):
         add_mass = Space.asteroid_mass - self.mass()
         while add_mass > 0:
             distance = random.choice(range(exclusion_range, Asteroid.spawn_radius))
             pos = center + random_vector(distance)
-            asteroid = Asteroid(pos, Asteroid.rock)
+            asteroid = Asteroid(pos, ParamPopulation(*Space.belt), velocity=ParamGauss(25, 10))
             collision = first_collision(asteroid, self.sprites, 1.0)
             if collision[0] is None:
                 space.add(asteroid)
