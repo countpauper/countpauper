@@ -1,9 +1,10 @@
-from arcade import gui, color
+from arcade import gui, color, get_window
 from ui_bar import HorizontalBar
 
 class HUD(gui.UIView):
-    def __init__(self, **kwargs):
+    def __init__(self, ship, **kwargs):
         super().__init__()
+        self.ship = ship
         self.credits = gui.UILabel(text="₵0000000")
         self.health_bar = HorizontalBar(200, 16, color.GREEN, color.RED)
         self.anchor = self.ui.add(gui.UIAnchorLayout())
@@ -22,13 +23,12 @@ class HUD(gui.UIView):
         self.top_box.add(
             child=gui.UILabel(text="A☆")
         )
+    
     def on_show_view(self):
-        super().on_show_view()
+        get_window().set_exclusive_mouse(exclusive=True)
 
     def on_draw_before_ui(self):
         self.window.on_draw_before_ui()
 
-        # TODO split to update function or make something more like an MVP 
-        ship = self.window.controller.ship
-        self.credits.text = f"₵{ship.credits:07d}"
-        self.health_bar.set_fraction(ship.hitpoints / ship.model.armor)
+        self.credits.text = f"₵{self.ship.credits:07d}"
+        self.health_bar.set_fraction(self.ship.hitpoints / self.ship.model.armor)

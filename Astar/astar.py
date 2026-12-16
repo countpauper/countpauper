@@ -25,7 +25,7 @@ def main():
     args = parse_arguments()
 
     player = Ship(Model())
-    window = StarWindow(width=args.width, height=args.height or args.width, title="A*")
+    window = StarWindow(width=args.width, height=args.height or args.width, title="A*", ship=player)
     space.add(player)
     space.add(Stars(10000, 10000.0))
     space.spawn_asteroids(300)    

@@ -62,7 +62,7 @@ class Control(Dummy):
             self.ship.rotate(rotation)
             self.dh = 0
 
-        # disabled to avoid janky movement
+        # disabled mouse throttle to avoid janky movement
         # if self.dv:
         #     acceleration = self.ship.model.thrust(self.dv / delta)
         #     acceleration *= delta 

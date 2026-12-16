@@ -3,13 +3,14 @@ from control import Dummy
 from hud import HUD
 from pyglet.math import Vec2
 from space import  space
+from shop import Shop
 
 class StarWindow(Window):
     """
     Main application class.
     """
 
-    def __init__(self, **kwargs):
+    def __init__(self, ship=None, **kwargs):
         # Call the parent class to set up the window
         width = kwargs.get('width', None)
         height = kwargs.get('height', width)
@@ -24,11 +25,16 @@ class StarWindow(Window):
                         title=kwargs.get('title','game'),
                         fullscreen=fullscreen,
                         vsync=True)
-        set_background_color(kwargs.get('bg', csscolor.BLACK))        
-        current_view = HUD()
-        self.show_view(current_view)
+        
+        set_background_color(kwargs.get('bg', csscolor.BLACK))
+        self.views = dict(
+            hud=HUD(ship),
+            shop=Shop(ship)
+            # TODO menu 
+        )        
+        self.show_view(self.views['hud'])
+        self.paused = False 
 
-        self.set_exclusive_mouse(exclusive=True)
         self.camera = Camera2D(
             projection=types.LBWH(-width//2, -height//2, width, height),
             position=(0, 0),
@@ -62,12 +68,15 @@ class StarWindow(Window):
         self.controller.button_down(symbol, modifiers)
 
     def on_key_release(self, symbol, modifiers):
+        if symbol==ord(' ' ):
+            self.show_view(self.views['shop'])
+            self.paused = True
         self.controller.button_up(symbol, modifiers)
 
     def on_update(self, delta):
-        self.controller.update(delta)
-
-        space.update(delta)
+        if not self.paused:
+            self.controller.update(delta)
+            space.update(delta)
 
     def on_draw_before_ui(self):
         """Render the screen."""
