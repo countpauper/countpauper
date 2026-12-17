@@ -37,6 +37,9 @@ class Asteroid(Sprite):
 
     def mass(self):
         return self.composition.density * self.volume()
+
+    def heat(self):
+        return 0
       
     def elasticity(self):
         return self.composition.elasticity

@@ -18,5 +18,6 @@ class HorizontalBar(gui.UIAnchorLayout):
             self.bar.visible = False
         else:
             self.bar.width = int(self.width * fraction)  
-            self.bar.with_background(color=Color(*lerp(fraction, self.empty_color, self.full_color)))
+            rgb = (int(c) for c in lerp(fraction, self.empty_color, self.full_color))
+            self.bar.with_background(color=Color(*rgb))
     

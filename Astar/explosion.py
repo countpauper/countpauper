@@ -60,6 +60,9 @@ class Explosion(Sprite):
     def mass(self):
         return 0 
 
+    def heat(self):
+        return self.heat
+
     def elasticity(self):
         return 0 
 

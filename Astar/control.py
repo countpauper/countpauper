@@ -34,8 +34,9 @@ class Control(Dummy):
                    ord('s'):Thruster.FUNCTION_BACK,
                    ord('a'):Thruster.FUNCTION_LEFT,
                    ord('d'):Thruster.FUNCTION_RIGHT,
+                   ord('c'):Model.FUNCTION_CHEAT,
                    65288:Model.FUNCTION_DESTRUCT}
-        
+
 
     def horizontal(self, delta):
         self.dh += delta 

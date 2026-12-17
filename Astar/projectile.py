@@ -26,6 +26,9 @@ class Projectile(Sprite):
     def mass(self):
         return self.ammo.mass 
 
+    def heat(self):
+        return self.ammo.heat
+    
     def elasticity(self):
         return self.ammo.elasticity
 

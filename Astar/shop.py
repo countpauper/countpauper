@@ -1,3 +1,5 @@
+from loot import *
+from weapon import *
 from arcade import gui
 
 class StatusBar(gui.UIBoxLayout):
@@ -6,9 +8,9 @@ class StatusBar(gui.UIBoxLayout):
         self.ship = ship
         self.credits = gui.UILabel(text="₵0000000", font_size=20, bold=True)
         self.add(child=self.credits)
-        self.update()
+        self.credits.event("on_update")(self.update)
 
-    def update(self):
+    def update(self, dt):
         self.credits.text = f"₵{self.ship.credits:07d}"
 
 class Menu(gui.UIBoxLayout):
@@ -30,8 +32,31 @@ class Menu(gui.UIBoxLayout):
         exit_button.event("on_click")(shop._exit_to_game)
         self.add(child=exit_button)
 
+
+wares = dict(
+    primary=[
+        Weapon("railgun", 2.0, "dart",   1000, 150, 100,  0),
+        Weapon("gatling", 5.0, "bullet",  100, 10, 0,    0),
+        Weapon("laser", 1.0, "beam", math.inf, 0, 1000, 0)
+    ],
+    secondary=[
+        Weapon("rocket launcher", 1.0, "rocket", 500,   500,   500, 2),
+        Weapon("mine bay",        2.0, "mine",     0,  1000,  2500, 2),
+        Weapon("missile rack",    0.5, "missile", 800,  250,  1000, 2),
+        Weapon("torpedo tube",    0.2, "torpedo", 400, 10000, 5000, 2)
+    ],
+    ## todo: double primary for heavily armed ships (in stead off, hide incompatible slots of model) 
+    ## if 2nd mount is None: single, else double 
+    ## TODO turret slot
+    ship=[],
+    supplies=[
+        Repair(5000),
+        Restock(35),
+        Life()
+    ],
+)
 class Section(gui.UIBoxLayout):
-    def __init__(self, title):
+    def __init__(self, title, wares, ship):
         super().__init__(vertical=True, align="center", space_between=16)
         self.visible = False
         self.heading = gui.UILabel(
@@ -41,90 +66,107 @@ class Section(gui.UIBoxLayout):
             align="center"
         )
         self.add(child=self.heading)
-        self.add(
-            child=gui.UILabel(
-                text="Section content will appear here.",
+        columns = 4 
+
+        grid = gui.UIGridLayout(
+            column_count=columns,
+            row_count=len(wares),
+            horizontal_spacing=12,
+            vertical_spacing=12,
+            size_hint=(0.96, 0.94))
+        for row, item in enumerate(wares):
+            graphic= gui.UILabel(
+                text="graphic",
                 font_size=16,
-                align="center",
+                align="center"
             )
-        )
+            item_lbl = gui.UILabel(
+                text=item.name.title(),
+                font_size=16,
+                align="right"
+            )
+            desc_lbl = gui.UILabel(
+                text=item.description,
+                font_size=12,
+                align="left",
+                multiline=True
+            )
+
+            buy_btn = gui.UIFlatButton(
+                text=f"₵{item.price()}",
+                font_size=16,
+                style=gui.UIFlatButton.STYLE_BLUE,
+            )
+            buy_btn.event("on_update")(lambda event, button=buy_btn, item=item, ship=ship: self._update_buy_btn(button, item, ship))
+            buy_btn.event("on_click")(lambda event, item=item, ship=ship: self._buy(item, ship))
+            grid.add(graphic, column=0, row=row)
+            grid.add(item_lbl, column=1, row=row)
+            grid.add(desc_lbl, column=2, row=row)  
+            grid.add(buy_btn, column=3, row=row)  
+
+        self.add(child=grid)
+
+    def _update_buy_btn(self, button, item, ship):
+        button.disabled = item.price() > ship.credits
+
+    def _buy(self, item, ship):
+        ship.credits -= item.price()
+        item.award(ship, 1)
 
 class Shop(gui.UIView):
     def __init__(self, ship):
         super().__init__()
         self.anchor = self.ui.add(gui.UIAnchorLayout())
+        columns = [(1.0, None)]
+        rows = [(0.1, None), (0.8,320), (0.1,None)]
         self.grid = self.anchor.add(
             gui.UIGridLayout(
-                column_count=3,
-                row_count=3,
-                horizontal_spacing=12,
-                vertical_spacing=12,
+                column_count=len(columns),
+                row_count=len(rows),
+                horizontal_spacing=8,
+                vertical_spacing=8,
                 size_hint=(0.96, 0.94),
             ),
             anchor_x="center",
             anchor_y="center",
         )
 
-        column_width = (0.2,0.6,0.2)
-        row_height = (0.1, 0.8, 0.1)
-        column_min_width = (None, 320, None)
-        row_min_height = (24, None, None)
         cells = {}
-        for row in range(3):
-            for column in range(3):
+        for row_idx, (row_hint, row_min) in enumerate(rows):
+            for col_idx, (col_hint, col_min) in enumerate(columns):
                 cell = gui.UIAnchorLayout(
-                    size_hint=(column_width[column], row_height[row]),
-                    size_hint_min=(column_min_width[column], row_min_height[row])
+                    size_hint=(col_hint, row_hint),
+                    size_hint_min=(col_min, row_min)
                 )
-                self.grid.add(cell, column=column, row=row)
+                self.grid.add(cell, column=col_idx, row=row_idx)
                 cell.add(
                     gui.UISpace(size_hint=(1, 1), color=(14, 20, 32, 235)),
                     anchor_x="center",
                     anchor_y="center",
                 )
-                cells[(row, column)] = cell
+                cells[(row_idx, col_idx)] = cell
 
         self.status_bar = StatusBar(ship)
-        cells[(0, 1)].add(
+        cells[(0, 0)].add(
             self.status_bar,
             anchor_x="center",
             anchor_y="center",
         )
 
-        cells[(1, 0)].add(
-            gui.UILabel(
-                text="SHOP",
-                align="center"
-            ),
-            anchor_x="center",
-            anchor_y="center",
-        )
-        cells[(1, 2)].add(
-            gui.UILabel(
-                text="CURRENT SHIP",
-                align="center"
-            ),
-            anchor_x="center",
-            anchor_y="center",
-        )
-
         self.sections = [
-            Section("Primary"),
-            Section("Secondary"),
-            Section("Ships"),
-            Section("Supplies") ]
-        
-        self.sections[0].visible = True
+            Section(name, items, ship) for name, items in wares.items()
+        ]
 
+        self.sections[0].visible = True
         for section in self.sections:
-            cells[(1, 1)].add(
+            cells[(1, 0)].add(
                 section,
                 anchor_x="center",
                 anchor_y="center",
             )
 
         menu = Menu(self)
-        cells[(2, 1)].add(
+        cells[(2, 0)].add(
             menu,
             anchor_x="center",
             anchor_y="center",
@@ -142,4 +184,3 @@ class Shop(gui.UIView):
     def on_show_view(self):
         super().on_show_view()
         self.window.set_exclusive_mouse(exclusive=False)
-        self.status_bar.update()

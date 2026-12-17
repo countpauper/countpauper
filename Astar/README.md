@@ -208,13 +208,13 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] space asteroid spawn has chance for gem and metal asteroids
 - [x] Treasure (is a special graphics composition asteroid)
 - [x] Loot: heart 
-- [ ] Simple buy screen (at any time) pauses game, space is a view, use arcade gui ?
-- [ ] Buy health
+- [x] Simple buy screen (at any time) pauses game, space is a view, use arcade gui ?
+- [x] Buy health
 - [ ] Respawn
 - [ ] Lives counter 
 - [ ] Buy lives / insurance
 - [ ] Buy ship upgrade (=lives?)
-- [ ] Buy weapon
+- [x] Buy weapon
 - [ ] All ships in shop
 - [ ] Sounds (Shoot, hit, asteroid destroyed, engine sound)
 - [ ] Sound volume & pan relative to camera 

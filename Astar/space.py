@@ -36,9 +36,7 @@ def kinetic_damage(a, b, normal):
     return kinetic
 
 def heat_damage(a, b, delta):
-    if not hasattr(b, "heat"):
-        return 0
-    return b.heat * delta # TODO heat fall off from distance, while moving 
+    return b.heat() * delta # TODO heat fall off from distance, while moving 
 
 class Space:
     asteroid_mass = 300000000000

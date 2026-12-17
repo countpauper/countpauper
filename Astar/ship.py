@@ -19,10 +19,17 @@ class Ship(Sprite):
         self.scale = model.length / self.texture.height
         self.radius = model.length * 0.5 
         self.hitpoints = model.armor
-        self.weapons = {
-            Weapon.FUNCTION_FIRE1:Weapon("railgun", 2.0, Vec2(18,0)), 
-            Weapon.FUNCTION_FIRE2:None, 
-            Weapon.FUNCTION_FIRE3:None}
+        self.weapon_functions = { 
+            Weapon.FUNCTION_FIRE1: [0,1],
+            Weapon.FUNCTION_FIRE2: [2],
+            Weapon.FUNCTION_FIRE3: [3]
+        }
+        self.weapons = [
+            Weapon("railgun", 2.0, "dart", 1000, 150, 100, 0), 
+            None, 
+            None,
+            None]
+
         self.thrusters = {
             thruster: False for thruster in self.model.thrusters
         }
@@ -37,6 +44,9 @@ class Ship(Sprite):
     def mass(self):
         return self.model.mass() # ammo is negligeble 
 
+    def heat(self):
+        return 0
+    
     def elasticity(self):
         return self.model.elasticity 
 
@@ -67,24 +77,32 @@ class Ship(Sprite):
 
         self.velocity *= (1.0-self.model.friction * delta)
 
-        for weapon in self.weapons.values():
+        for weapon in self.weapons:
             if weapon: 
                 if ammo:= weapon.fire(delta):
                     pos = self.position
-                    if offset:= weapon.offset:
+                    if offset:= self.model.mount[weapon.slot]:
                         pos += rotate(offset, 90 - self.angle)
-                    space.add(Projectile(ammo, pos, self.angle, self.velocity, self.owner()))
+                        space.add(Projectile(ammo, pos, self.angle, self.velocity, self.owner()))
+
+    def get_weapons_by_function(self, function):
+        if weapon_slots := self.weapon_functions.get(function):
+            return [self.weapons[slot] for slot in weapon_slots if self.weapons[slot]]
+        else:
+            return []
 
     def trigger(self, function):
-        if weapon := self.weapons.get(function):
+        for weapon in self.get_weapons_by_function(function):
             weapon.trigger()
         if function in self.thrusters:
             self.thrusters[function] = True
-        if function == Model.FUNCTION_DESTRUCT:
+        elif function == Model.FUNCTION_DESTRUCT:
             self.destroy(self.owner(), space)
+        elif function == Model.FUNCTION_CHEAT:
+            self.credits += 10000
     
     def release(self, function):
-        if weapon := self.weapons.get(function):
+        for weapon in self.get_weapons_by_function(function):
             weapon.release()
         if function in self.thrusters:
             self.thrusters[function] = False

@@ -17,6 +17,7 @@ class Thruster:
 
 class Model:
     FUNCTION_DESTRUCT = 8
+    FUNCTION_CHEAT = 9
 
     @classmethod 
     def load_resources(cls, path):
@@ -35,6 +36,8 @@ class Model:
             Thruster.FUNCTION_RIGHT:Thruster(Vec2(0, -50), 0.45),
             Thruster.FUNCTION_LEFT:Thruster(Vec2(0, 50), 0.45)
         } 
+        self.mount=[Vec2(18,0), None, Vec2(12,12), None]
+
         self.friction = 0.1                 # temporary until auto pilot brakes to hover 
         self.length = 32    # meter 
         self.armor = 10000 
