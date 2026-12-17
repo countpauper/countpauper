@@ -1,4 +1,3 @@
-from weapon import Weapon
 from projectile import Projectile
 from model import *
 from arcade import Sprite
@@ -25,7 +24,7 @@ class Ship(Sprite):
             Weapon.FUNCTION_FIRE3: [3]
         }
         self.weapons = [
-            Weapon("railgun", 2.0, "dart", 1000, 150, 100, 0), 
+            model.weapon,
             None, 
             None,
             None]
@@ -45,7 +44,7 @@ class Ship(Sprite):
         return self.model.mass() # ammo is negligeble 
 
     def heat(self):
-        return 0
+        return None, 0
     
     def elasticity(self):
         return self.model.elasticity 

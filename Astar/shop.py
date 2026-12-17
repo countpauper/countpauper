@@ -35,15 +35,15 @@ class Menu(gui.UIBoxLayout):
 
 wares = dict(
     primary=[
-        Weapon("railgun", 2.0, "dart",   1000, 150, 100,  0),
-        Weapon("gatling", 5.0, "bullet",  100, 10, 0,    0),
-        Weapon("laser", 1.0, "beam", math.inf, 0, 1000, 0)
+        Weapon("railgun",   slot=0, ammo="dart",   rate=2.0, speed=1000, mass=150, heat=100, price=10000),
+        Weapon("gatling",   slot=0, ammo="bullet", rate=5.0, speed=500, mass=20, price=12000),
+        Weapon("laser",     slot=0, ammo="beam",  rate=1.0, heat=1000, price=25000)
     ],
     secondary=[
-        Weapon("rocket launcher", 1.0, "rocket", 500,   500,   500, 2),
-        Weapon("mine bay",        2.0, "mine",     0,  1000,  2500, 2),
-        Weapon("missile rack",    0.5, "missile", 800,  250,  1000, 2),
-        Weapon("torpedo tube",    0.2, "torpedo", 400, 10000, 5000, 2)
+        Weapon("rocket launcher", slot=2, ammo="rocket",  rate=1.0, speed=300, life=2.5,  mass= 50,  heat=1000,  explosion=20, price=15000),
+        Weapon("mine bay",        slot=2, ammo="mine",    rate=2.0, speed=0,   life=10.0, mass=200,  heat=500,  agility=1.0, explosion=50, price=20000),
+        Weapon("missile rack",    slot=2, ammo="missile", rate=0.5, speed=400, life=5.0,  mass=100,  heat=2000,  agility=3.0, explosion=25, price=30000),
+        Weapon("torpedo tube",    slot=2, ammo="torpedo", rate=0.2, speed=200, life=3.5,  mass=300,  heat=10000, agility=2.0, explosion=100, price=28000)
     ],
     ## todo: double primary for heavily armed ships (in stead off, hide incompatible slots of model) 
     ## if 2nd mount is None: single, else double 

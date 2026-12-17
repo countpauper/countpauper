@@ -6,14 +6,14 @@ class Weapon:
     FUNCTION_FIRE2 = 2
     FUNCTION_FIRE3 = 3
 
-    def __init__(self, name, rate, ammo, speed, mass, heat, slot):
+    def __init__(self, name, slot, ammo, **kwargs):
         self.name = name
-        self.rate = rate        # Hz
+        self.slot = slot 
+        self.ammo = Ammunition(name=ammo, **kwargs)
+        self._price = kwargs.get("price", 0)     # TODO pass, also heat for laser 
+        self.rate = kwargs.get('rate', 1.0)        # Hz
         self.cooldown = 0       # sec
         self.triggered = False
-        self.slot = slot 
-        self._price = 10000     # TODO pass, also heat for laser 
-        self.ammo = Ammunition(name=ammo, speed=speed, mass=mass, heat=heat)
         self.description = "Description TODO"
 
     def trigger(self):

@@ -93,3 +93,12 @@ def lerp(fraction:float, a, b):
         return b
     else:
         return a*(1.0-fraction) + b*fraction
+
+def steer_to(p0, v0, p1) -> float:
+    v = (p1 - p0).normalize()
+    velocity = Vec2(v0[0], v0[1])
+    vel = velocity.normalize()
+
+    # 2D cross product gives the sine (direction), dot product gives the cosine
+    cross = vel.x * v.y - vel.y * v.x
+    return  math.atan2(cross, vel.dot(v))

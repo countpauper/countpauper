@@ -1,6 +1,7 @@
 from arcade import Sprite
-from pyglet.math import Vec2
-from star_math import first_collision, rotate
+from pyglet.math import Vec2, clamp
+from star_math import first_collision, rotate, steer_to
+import math 
 
 class Projectile(Sprite):
 
@@ -19,7 +20,26 @@ class Projectile(Sprite):
         self.life -= delta 
         if self.life <= 0:
             self.kill()
+        elif self.ammo.agility:
+            target,_ = self.find_target()
+            if target:
+                da = steer_to(self.position, self.velocity, target.position)
 
+                max_da = self.ammo.agility * delta
+                rotate = clamp(da, -max_da, max_da)
+                self.velocity = Vec2(*self.velocity).rotate(rotate)
+    
+    def find_target(self):
+        target, nearest = None, math.inf
+        for sprite in self.sprite_lists[0]:
+            if sprite == self or sprite == self.owner() or sprite.owner() == self.owner():
+                continue
+            distance = (sprite.position - self.position).length_squared()
+            if distance < nearest:
+                target=sprite
+                nearest=distance
+        return target, nearest
+    
     def owner(self):
         return self._owner
 
@@ -27,7 +47,7 @@ class Projectile(Sprite):
         return self.ammo.mass 
 
     def heat(self):
-        return self.ammo.heat
+        return self.ammo.radius, self.ammo.heat
     
     def elasticity(self):
         return self.ammo.elasticity

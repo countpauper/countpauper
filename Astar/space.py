@@ -2,6 +2,7 @@ from asteroid import Asteroid
 from arcade import BasicSprite, SpriteList, get_window
 from star_math import random_vector, bounce, first_collision
 from composition import rock, mineral, metal
+from explosion import Explosion
 from parameter import ParamPopulation, ParamGauss
 import math
 import random
@@ -22,7 +23,11 @@ def kinetic_damage(a, b, normal):
     elasticity = a.elasticity() * b.elasticity()
     inelastic = 1.0-elasticity
 
-    brittle = a.brittleness()/(a.brittleness()+b.brittleness())
+    if own_brittleness := a.brittleness():
+        brittle = own_brittleness/(own_brittleness + b.brittleness())
+    else:
+        return 0
+    
     velocity_factor = inelastic * math.pow(normal_speed * normal_speed, velocity_power_scale)
 
     # The physical formula is energy = 1/2 * m * v^2.
@@ -36,8 +41,12 @@ def kinetic_damage(a, b, normal):
     return kinetic
 
 def heat_damage(a, b, delta):
-    return b.heat() * delta # TODO heat fall off from distance, while moving 
-
+    radius, heat = b.heat()
+    if radius is None:
+        return None, heat * delta  # TODO heat fall off from distance, while moving 
+    else:
+        return radius, heat 
+    
 class Space:
     asteroid_mass = 300000000000
 
@@ -98,14 +107,20 @@ class Space:
         b_mass = b.mass()
         
         a_kinetic = kinetic_damage(a, b, normal)
-        a_heat = heat_damage(a, b, delta)
+        a_heat_radius, a_heat = heat_damage(a, b, delta)
+        if a_heat_radius is not None:
+            self.add(Explosion(b.position, radius=a_heat_radius, heat=a_heat, owner=b.owner()))
+            a_heat = 0
         if a.hurt(a_kinetic, a_heat):
             a.destroy(b.owner(), self)
         else:
             a.velocity = bounce(a_mass, a.velocity, b_mass, b.velocity, normal, elasticity)
 
         b_kinetic = kinetic_damage(b, a, normal)
-        b_heat = heat_damage(b, a, delta)
+        b_heat_radius, b_heat = heat_damage(b, a, delta)
+        if b_heat_radius is not None:
+            self.add(Explosion(a.position, heat=b_heat, radius=b_heat_radius, owner=a.owner()))
+            b_heat = 0
         if b.hurt(b_kinetic, b_heat):
             b.destroy(a.owner(), self)
         else:

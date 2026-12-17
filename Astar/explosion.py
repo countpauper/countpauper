@@ -38,7 +38,7 @@ class Explosion(Sprite):
         self.radius = Explosion.frame_radius[0] * scale 
         self.set_texture(0)
         self.velocity = Vec2(0, 0)
-        self.heat = heat 
+        self._heat = heat 
         self._owner = owner
         
     def update(self, delta):
@@ -61,7 +61,7 @@ class Explosion(Sprite):
         return 0 
 
     def heat(self):
-        return self.heat
+        return None, self._heat
 
     def elasticity(self):
         return 0 
