@@ -1,5 +1,9 @@
 from sys import exit
-from arcade import run
+from arcade import run, resources as arcade_resources
+from pathlib import Path
+arcade_resources.add_resource_handle("textures", Path("assets/textures").resolve())
+arcade_resources.add_resource_handle("sounds", Path("assets/sounds").resolve())
+
 from window import StarWindow
 from space import space
 from control import Control

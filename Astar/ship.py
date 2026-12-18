@@ -34,6 +34,10 @@ class Ship(Sprite):
         }
         self.credits = 0
 
+        # TODO split 
+        self.engine_player=None
+        self.engine_fade_speed = 0
+
     def owner(self):
         return self
     
@@ -83,6 +87,17 @@ class Ship(Sprite):
                     if offset:= self.model.mount[weapon.slot]:
                         pos += rotate(offset, 90 - self.angle)
                         space.add(Projectile(ammo, pos, self.angle, self.velocity, self.owner()))
+        if self.engine_player and self.engine_fade_speed:
+            volume = self.engine_player.volume + self.engine_fade_speed * delta 
+            if volume<=0:
+                self.engine_player.delete()
+                self.engine_player = None 
+            else:
+                if volume>=1.0:
+                    self.engine_fade_speed = 0.0
+                    volume = 1.0
+                self.engine_player.volume = volume
+
 
     def get_weapons_by_function(self, function):
         if weapon_slots := self.weapon_functions.get(function):
@@ -95,6 +110,9 @@ class Ship(Sprite):
             weapon.trigger()
         if function in self.thrusters:
             self.thrusters[function] = True
+            if self.engine_player is None:
+                self.engine_fade_speed = 0
+                self.engine_player = self.model.thrusters[function].sound.play(loop=True, volume=1.0)
         elif function == Model.FUNCTION_DESTRUCT:
             self.destroy(self.owner(), space)
         elif function == Model.FUNCTION_CHEAT:
@@ -105,6 +123,9 @@ class Ship(Sprite):
             weapon.release()
         if function in self.thrusters:
             self.thrusters[function] = False
+            if all(not on for on in self.thrusters.values()):
+               self.engine_fade_speed = -2.0
+             
 
     def pay(self, earned):
         self.credits += earned 

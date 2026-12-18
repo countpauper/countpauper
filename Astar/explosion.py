@@ -1,19 +1,16 @@
-from arcade import Sprite, load_spritesheet, resources as arcade_resources, TextureAnimation, TextureKeyframe
+from arcade import Sprite, load_spritesheet, TextureAnimation, TextureKeyframe
 from star_math import first_collision
 from pyglet.math import Vec2
 import random
-from pathlib import Path
 
 class Explosion(Sprite):
     texture_sheets=dict()
 
     @classmethod
-    def load_resources(cls, path):
-        arcade_resources.add_resource_handle("particles", path.resolve())
-
+    def load_resources(cls):
         colors = ["White", "Cyan"]
         for color in colors: 
-            sheet = load_spritesheet(f":particles:StarOut{color}.png")
+            sheet = load_spritesheet(f":textures:particles/StarOut{color}.png")
             cls.texture_sheets[color.lower()] = sheet.get_texture_grid((192,192), columns=5, count=40)
                                                       
     # radius of (bright) pixels in center of texture
@@ -76,4 +73,4 @@ class Explosion(Sprite):
         self.kill()
    
 
-Explosion.load_resources(Path("assets/particles"))
+Explosion.load_resources()

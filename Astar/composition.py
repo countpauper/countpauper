@@ -1,15 +1,13 @@
-from arcade import load_spritesheet, resources as arcade_resources
+from arcade import load_spritesheet
 from arcade.types import Color
 from parameter import *
 from loot import *
 import random
-from pathlib import Path
 
 class Composition:
     @classmethod
-    def load_resources(cls, path):
-       arcade_resources.add_resource_handle("asteroids", path.resolve())
-       cls.sheet = load_spritesheet(":asteroids:asteroids.png")
+    def load_resources(cls):
+       cls.sheet = load_spritesheet(":textures:asteroids.png")
        cls.texture_sheet = cls.sheet.get_texture_grid((128,128), columns=16, count=70)
     
     def __init__(self, shapes:RandomInt, color:RandomAny, minimum_size, size:RandomFloat, loot, density, hitpoints, elasticity, brittleness):
@@ -108,4 +106,4 @@ metal.debris=ParamPopulation(
 )
 
 
-Composition.load_resources(Path("assets/asteroids"))
+Composition.load_resources()

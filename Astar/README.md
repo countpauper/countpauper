@@ -228,6 +228,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Sounds (Shoot, hit, asteroid destroyed, engine sound)
 - [ ] Sound volume & pan relative to camera 
 - [ ] Engine sound pitch with speed
+- [ ] Optional weapon charge delay (eg railgun, lasers, missiles) 
 - [ ] Show primary & secondary weapon with an icon in GUI 
 - [ ] Respawn
 - [ ] Lives counter 
@@ -239,7 +240,8 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Remaining ammo included in destroyed ship explosion 
 - [ ] Loot: ammo
 - [ ] Fix Mine placement behind (some sort of weapon offset or arm time ) 
-- [ ] Lasers (from ship to hit)
+- [ ] Lasers (from ship to hit). special projectile rendering, different collision
+- [ ] Balance weapons DPS vs Cost vs hit chance (speed, range, delay)
 - [ ] Show health on damaged asteroids
 - [ ] Loot: bufs 
 - [ ] Load weapons and models from yaml/json 

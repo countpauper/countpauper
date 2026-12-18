@@ -1,14 +1,13 @@
-from arcade import load_texture, resources as arcade_resources, load_spritesheet
-from pathlib import Path
+from arcade import load_texture, load_spritesheet
+
 import math
 
 class Ammunition: 
     texture = dict()
 
     @classmethod 
-    def load_resources(cls, path):
-        arcade_resources.add_resource_handle("projectiles", path.resolve())
-        sheet = load_spritesheet(":projectiles:projectiles.png")
+    def load_resources(cls):
+        sheet = load_spritesheet(":textures:projectiles.png")
         texture_sheet = sheet.get_texture_grid((16,16), columns=16, count=16)
         cls.textures = dict(
             dart=texture_sheet[0],
@@ -33,5 +32,5 @@ class Ammunition:
         self.mass = kwargs.get("mass", 100)  # kg 
         self.elasticity = 0.1
         self.brittleness = 0.2
-     
-Ammunition.load_resources(Path("assets/projectiles"))
+
+Ammunition.load_resources()

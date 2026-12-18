@@ -1,9 +1,7 @@
 from weapon import Weapon
-from arcade import load_texture, resources as arcade_resources
+from arcade import load_texture, load_sound
 import math
 from pyglet.math import Vec2
-from pathlib import Path
-
 
 class Thruster:
     FUNCTION_FWD = 4
@@ -15,15 +13,15 @@ class Thruster:
         self.acceleration = acceleration
         self.agility = agility
         self.mass = acceleration.length() * 100
+        self.sound = load_sound(':sounds:engine.wav')
 
 class Model:
     FUNCTION_DESTRUCT = 8
     FUNCTION_CHEAT = 9
 
     @classmethod 
-    def load_resources(cls, path):
-        arcade_resources.add_resource_handle("ships", path.resolve())
-        cls.texture = load_texture(":ships:basic.png")
+    def load_resources(cls):
+        cls.texture = load_texture(":textures:ships/basic.png")
 
     def __init__(self):
         self.name = "basic"
@@ -71,4 +69,4 @@ class Model:
         return thruster.acceleration * acceleration_scalar
 
 
-Model.load_resources(Path("assets/ships"))
+Model.load_resources()

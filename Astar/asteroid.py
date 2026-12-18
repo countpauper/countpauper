@@ -6,7 +6,6 @@ from parameter import *
 import random
 import math
 from star_math import first_collision,  random_vector
-from pathlib import Path
 
 class Asteroid(Sprite):
     spawn_radius = 3000

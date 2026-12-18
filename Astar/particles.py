@@ -1,8 +1,7 @@
-from arcade import BasicSprite, SpriteList, load_spritesheet, resources as arcade_resources
+from arcade import BasicSprite, SpriteList, load_spritesheet
 from star_math import random_vector
 import random
 from parameter import RandomFloat, RandomInt, RandomStr
-from pathlib import Path
 
 class Particle(BasicSprite):
 
@@ -25,10 +24,9 @@ class Particle(BasicSprite):
         
 class Particles(SpriteList):
     @classmethod
-    def load_resources(cls, path):
-        arcade_resources.add_resource_handle("particles", path.resolve())
+    def load_resources(cls):
         cls.textures = dict()
-        sheet = load_spritesheet(":particles:Smoke45Frames.png") 
+        sheet = load_spritesheet(":textures:particles/Smoke45Frames.png") 
         cls.textures["smoke"] = sheet.get_texture_grid((256,256), 7 , count=45)
     
     def __init__(self, center, radius:RandomFloat, amount:RandomInt, size:RandomFloat, texture_sheet:RandomStr, velocity:RandomFloat, life):
@@ -52,4 +50,4 @@ class Particles(SpriteList):
     def draw(self):
         super().draw()
 
-Particles.load_resources(Path("assets/particles"))
+Particles.load_resources()
