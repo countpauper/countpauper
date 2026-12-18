@@ -13,21 +13,18 @@ class Ammunition:
         cls.textures = dict(
             dart=texture_sheet[0],
             bullet=texture_sheet[1],
-            beam=texture_sheet[0],
-            rocket=texture_sheet[0],
-            mine=texture_sheet[0],
-            missile=texture_sheet[0],
-            torpedo=texture_sheet[0],
-            drone=texture_sheet[0]
+            beam=texture_sheet[2],
+            rocket=texture_sheet[3],
+            missile=texture_sheet[4],
+            torpedo=texture_sheet[5],
+            mine=texture_sheet[6],
+            drone=texture_sheet[7]
         )
 
     
     def __init__(self, **kwargs):
         self.name = kwargs.get("name")
-        if self.name:
-            self.texture = Ammunition.textures[self.name]
-        else:
-            self.texture = Ammunition.textures["dart"]
+        self.texture = Ammunition.textures[self.name] if self.name else None
         self.speed = kwargs.get("speed", math.inf)   # m/sec
         self.agility = kwargs.get('agility')
         self.life = kwargs.get("life", 1)        # sec

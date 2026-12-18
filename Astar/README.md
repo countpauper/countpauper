@@ -128,27 +128,38 @@ Each has a sprite. that just rotates, perhaps with a little engine flame to show
 - 
 ## Weapons 
 The player can also buy many weapons (see Xenon, Lager) 
-- Rail gun: fast projectile, low damage, straight, medium rate (2Hz)
-- Gatling, bullets at high rate, slightly slower and less damage (like 50% damage, but 6Hz)  
-- Canon: slower projectile (shell) 1Hz small explosion (epxlosions can cause movement to asteroids/enemies)
-- Laser: Line (infinite speed) low damage, straight, low rate cooldown (but sustained, red = weak, green medium, blue (cyan) high. Higher damage = longer cooldown + higher price /size) 
-- Rockets: Bought per shot (cheaper) medium big exploding unguided
-- Missiles: bought per shot, fast exploding guided (expensive). Will lock on nearest enemies first, then nearest asteroid  
-- Torpedo:  Slow expensive, guided, very big explosion 
-- Mines: left behind, proximity, exploding (medium = cheap, large=expensive) 
-- Laser mine: proximity left behind: Shoots aiming lasers 
-- Magnetic mine: Proximity slow enemy down (and attract metal and ore asteroids and bullets) 
-- Plasma: big slow blob, high damage 
-- Gun turret: auto aim like gattling 
-- Laser turret: auto aim like laser (colors) 
+### Primary 
+- [x] Rail gun: fast projectile, low damage, straight, medium rate (2Hz)
+- [x] Gatling, bullets at high rate, slightly slower and less damage (like 50% damage, but 6Hz)  
+- [ ] Canon: slower projectile (shell) 1Hz small explosion (epxlosions can cause movement to asteroids/enemies)
+- [ ] Laser: Line (infinite speed) low damage, straight, low rate cooldown (but sustained, red = weak, green medium, blue (cyan) high. Higher damage = longer cooldown + higher price /size) 
+Secondary
 
-- Force field: briefly invulnerable, push back bullets and asteroids. Doesnt work on lasers  
-- Cloak: Briefly invisible (lose drone, missile, turret, enemy AI lock)
-- Gravity beam: Pull enemy/asteroid towards you 
-- Drones (Buy each), orbit player and then orbit nearest enemy in range until killed. Can still crash or get shot. Maximum 1 per weapon slot active.
-- Time field: Briefly slow all particles (and yourself) down in a radius 
-- Wormhole: Slow cooldown and charge, teleport far away. 
-- Turbo boost (Higher maximum speed, lower agility)
+### Double 
+Like the primary just 2 at a time and damage slightly nerfed 
+
+### Secondary 
+
+- [x] Rockets: Bought per shot (cheaper) medium big exploding unguided
+- [x] Missiles: bought per shot, fast exploding guided (expensive). Will lock on nearest enemies first, then nearest asteroid  
+- [x] Torpedo:  Slow expensive, guided, very big explosion 
+- [ ] Mines: left behind, proximity, exploding (medium = cheap, large=expensive) 
+- [ ] Laser mine: proximity left behind: Shoots aiming lasers 
+- [ ] Magnetic mine: Proximity slow enemy down (and attract metal and ore asteroids and bullets) 
+- [ ] Plasma: big slow blob, high damage 
+### Turret 
+- [ ] Gun turret: auto aim like gatling 
+- [ ] Laser turret: auto aim like laser (colors) 
+- [ ] Rocket turret
+
+### Tertiary: 
+- [ ] Force field: briefly invulnerable, push back bullets and asteroids. Doesnt work on lasers  
+- [ ] Cloak: Briefly invisible (lose drone, missile, turret, enemy AI lock)
+- [ ] Gravity beam: Pull enemy/asteroid towards you 
+- [ ] Drones (Buy each), orbit player and then orbit nearest enemy in range until killed. Can still crash or get shot. Maximum 1 per weapon slot active.
+- [ ] Time field: Briefly slow all particles (and yourself) down in a radius 
+- [ ] Wormhole: Slow cooldown and charge, teleport far away. 
+- [ ] Turbo boost (Higher maximum speed, lower agility)
 
 Low weapons is 1 weapon, medium weapons is 1 weapon + secondary, high weapons is double primary (for double the weapon price) 
 
@@ -210,26 +221,28 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Loot: heart 
 - [x] Simple buy screen (at any time) pauses game, space is a view, use arcade gui ?
 - [x] Buy health
+- [x] Buy weapon
+- [x] All unguided projectile weapons (gattling, canon)
+- [x] All ammo graphics
+- [x] Guides projectiles
+- [ ] Sounds (Shoot, hit, asteroid destroyed, engine sound)
+- [ ] Sound volume & pan relative to camera 
+- [ ] Engine sound pitch with speed
+- [ ] Show primary & secondary weapon with an icon in GUI 
 - [ ] Respawn
 - [ ] Lives counter 
 - [ ] Buy lives / insurance
 - [ ] Buy ship upgrade (=lives?)
-- [x] Buy weapon
 - [ ] All ships in shop
-- [ ] Sounds (Shoot, hit, asteroid destroyed, engine sound)
-- [ ] Sound volume & pan relative to camera 
-- [ ] Engine sound pitch with speed
-- [ ] All unguided projectile weapons (gattling, canon)
-- [ ] Show primary & secondary weapon with an icon in GUI 
-- [ ] Rockets with ammo count
+- [ ] Ammo count for secondary weapons
 - [ ] Show ammo in HUD under ammo 
 - [ ] Remaining ammo included in destroyed ship explosion 
 - [ ] Loot: ammo
-- [ ] Mines 
-- [ ] Lasers
-- [ ] Guides projectiles
+- [ ] Fix Mine placement behind (some sort of weapon offset or arm time ) 
+- [ ] Lasers (from ship to hit)
 - [ ] Show health on damaged asteroids
-- [ ] Loot: money
+- [ ] Loot: bufs 
+- [ ] Load weapons and models from yaml/json 
 - [ ] Thruster agility based on physical strength and model mass (a=F/m)
 - [ ] Engine exhaust locations and flames/sizes (color?) 
 - [ ] Screen shake when asteroid destroyed or other explosions 
@@ -240,7 +253,12 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
 - [ ] Aliens (is a special ship with a lot of speed and agility)
 - [ ] Tractor beams 
+- [ ] Turrets 
+- [ ] Tertiary modules 
 - [ ] Space monsters spawn (is an asteroid type that can also spawn in belt, it just homes in on ships)
+- [ ] Game menu (exit, options, credits, load, save)
+- [ ] load & save 
+- [ ] Options: sound volume, window/full screen 
 
 # Credits 
 

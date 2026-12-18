@@ -6,7 +6,7 @@ class Weapon:
     FUNCTION_FIRE2 = 2
     FUNCTION_FIRE3 = 3
 
-    def __init__(self, name, slot, ammo, **kwargs):
+    def __init__(self, name, slot, ammo=None, **kwargs):
         self.name = name
         self.slot = slot 
         self.ammo = Ammunition(name=ammo, **kwargs)

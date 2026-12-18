@@ -28,7 +28,8 @@ class Projectile(Sprite):
                 max_da = self.ammo.agility * delta
                 rotate = clamp(da, -max_da, max_da)
                 self.velocity = Vec2(*self.velocity).rotate(rotate)
-    
+                self.angle -= rotate * 180 / math.pi
+
     def find_target(self):
         target, nearest = None, math.inf
         for sprite in self.sprite_lists[0]:
