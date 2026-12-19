@@ -8,6 +8,8 @@ class Fader:
         self._fade_out=False    # stop sound when fade reaches 0.0
         self.player = sound.play(volume=self._volume, loop=loop, speed=pitch)
 
+    def __del__(self):
+        self.player.de
     def fade(self, speed):
         self._fade_speed = speed
 

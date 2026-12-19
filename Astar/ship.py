@@ -2,6 +2,7 @@ from projectile import Projectile
 from model import *
 from arcade import Sprite
 from star_math import rotate, first_collision
+from weapon import Weapon
 from space import space
 from explosion import Explosion
 from fader import Fader
@@ -25,7 +26,7 @@ class Ship(Sprite):
             Weapon.FUNCTION_FIRE3: [3]
         }
         self.weapons = [
-            model.weapon,
+            Weapon(model.weapon),
             None, 
             None,
             None]
@@ -82,12 +83,12 @@ class Ship(Sprite):
             if weapon: 
                 if ammo:= weapon.fire(delta):
                     pos = self.position
-                    if offset:= self.model.mount[weapon.slot]:
+                    if offset:= self.model.mount[weapon.design.slot]:
                         pos += rotate(offset, 90 - self.angle)
                         space.add(Projectile(ammo, pos, self.angle, self.velocity, self.owner()))
 
         if self.engine_player:
-            self.engine_player.pitch(self.velocity_pitch())
+            # clicking self.engine_player.pitch(self.velocity_pitch())
             if not self.engine_player.update(delta):
                 self.engine_player = None
 
@@ -104,8 +105,7 @@ class Ship(Sprite):
         if function in self.thrusters:
             self.thrusters[function] = True
             if self.engine_player is None:
-                self.engine_player = Fader(self.model.thrusters[function].sound, loop=True,
-                                           pitch=self.velocity_pitch())
+                self.engine_player = Fader(self.model.thrusters[function].sound, loop=True)
             else:
                 self.engine_player.fade(1.0)
 

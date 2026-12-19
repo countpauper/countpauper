@@ -1,4 +1,4 @@
-from weapon import Weapon
+from weapon import Design
 from arcade import load_texture, load_sound
 import math
 from pyglet.math import Vec2
@@ -29,7 +29,7 @@ class Model:
         self.rotation_agility = 0.5                 # power curve exponent. TODO from mass/engine size
         self.rotation_speed = 360.0
 
-        self.weapon = Weapon("railgun", slot=0, ammo="dart", rate=2.0, speed=1000, mass=150, heat=100)
+        self.weapon = Design("railgun", slot=0, ammo="dart", rate=2.0, speed=1000, mass=150, heat=100)
 
         self.thrusters={
             Thruster.FUNCTION_FWD:Thruster(Vec2(100, 0), 0.5),
