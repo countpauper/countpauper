@@ -14,8 +14,17 @@ Optionally, for development, run
 `pip install pyright[nodejs]`
 
 ## Linux 
-TODO, propbably easier with apt install python gcc 
-
+```
+sudo apt install python3-pip python3.14-venv
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+code .
+```
+* Then install the recommended extensions (debug py)
+* Ctrl-shift-p: `Python: select environment manager` - `venv`
+* Ctrl-shift-p: `Python: select interpreter` - `./.venv/bin/python`
+5
 ## Run 
 ```
 source .venv/Scripts/activate
@@ -245,6 +254,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Balance weapons DPS vs Cost vs hit chance (speed, range, delay)
 - [ ] Show health on damaged asteroids
 - [ ] Loot: bufs 
+- [ ] Loot credits (yellow tubes)
 - [ ] Load weapons and models from yaml/json 
 - [ ] Thruster agility based on physical strength and model mass (a=F/m)
 - [ ] Engine exhaust locations and flames/sizes (color?) 
@@ -254,6 +264,9 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Pirates aim and shoot
 - [ ] Pirates fly towards player 
 - [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
+- [ ] Space base, special (non debris) asteroid spawn. Get close to shop.
+- [ ] Space bases defend themselves if hit a lot 
+- [ ] Pirates attack bases? 
 - [ ] Aliens (is a special ship with a lot of speed and agility)
 - [ ] Tractor beams 
 - [ ] Turrets 
@@ -262,7 +275,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Game menu (exit, options, credits, load, save)
 - [ ] load & save 
 - [ ] Options: sound volume, window/full screen 
-
+- [ ] Linux unicode bug (hearts, A*)
 # Credits 
 
 * Ship art: Stephen Challener (Redshrike), hosted by [OpenGameArt.org](https://opengameart.org/content/space-ship-building-bits-volume-1)
