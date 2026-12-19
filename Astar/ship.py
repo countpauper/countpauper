@@ -4,6 +4,7 @@ from arcade import Sprite
 from star_math import rotate, first_collision
 from space import space
 from explosion import Explosion
+from fader import Fader
 from pyglet.math import Vec2
 
 import math
@@ -33,10 +34,7 @@ class Ship(Sprite):
             thruster: False for thruster in self.model.thrusters
         }
         self.credits = 0
-
-        # TODO split 
         self.engine_player=None
-        self.engine_fade_speed = 0
 
     def owner(self):
         return self
@@ -87,16 +85,11 @@ class Ship(Sprite):
                     if offset:= self.model.mount[weapon.slot]:
                         pos += rotate(offset, 90 - self.angle)
                         space.add(Projectile(ammo, pos, self.angle, self.velocity, self.owner()))
-        if self.engine_player and self.engine_fade_speed:
-            volume = self.engine_player.volume + self.engine_fade_speed * delta 
-            if volume<=0:
-                self.engine_player.delete()
-                self.engine_player = None 
-            else:
-                if volume>=1.0:
-                    self.engine_fade_speed = 0.0
-                    volume = 1.0
-                self.engine_player.volume = volume
+
+        if self.engine_player:
+            self.engine_player.pitch(self.velocity_pitch())
+            if not self.engine_player.update(delta):
+                self.engine_player = None
 
 
     def get_weapons_by_function(self, function):
@@ -111,12 +104,18 @@ class Ship(Sprite):
         if function in self.thrusters:
             self.thrusters[function] = True
             if self.engine_player is None:
-                self.engine_fade_speed = 0
-                self.engine_player = self.model.thrusters[function].sound.play(loop=True, volume=1.0)
+                self.engine_player = Fader(self.model.thrusters[function].sound, loop=True,
+                                           pitch=self.velocity_pitch())
+            else:
+                self.engine_player.fade(1.0)
+
         elif function == Model.FUNCTION_DESTRUCT:
             self.destroy(self.owner(), space)
         elif function == Model.FUNCTION_CHEAT:
             self.credits += 10000
+
+    def velocity_pitch(self):
+        return  math.pow(self.velocity.length(), 0.2)
     
     def release(self, function):
         for weapon in self.get_weapons_by_function(function):
@@ -124,7 +123,7 @@ class Ship(Sprite):
         if function in self.thrusters:
             self.thrusters[function] = False
             if all(not on for on in self.thrusters.values()):
-               self.engine_fade_speed = -2.0
+               self.engine_player.fade_out(-2.0)
              
 
     def pay(self, earned):
