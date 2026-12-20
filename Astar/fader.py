@@ -1,13 +1,20 @@
 class Fader:
     """Fades sound in and out and pans and fades them due to position to the camera."""
 
-    def __init__(self, sound,volume=1.0, fade=0.0, pitch=1.0, loop=False):
+    def __init__(self, sound=None, volume=1.0, fade=0.0, pitch=1.0, loop=False):
         self._volume = volume   # base volume
         self._fade_speed =fade  # delta volume per second
         self._fade=1.0          # volume multiplier when fading
         self._fade_out=False    # stop sound when fade reaches 0.0
-        self.player = sound.play(volume=self._volume, loop=loop, speed=pitch)
-
+        if sound: 
+            self.player = sound.play(volume=self._volume, loop=loop, speed=pitch)
+        else:
+            self.player = None
+        
+    def is_playing(self):
+        if not self.player: 
+            return False
+        return self.player.playing
 
     def fade(self, speed):
         self._fade_speed = speed

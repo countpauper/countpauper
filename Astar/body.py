@@ -1,8 +1,8 @@
 from arcade import Sprite 
 import math
 from pyglet.math import Vec2
-from explosion import Explosion
-from star_math import bounce
+from star_math import bounce, first_collision, rotate, sigmoid
+from fader import Fader 
 
 class Body(Sprite):
     # These are important constants for balance.
@@ -19,18 +19,28 @@ class Body(Sprite):
                          center_y = position[1],
                          angle=angle)
         self.velocity = Vec2(0,0)
+        self.collision_sound = None 
+        self.collision_player = Fader()
+
+    def collision(self, sprites, delta):
+        if self.sprite_lists:
+            return first_collision(self, sprites, delta)
+        else:
+            return None, math.inf
 
     def collide(self, against, space, normal, delta):
         elasticity =  self.elasticity() * against.elasticity()
         a_mass = self.mass()
         b_mass = against.mass()
         
-        a_kinetic = self.kinetic_damage(against, normal)
-        a_heat = against.heat(delta)
-        if self.hurt(a_kinetic, a_heat):
+        kinetic = self.kinetic_damage(against, normal)
+        heat = against.heat(delta)
+        if self.hurt(kinetic, heat):
             self.destroy(against.owner(), space)
-        else:
-            self.velocity = bounce(a_mass, self.velocity, b_mass, against.velocity, normal, elasticity)
+            return     
+        self.velocity = bounce(a_mass, self.velocity, b_mass, against.velocity, normal, elasticity)
+        if kinetic > 0 and self.collision_sound and not self.collision_player.is_playing():
+            self.collision_player = Fader(self.collision_sound, volume = sigmoid(kinetic, 1000.0))
 
     def owner(self):
         return None 
@@ -43,6 +53,10 @@ class Body(Sprite):
 
     def mass(self):
         assert "Unimplemented"
+        return 0
+
+    def accelerate(self, g):
+        self.velocity += rotate(g, 90 - self.angle)    
 
     def heat(self, delta):
         return 0

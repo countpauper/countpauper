@@ -2,6 +2,11 @@ from pyglet.math import Vec3, Vec2, Mat3
 import math 
 import random
 
+atanhalf = math.atanh(0.5)
+
+def sigmoid(x, half=atanhalf):
+    return math.tanh(x * atanhalf / half)
+
 def from_homogeneous(v3: Vec3)->Vec2:
     return Vec2(v3.x/v3.z, v3.y/v3.z)
 

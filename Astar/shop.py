@@ -56,6 +56,7 @@ wares = dict(
         Life()
     ],
 )
+
 class Section(gui.UIBoxLayout):
     def __init__(self, title, wares, ship):
         super().__init__(vertical=True, align="center", space_between=16)

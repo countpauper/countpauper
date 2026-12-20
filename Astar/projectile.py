@@ -1,6 +1,6 @@
 from body import Body
 from pyglet.math import Vec2, clamp
-from star_math import first_collision, rotate, steer_to
+from star_math import steer_to
 from explosion import Explosion
 import math 
 
@@ -9,7 +9,8 @@ class Projectile(Body):
     def __init__(self, ammo, pos, angle, velocity, owner):
         self.ammo = ammo 
         super(Projectile, self).__init__(texture=self.ammo.texture, position=pos, angle=angle)
-        self.velocity = velocity + rotate((self.ammo.speed,0), 90 - self.angle)
+        self.velocity = velocity
+        self.accelerate((self.ammo.speed,0))
         self.life = self.ammo.life 
         self.hp = 1
         self.radius = 0
@@ -64,6 +65,3 @@ class Projectile(Body):
             if self.ammo.radius is not None:
                 space.add(Explosion(self.position, radius=self.ammo.radius, heat=self.ammo.heat, owner=self.owner()))
         self.life = 0
-        
-    def collision(self, sprites, delta):
-        return first_collision(self, sprites, delta)

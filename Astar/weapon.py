@@ -3,7 +3,7 @@ from arcade import load_sound
 from fader import Fader
 
 class Design:
-    def __init__(self, name, slot, ammo=None, **kwargs):
+    def __init__(self, name=None, slot=0, ammo=None, **kwargs):
         self.name = name
         self.slot = slot 
         self.ammo = Ammunition(name=ammo, **kwargs)
@@ -11,8 +11,7 @@ class Design:
         self.rate = kwargs.get('rate', 1.0)        # Hz
         self.charge = kwargs.get('charge', 0.0)
         self.description = "Description TODO"
-        self.sound = load_sound(f':sounds:{name}.wav')
-    
+        self.sound = load_sound(f':sounds:{name}.wav') if name is not None else None
         
     def price(self):
         return self._price

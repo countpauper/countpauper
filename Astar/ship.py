@@ -1,22 +1,21 @@
 from projectile import Projectile
 from model import *
 from body import Body
-from star_math import rotate, first_collision
+from star_math import rotate
 from weapon import Weapon
 from space import space
 from explosion import Explosion
 from fader import Fader
 from pyglet.math import Vec2
-
+from arcade import load_sound 
 import math
 
 class Ship(Body):
-
+        
     def __init__(self, model):
         self.model = model
         super(Ship,self).__init__(texture=self.model.texture, 
                                   position=Vec2(0,0), angle=0)
-        self.velocity = Vec2(0,0)
         self.scale = model.length / self.texture.height
         self.radius = model.length * 0.5 
         self.hitpoints = model.armor
@@ -35,7 +34,8 @@ class Ship(Body):
             thruster: False for thruster in self.model.thrusters
         }
         self.credits = 0
-        self.engine_player=None
+        self.engine_player=Fader()
+        self.collision_sound = load_sound(":sounds:bump.wav")
 
     def owner(self):
         return self
@@ -44,7 +44,7 @@ class Ship(Body):
         self.turn_right(degrees)
 
     def mass(self):
-        return self.model.mass() # ammo is negligeble 
+        return self.model.mass()    # carried ammo mass is negligeble 
 
     def elasticity(self):
         return self.model.elasticity 
@@ -52,12 +52,6 @@ class Ship(Body):
     def brittleness(self):
         return self.model.brittleness 
     
-    def collision(self, sprites, delta):
-        return first_collision(self, sprites, delta)
-    
-    def accelerate(self, g):
-        self.velocity += rotate(g, 90 - self.angle)
-
     def hurt(self, *damage):
         self.hitpoints -= sum(damage)
         if self.hitpoints <= 0: 
@@ -74,7 +68,6 @@ class Ship(Body):
         for thruster, triggered in self.thrusters.items(): 
             if triggered: 
                 self.accelerate(self.model.thrusters[thruster].acceleration * delta)
-
         self.velocity *= (1.0-self.model.friction * delta)
 
         for weapon in self.weapons:

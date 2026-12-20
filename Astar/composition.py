@@ -5,10 +5,12 @@ from loot import *
 import random
 
 class Composition:
+    textures = None
+
     @classmethod
     def load_resources(cls):
-       cls.sheet = load_spritesheet(":textures:asteroids.png")
-       cls.texture_sheet = cls.sheet.get_texture_grid((128,128), columns=16, count=70)
+       sheet = load_spritesheet(":textures:asteroids.png")
+       cls.textures = sheet.get_texture_grid((128,128), columns=16, count=70)
     
     def __init__(self, shapes:RandomInt, color:RandomAny, minimum_size, size:RandomFloat, loot, density, hitpoints, elasticity, brittleness):
         self.shapes = shapes        # random texture index
@@ -23,7 +25,7 @@ class Composition:
         self.debris = None           # ParamPopulation of composition/object, size spawned on destruction
     
     def texture(self):
-        return Composition.texture_sheet[self.shapes()]
+        return Composition.textures[self.shapes()]
     
     def radius(self):
         return max(self.minimum_size, self.size())
@@ -106,4 +108,3 @@ metal.debris=ParamPopulation(
 )
 
 
-Composition.load_resources()

@@ -3,7 +3,7 @@ from arcade import load_texture, load_spritesheet
 import math
 
 class Ammunition: 
-    texture = dict()
+    textures = dict()
 
     @classmethod 
     def load_resources(cls):
@@ -33,4 +33,3 @@ class Ammunition:
         self.elasticity = 0.1
         self.brittleness = 0.2
 
-Ammunition.load_resources()

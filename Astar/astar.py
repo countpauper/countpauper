@@ -4,14 +4,28 @@ from pathlib import Path
 arcade_resources.add_resource_handle("textures", Path("assets/textures").resolve())
 arcade_resources.add_resource_handle("sounds", Path("assets/sounds").resolve())
 
+# For resource loading 
+from particles import Particles
+from ammunition import Ammunition 
+from composition import Composition 
+from explosion import Explosion 
+from model import Model
+
+Particles.load_resources()
+Ammunition.load_resources()
+Composition.load_resources()
+Explosion.load_resources()
+Model.load_resources()
+Particles.load_resources()
+
 from window import StarWindow
 from space import space
 from control import Control
 global window   # keep alive 
 from stars import Stars
 from ship import Ship
-from model import Model
 import argparse
+
 
 def parse_arguments():
     parser = argparse.ArgumentParser(
@@ -24,6 +38,8 @@ def parse_arguments():
         parser.print_help()
         exit(0)
     return args
+
+
 
 def main():
     args = parse_arguments()

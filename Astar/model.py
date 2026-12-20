@@ -19,6 +19,8 @@ class Model:
     FUNCTION_DESTRUCT = 8
     FUNCTION_CHEAT = 9
 
+    texture = None 
+    
     @classmethod 
     def load_resources(cls):
         cls.texture = load_texture(":textures:ships/basic.png")
@@ -69,4 +71,4 @@ class Model:
         return thruster.acceleration * acceleration_scalar
 
 
-Model.load_resources()
+

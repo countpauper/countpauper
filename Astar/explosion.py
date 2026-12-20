@@ -1,17 +1,19 @@
 from arcade import Sprite, load_spritesheet, TextureAnimation, TextureKeyframe, load_sound
-from star_math import first_collision
 from pyglet.math import Vec2
+from star_math import first_collision
 import random
+import math
 
 class Explosion(Sprite):
-    texture_sheets=dict()
-
+    textures=dict()
+    sound = None 
+    
     @classmethod
     def load_resources(cls):
         colors = ["White", "Cyan"]
         for color in colors: 
             sheet = load_spritesheet(f":textures:particles/StarOut{color}.png")
-            cls.texture_sheets[color.lower()] = sheet.get_texture_grid((192,192), columns=5, count=40)
+            cls.textures[color.lower()] = sheet.get_texture_grid((192,192), columns=5, count=40)
         cls.sound = load_sound(':sounds:explosion.wav')                                        
     # radius of (bright) pixels in center of texture
     frame_radius=[ 0, 1, 2, 3, 5,
@@ -27,7 +29,7 @@ class Explosion(Sprite):
         super(Explosion, self).__init__(center_x = pos[0],
                                         center_y = pos[1],
                                         angle=random.uniform(-180,180))
-        self.textures = Explosion.texture_sheets[color]
+        self.textures = Explosion.textures[color]
         self.animation = TextureAnimation(
             [TextureKeyframe(texture, int(duration * 1000 / len(self.textures))) for texture in self.textures])
         self.life = 0.0
@@ -53,8 +55,10 @@ class Explosion(Sprite):
         return self._owner
 
     def collision(self, sprites, delta):
-        col =  first_collision(self, sprites, delta)
-        return col 
+        if self.sprite_lists:
+            return first_collision(self, sprites, delta)
+        else:
+            return None, math.inf
 
     def collide(self, against, space, normal, delta):
         pass 
@@ -78,4 +82,3 @@ class Explosion(Sprite):
         self.kill()
    
 
-Explosion.load_resources()

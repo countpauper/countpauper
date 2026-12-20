@@ -13,10 +13,10 @@ class Asteroid(Body):
 
     def __init__(self, pos, composition, velocity, radius=None, color=None):
         self.composition = composition() 
-        super(Asteroid, self).__init__(self.composition.texture(), pos)
-        self.angle = random.uniform(-180, 180)
+        super(Asteroid, self).__init__(texture=self.composition.texture(), 
+                                       position=pos,
+                                       angle = random.uniform(-180,180))
         self.change_angle = random.uniform(-10, 10)
-
         self.set_radius(self.composition.radius() if radius is None else radius)
         self.rgb = self.composition.color() if color is None else color
         self.velocity = random_vector(velocity())
@@ -50,12 +50,6 @@ class Asteroid(Body):
 
     def update(self, delta):
         self.despawn_distant( Asteroid.spawn_radius )
-
-    def collision(self, sprites, delta):
-        if self.sprite_lists:
-            return first_collision(self, sprites, delta)
-        else:
-            return None, math.inf
 
     def hurt(self,*damage):
         self.hitpoints -= sum(damage)

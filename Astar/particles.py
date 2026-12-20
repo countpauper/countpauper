@@ -23,9 +23,10 @@ class Particle(BasicSprite):
             self.position += self.velocity * delta 
         
 class Particles(SpriteList):
+    textures = dict()
+
     @classmethod
     def load_resources(cls):
-        cls.textures = dict()
         sheet = load_spritesheet(":textures:particles/Smoke45Frames.png") 
         cls.textures["smoke"] = sheet.get_texture_grid((256,256), 7 , count=45)
     
@@ -50,4 +51,4 @@ class Particles(SpriteList):
     def draw(self):
         super().draw()
 
-Particles.load_resources()
+
