@@ -55,13 +55,16 @@ class Explosion(Sprite):
     def collision(self, sprites, delta):
         col =  first_collision(self, sprites, delta)
         return col 
+
+    def collide(self, against, space, normal, delta):
+        pass 
     
     def mass(self):
         return 0 
 
-    def heat(self):
-        return None, self._heat
-
+    def heat(self, delta):
+        return self._heat * delta
+    
     def elasticity(self):
         return 0 
 

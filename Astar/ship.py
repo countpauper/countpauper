@@ -1,6 +1,6 @@
 from projectile import Projectile
 from model import *
-from arcade import Sprite
+from body import Body
 from star_math import rotate, first_collision
 from weapon import Weapon
 from space import space
@@ -10,12 +10,12 @@ from pyglet.math import Vec2
 
 import math
 
-class Ship(Sprite):
+class Ship(Body):
 
     def __init__(self, model):
         self.model = model
-        super(Ship,self).__init__(self.model.texture, 
-                                  center_x = 0, center_y = 0, angle=0)
+        super(Ship,self).__init__(texture=self.model.texture, 
+                                  position=Vec2(0,0), angle=0)
         self.velocity = Vec2(0,0)
         self.scale = model.length / self.texture.height
         self.radius = model.length * 0.5 
@@ -46,9 +46,6 @@ class Ship(Sprite):
     def mass(self):
         return self.model.mass() # ammo is negligeble 
 
-    def heat(self):
-        return None, 0
-    
     def elasticity(self):
         return self.model.elasticity 
 
@@ -68,9 +65,10 @@ class Ship(Sprite):
         return False
 
     def destroy(self, who, space):
-        self.kill()
+        if self.sprite_lists:
+            self.kill()
+            space.add(Explosion(self.position, radius=100, owner=self.owner(), duration=1.5))
         self.hitpoints = 0
-        space.add(Explosion(self.position, radius=100, owner=self.owner(), duration=1.5))
 
     def update(self, delta):
         for thruster, triggered in self.thrusters.items(): 

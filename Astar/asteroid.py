@@ -1,4 +1,5 @@
-from arcade import Sprite, get_window
+from body import Body
+from arcade import get_window
 from composition import Composition
 from banner import Banner
 from particles import Particles
@@ -7,13 +8,12 @@ import random
 import math
 from star_math import first_collision,  random_vector
 
-class Asteroid(Sprite):
+class Asteroid(Body):
     spawn_radius = 3000
 
     def __init__(self, pos, composition, velocity, radius=None, color=None):
         self.composition = composition() 
-        super(Asteroid, self).__init__(self.composition.texture())
-        self.position = pos
+        super(Asteroid, self).__init__(self.composition.texture(), pos)
         self.angle = random.uniform(-180, 180)
         self.change_angle = random.uniform(-10, 10)
 
@@ -28,17 +28,12 @@ class Asteroid(Sprite):
         self.radius = radius 
         self.hitpoints = scale * self.composition.hitpoints
 
-    def owner(self):
-        return None
 
     def volume(self):
         return (4 * math.pi * self.radius ** 3) /3
 
     def mass(self):
         return self.composition.density * self.volume()
-
-    def heat(self):
-        return None, 0
       
     def elasticity(self):
         return self.composition.elasticity
