@@ -9,9 +9,10 @@ class Design:
         self.ammo = Ammunition(name=ammo, **kwargs)
         self._price = kwargs.get("price", 0)     # TODO pass, also heat for laser 
         self.rate = kwargs.get('rate', 1.0)        # Hz
+        self.charge = kwargs.get('charge', 0.0)
         self.description = "Description TODO"
         self.sound = load_sound(f':sounds:{name}.wav')
-
+    
         
     def price(self):
         return self._price
@@ -27,7 +28,7 @@ class Weapon:
 
     def __init__(self, design):
         self.design = design
-        self.cooldown = 0       # sec
+        self.cooldown = self.design.charge       # sec
         self.triggered = False
         self.player = None
 
@@ -46,6 +47,6 @@ class Weapon:
                 assert self.cooldown > 0 # rate higher than update rate 
                 return self.design.ammo
             else:
-                self.cooldown = 0
+                self.cooldown = self.design.charge
         else:
             return None 

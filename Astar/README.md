@@ -24,7 +24,7 @@ code .
 * Then install the recommended extensions (debug py)
 * Ctrl-shift-p: `Python: select environment manager` - `venv`
 * Ctrl-shift-p: `Python: select interpreter` - `./.venv/bin/python`
-5
+
 ## Run 
 ```
 source .venv/Scripts/activate
@@ -237,8 +237,8 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Sounds (Shoot, hit, explosion, asteroid destroyed, engine sound)
 - [ ] Collision sound
 - [ ] Sound volume & pan relative to camera 
-- [x] Engine sound pitch with speed
-- [ ] Weapon charge delay (eg railgun, lasers, missiles) 
+- [x] ~~Engine sound pitch with speed~~
+- [x] Weapon charge delay (eg railgun, lasers, missiles) 
 - [ ] Buy ship upgrade 
 - [ ] Show primary & secondary weapon with an icon in GUI 
 - [ ] Respawn
@@ -251,7 +251,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Loot: ammo
 - [ ] Fix Mine placement behind (some sort of weapon offset or arm time ) 
 - [ ] Lasers (from ship to hit). special projectile rendering, different collision
-- [ ] Balance weapons DPS vs Cost vs hit chance (speed, range, delay)
+- [ ] Balance weapons price VS DPS x hit chance (speed, range, charge, agility, ammo)
 - [ ] Show health on damaged asteroids
 - [ ] Loot: bufs 
 - [ ] Loot credits (yellow tubes)
@@ -276,6 +276,8 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] load & save 
 - [ ] Options: sound volume, window/full screen 
 - [ ] Linux unicode bug (hearts, A*)
+- [ ] Option realistic sound (vacuum)
+
 # Credits 
 
 * Ship art: Stephen Challener (Redshrike), hosted by [OpenGameArt.org](https://opengameart.org/content/space-ship-building-bits-volume-1)

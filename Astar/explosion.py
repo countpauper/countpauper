@@ -1,4 +1,4 @@
-from arcade import Sprite, load_spritesheet, TextureAnimation, TextureKeyframe
+from arcade import Sprite, load_spritesheet, TextureAnimation, TextureKeyframe, load_sound
 from star_math import first_collision
 from pyglet.math import Vec2
 import random
@@ -12,7 +12,7 @@ class Explosion(Sprite):
         for color in colors: 
             sheet = load_spritesheet(f":textures:particles/StarOut{color}.png")
             cls.texture_sheets[color.lower()] = sheet.get_texture_grid((192,192), columns=5, count=40)
-                                                      
+        cls.sound = load_sound(':sounds:explosion.wav')                                        
     # radius of (bright) pixels in center of texture
     frame_radius=[ 0, 1, 2, 3, 5,
                    6, 9,11,14,16,
@@ -22,6 +22,7 @@ class Explosion(Sprite):
                   53,55,55,54,51,
                   48,44,40,37,30,
                   24,20,13,10, 0]
+    
     def __init__(self, pos, radius, owner, heat= 10000, duration = 1.0, color="white"):
         super(Explosion, self).__init__(center_x = pos[0],
                                         center_y = pos[1],
@@ -37,7 +38,8 @@ class Explosion(Sprite):
         self.velocity = Vec2(0, 0)
         self._heat = heat 
         self._owner = owner
-        
+        self.sound = Explosion.sound.play(volume=min(1.0, radius/100), speed = 2.0/duration)
+
     def update(self, delta):
         self.life+=delta
         if self.life > self.animation.duration_seconds:
