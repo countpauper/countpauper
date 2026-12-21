@@ -239,8 +239,10 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Sound volume & pan relative to camera 
 - [x] ~~Engine sound pitch with speed~~
 - [x] Weapon charge delay (eg railgun, lasers, missiles) 
-- [ ] Speed o meter in HUD 
-- [ ] Projectile sounds (vs fire sounds)
+- [x] Speed o meter in HUD 
+- [ ] Projectile sounds (besides launch sounds)
+- [ ] Launch sounds start at 0, before the delay
+- [ ] Load weapons and models from yaml/json
 - [ ] Buy ship upgrade 
 - [x] Global camera scale based on resolution 
 - [x] Scoll wheel scale 
@@ -260,7 +262,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Show health on damaged asteroids
 - [ ] Loot: bufs 
 - [ ] Loot credits (yellow tubes)
-- [ ] Load weapons and models from yaml/json 
+ 
 - [ ] Thruster agility based on physical strength and model mass (a=F/m)
 - [ ] Engine exhaust locations and flames/sizes (color?) 
 - [ ] Screen shake when asteroid destroyed or other explosions 
