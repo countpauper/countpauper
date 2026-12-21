@@ -10,9 +10,11 @@
             "request": "launch",
             "program": "astar.py",
             // explicit path to .venv interpreter to work around for a bug where python environments extension blocks setting of interpeter
-            "python": "${workspaceFolder}/.venv/bin/python",    
+            "linux": {
+              "python": "${workspaceFolder}/.venv/bin/python",
+            },    
             "console": "internalConsole",
-         //   "args": ["--width", "512"]
+            "args": ["--width", "512"]
         }
     ]
 }

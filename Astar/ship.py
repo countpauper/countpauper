@@ -72,7 +72,8 @@ class Ship(Body):
 
         for weapon in self.weapons:
             if weapon: 
-                if ammo:= weapon.fire(delta):
+                if ammo:= weapon.fire(delta, self):
+                    # TODO this can all be done by fire except adding it to space ?
                     pos = self.position
                     if offset:= self.model.mount[weapon.design.slot]:
                         pos += rotate(offset, 90 - self.angle)
@@ -96,7 +97,9 @@ class Ship(Body):
         if function in self.thrusters:
             self.thrusters[function] = True
             if self.engine_player is None:
-                self.engine_player = Fader(self.model.thrusters[function].sound, loop=True)
+                self.engine_player = Fader(self.model.thrusters[function].sound, 
+                                           loop=True,
+                                           position=self)
             else:
                 self.engine_player.fade(1.0)
 

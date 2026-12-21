@@ -140,7 +140,7 @@ The player can also buy many weapons (see Xenon, Lager)
 ### Primary 
 - [x] Rail gun: fast projectile, low damage, straight, medium rate (2Hz)
 - [x] Gatling, bullets at high rate, slightly slower and less damage (like 50% damage, but 6Hz)  
-- [ ] Canon: slower projectile (shell) 1Hz small explosion (epxlosions can cause movement to asteroids/enemies)
+- [x] Canon: slower projectile (shell) 1Hz small explosion (epxlosions can cause movement to asteroids/enemies)
 - [ ] Laser: Line (infinite speed) low damage, straight, low rate cooldown (but sustained, red = weak, green medium, blue (cyan) high. Higher damage = longer cooldown + higher price /size) 
 Secondary
 
@@ -234,13 +234,15 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] All unguided projectile weapons (gattling, canon)
 - [x] All ammo graphics
 - [x] Guides projectiles
-- [ ] Sounds (Shoot, hit, explosion, asteroid destroyed, engine sound)
-- [ ] Collision sound
+- [ ] Sounds (Shoot, hit, explosion, asteroid destroyed, asteroid collision, engine sound)
+- [x] Collision sound
 - [ ] Sound volume & pan relative to camera 
 - [x] ~~Engine sound pitch with speed~~
 - [x] Weapon charge delay (eg railgun, lasers, missiles) 
 - [ ] Buy ship upgrade 
 - [ ] Show primary & secondary weapon with an icon in GUI 
+- [ ] Global camera scale based on resolution 
+- [ ] Scoll wheel scale 
 - [ ] Respawn
 - [ ] Lives counter 
 - [ ] Buy lives / insurance / clone 

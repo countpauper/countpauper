@@ -1,13 +1,22 @@
+from star_math import sigmoid 
+from pyglet.math import Vec2
+from arcade import Sprite 
+
 class Fader:
     """Fades sound in and out and pans and fades them due to position to the camera."""
 
-    def __init__(self, sound=None, volume=1.0, fade=0.0, pitch=1.0, loop=False):
+    def __init__(self, sound=None, volume=1.0, fade=0.0, pitch=1.0, loop=False, position=None):
         self._volume = volume   # base volume
         self._fade_speed =fade  # delta volume per second
         self._fade=1.0          # volume multiplier when fading
         self._fade_out=False    # stop sound when fade reaches 0.0
+        self.position=position
         if sound: 
-            self.player = sound.play(volume=self._volume, loop=loop, speed=pitch)
+            attenuation, pan = self.update_position()
+            self.player = sound.play(volume=self._volume * attenuation, pan=pan, loop=loop, speed=pitch)
+            # if position is not None:
+            #     self.player.min_distance = 10.0
+            #     self.player.position =(position[0], position[1], 0)
         else:
             self.player = None
         
@@ -52,7 +61,21 @@ class Fader:
             self._fade = 1.0
             self._fade_speed = 0.0
 
-        self.player.volume = self._volume * self._fade  
+        attenuation, pan = self.update_position()
+        self.player.volume = self._volume * self._fade * attenuation
+        self.player.pan = pan
+        # Regrettably pyglet/python arcade does't support pan updates 
         return True
+
+    def update_position(self):
+        if self.position is None:
+            return 1.0, 0.0
+        pos = self.position
+        if isinstance(pos, Sprite):
+            pos = pos.position
+        pos = Vec2(*pos)
+        return 1.0 - sigmoid(pos.length(), 500.0), sigmoid(pos.x, 500.0)
+
+
 
 

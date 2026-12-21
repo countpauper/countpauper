@@ -41,3 +41,10 @@ def test_lerp():
     assert lerp(-0.1, 0.0, 1.0) ==  0.0
     assert lerp(1.1, 0.0, 1.0) ==  1.0
     assert lerp(0.5, (200,0, 50), (0,200,100)) == (100, 100, 75)
+
+def test_sigmoid():
+    assert sigmoid(0) == approx(0.0)
+    assert sigmoid(100.0, 100.0) == approx(0.5)
+    assert sigmoid(-100.0, 100.0) == approx(-0.5) 
+    assert sigmoid( 100.0, -100.0) == approx(-0.5) 
+    assert sigmoid(math.inf) == approx(1.0)

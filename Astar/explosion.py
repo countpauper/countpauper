@@ -1,13 +1,14 @@
 from arcade import Sprite, load_spritesheet, TextureAnimation, TextureKeyframe, load_sound
 from pyglet.math import Vec2
-from star_math import first_collision
+from star_math import first_collision, sigmoid
+from fader import Fader
 import random
 import math
 
 class Explosion(Sprite):
     textures=dict()
     sound = None 
-    
+
     @classmethod
     def load_resources(cls):
         colors = ["White", "Cyan"]
@@ -40,7 +41,10 @@ class Explosion(Sprite):
         self.velocity = Vec2(0, 0)
         self._heat = heat 
         self._owner = owner
-        self.sound = Explosion.sound.play(volume=min(1.0, radius/100), speed = 2.0/duration)
+        self.player = Fader(Explosion.sound, 
+                            volume=sigmoid(radius, 50.0), 
+                            pitch = 2.0/duration,
+                            position = self.position)
 
     def update(self, delta):
         self.life+=delta

@@ -37,11 +37,11 @@ class Weapon:
     def release(self):
         self.triggered = False
 
-    def fire(self, delta):        
+    def fire(self, delta, ship):        
         self.cooldown -= delta 
         if self.cooldown <= 0:
             if self.triggered:
-                self.player = Fader(self.design.sound)  
+                self.player = Fader(self.design.sound, position=ship.position)  
                 self.cooldown += 1.0/self.design.rate
                 assert self.cooldown > 0 # rate higher than update rate 
                 return self.design.ammo

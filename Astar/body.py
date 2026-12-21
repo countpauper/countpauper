@@ -40,7 +40,9 @@ class Body(Sprite):
             return     
         self.velocity = bounce(a_mass, self.velocity, b_mass, against.velocity, normal, elasticity)
         if kinetic > 0 and self.collision_sound and not self.collision_player.is_playing():
-            self.collision_player = Fader(self.collision_sound, volume = sigmoid(kinetic, 1000.0))
+            self.collision_player = Fader(self.collision_sound, 
+                                          volume = sigmoid(kinetic, 1000.0), 
+                                          position = self.position)
 
     def owner(self):
         return None 
