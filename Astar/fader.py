@@ -1,6 +1,6 @@
 from star_math import sigmoid 
 from pyglet.math import Vec2
-from arcade import Sprite 
+from arcade import Sprite, get_window
 
 class Fader:
     """Fades sound in and out and pans and fades them due to position to the camera."""
@@ -74,7 +74,8 @@ class Fader:
         if isinstance(pos, Sprite):
             pos = pos.position
         pos = Vec2(*pos)
-        return 1.0 - sigmoid(pos.length(), 500.0), sigmoid(pos.x, 500.0)
+        vec = Vec2(*pos) - get_window().current_camera.position  
+        return 1.0 - sigmoid(vec.length(), 500.0), sigmoid(vec.x, 500.0)
 
 
 

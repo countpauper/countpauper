@@ -236,7 +236,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Guides projectiles
 - [ ] Sounds (Shoot, hit, explosion, asteroid destroyed, asteroid collision, engine sound)
 - [x] Collision sound
-- [ ] Sound volume & pan relative to camera 
+- [x] Sound volume & pan relative to camera 
 - [x] ~~Engine sound pitch with speed~~
 - [x] Weapon charge delay (eg railgun, lasers, missiles) 
 - [ ] Buy ship upgrade 

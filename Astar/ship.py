@@ -72,13 +72,8 @@ class Ship(Body):
 
         for weapon in self.weapons:
             if weapon: 
-                if ammo:= weapon.fire(delta, self):
-                    # TODO this can all be done by fire except adding it to space ?
-                    pos = self.position
-                    if offset:= self.model.mount[weapon.design.slot]:
-                        pos += rotate(offset, 90 - self.angle)
-                        space.add(Projectile(ammo, pos, self.angle, self.velocity, self.owner()))
-
+                if projectile:= weapon.fire(delta, self):
+                    space.add(projectile)
         if self.engine_player:
             # clicking self.engine_player.pitch(self.velocity_pitch())
             if not self.engine_player.update(delta):

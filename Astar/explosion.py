@@ -44,7 +44,7 @@ class Explosion(Sprite):
         self.player = Fader(Explosion.sound, 
                             volume=sigmoid(radius, 50.0), 
                             pitch = 2.0/duration,
-                            position = self.position)
+                            position = self)
 
     def update(self, delta):
         self.life+=delta

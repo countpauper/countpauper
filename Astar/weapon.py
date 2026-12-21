@@ -1,4 +1,6 @@
 from ammunition import Ammunition
+from projectile import Projectile
+from star_math import rotate 
 from arcade import load_sound
 from fader import Fader
 
@@ -41,9 +43,14 @@ class Weapon:
         self.cooldown -= delta 
         if self.cooldown <= 0:
             if self.triggered:
-                self.player = Fader(self.design.sound, position=ship.position)  
                 self.cooldown += 1.0/self.design.rate
-                assert self.cooldown > 0 # rate higher than update rate 
+                assert self.cooldown > 0 # rate higher than update rate
+                # Create a projectile 
+                pos = ship.position
+                self.player = Fader(self.design.sound, position=pos)  
+                if offset:= ship.model.mount[self.design.slot]:
+                    pos += rotate(offset, 90 - ship.angle)
+                    return Projectile(self.design.ammo, pos, ship.angle, ship.velocity, ship)
                 return self.design.ammo
             else:
                 self.cooldown = self.design.charge

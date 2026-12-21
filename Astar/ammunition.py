@@ -1,4 +1,4 @@
-from arcade import load_texture, load_spritesheet
+from arcade import load_spritesheet
 
 import math
 
