@@ -124,7 +124,7 @@ Name          | Speed    | Agility  |  Armor   | Firepower |  Cost         | Bal
 Bomber        | Medium   | Low      | Low      | Very high | Medium        | 2+1+1+4-2 = 6
 Fighter       | Medium   | High     | Low      | Medium    | Medium        | 2+3+1+2-2 = 6
 Corvette      | Medium   | Low      | High     | High      | High          | 2+1+3+3-3 = 6
-Pirate        | High     | Medium   | Low      | High      | High          | 3+2+1+3-3 = 6
+Interceptor   | High     | Medium   | Low      | High      | High          | 3+2+1+3-3 = 6
 Miner         | Low      | Low      | High     | Medium    | Low           | 1+1+4+1-1 = 6
 Scout         | High     | High     | Low      | Low       | Medium        | 3+3+1+1-2 = 6
 Basic         | Low      | Medium   | Low      | Low       | None          | 1+2+2+1-0=  6
