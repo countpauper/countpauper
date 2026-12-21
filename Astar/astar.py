@@ -47,11 +47,16 @@ def main():
     player = Ship(Model())
     window = StarWindow(width=args.width, height=args.height or args.width, title="A*", ship=player)
     space.add(player)
-    space.add(Stars(10000, 10000.0))
-    space.spawn_asteroids(300)    
-    window.control(Control(player))
+    space.add(Stars(10000, 100000.0))
+    space.spawn_asteroids(300)
+    control = Control()    
+    window.control(control)
+    window.focus = player
+    control.subscribe(player)
+    control.subscribe(window)
 
     run() 
+    return 0
 
 if __name__ == "__main__":
-    main()
+    exit(main())

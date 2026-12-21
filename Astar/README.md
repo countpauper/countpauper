@@ -234,19 +234,22 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] All unguided projectile weapons (gattling, canon)
 - [x] All ammo graphics
 - [x] Guides projectiles
-- [ ] Sounds (Shoot, hit, explosion, asteroid destroyed, asteroid collision, engine sound)
+- [x] Sounds (Shoot, hit, explosion, asteroid destroyed, asteroid collision, engine sound)
 - [x] Collision sound
 - [x] Sound volume & pan relative to camera 
 - [x] ~~Engine sound pitch with speed~~
 - [x] Weapon charge delay (eg railgun, lasers, missiles) 
+- [ ] Speed o meter in HUD 
+- [ ] Projectile sounds (vs fire sounds)
 - [ ] Buy ship upgrade 
-- [ ] Show primary & secondary weapon with an icon in GUI 
-- [ ] Global camera scale based on resolution 
-- [ ] Scoll wheel scale 
+- [x] Global camera scale based on resolution 
+- [x] Scoll wheel scale 
+- [ ] Zoom limits and aseroid spawn distance tweak
 - [ ] Respawn
 - [ ] Lives counter 
 - [ ] Buy lives / insurance / clone 
 - [ ] All ships in shop
+- [ ] Show primary & secondary weapon with an icon in GUI 
 - [ ] Ammo count for secondary weapons
 - [ ] Show ammo in HUD under ammo 
 - [ ] Remaining ammo included in destroyed ship explosion 

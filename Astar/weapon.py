@@ -23,9 +23,9 @@ class Design:
         return self.name
 
 class Weapon:
-    FUNCTION_FIRE1 = 1
-    FUNCTION_FIRE2 = 2
-    FUNCTION_FIRE3 = 3
+    FUNCTION_FIRE1 = 16
+    FUNCTION_FIRE2 = 17
+    FUNCTION_FIRE3 = 18
 
     def __init__(self, design):
         self.design = design

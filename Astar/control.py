@@ -1,7 +1,6 @@
 from weapon import Weapon
 from model import Thruster, Model
-import arcade 
-from pyglet.math import Vec3
+from arcade import MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE
 
 class Dummy:
     def __init__(self):
@@ -11,6 +10,12 @@ class Dummy:
         pass
 
     def vertical(self, delta):
+        pass
+
+    def scroll_horizontal(self, delta):
+        pass
+
+    def scroll_vertical(self, delta):
         pass
 
     def button_down(self, button, modifiers):
@@ -23,20 +28,40 @@ class Dummy:
         pass
 
 class Control(Dummy):
-    def __init__(self, ship):
-        self.ship = ship
+    FUNCTION_HORIZONTAL = 1
+    FUNCTION_VERTICAL = 2
+    FUNCTION_SCROLL_HORIZONTAL = 3
+    FUNCTION_SCROLL_VERTICAL = 4
+    FUNCTION_ZOOM_IN = 5
+    FUNCTION_ZOOM_OUT = 6
+    FUNZCTION_ZOOM_RESET = 7 
+
+    FUNCTION_MENU = 100
+    FUNCTION_SHOP = 101
+
+
+
+    def __init__(self):
+        self.listeners =[]
         self.dh = 0 
         self.dv = 0
-        self.map={arcade.MOUSE_BUTTON_LEFT:Weapon.FUNCTION_FIRE1, 
-                   arcade.MOUSE_BUTTON_RIGHT:Weapon.FUNCTION_FIRE2,
-                   arcade.MOUSE_BUTTON_MIDDLE:Weapon.FUNCTION_FIRE3,
+        self.map={ MOUSE_BUTTON_LEFT:Weapon.FUNCTION_FIRE1, 
+                   MOUSE_BUTTON_RIGHT:Weapon.FUNCTION_FIRE2,
+                   MOUSE_BUTTON_MIDDLE:Weapon.FUNCTION_FIRE3,
                    ord('w'):Thruster.FUNCTION_FWD,
                    ord('s'):Thruster.FUNCTION_BACK,
                    ord('a'):Thruster.FUNCTION_LEFT,
                    ord('d'):Thruster.FUNCTION_RIGHT,
                    ord('c'):Model.FUNCTION_CHEAT,
+                   ord(' '):Control.FUNCTION_SHOP,
+                   65307:Control.FUNCTION_MENU,
                    65288:Model.FUNCTION_DESTRUCT}
 
+    def subscribe(self, listener):
+        self.listeners.append(listener)
+
+    def unsubscribe(self, listener):
+        self.listeners.remove(listener)
 
     def horizontal(self, delta):
         self.dh += delta 
@@ -44,28 +69,45 @@ class Control(Dummy):
     def vertical(self, delta):
          self.dv += delta
 
+    def scroll_horizontal(self, delta):
+        for l in self.listeners: 
+            if l.joy(Control.FUNCTION_SCROLL_HORIZONTAL, delta, 0.0):
+                break
+        else:
+            super(Control, self).scroll_horizontal(delta)
+
+    def scroll_vertical(self, delta):
+        for l in self.listeners: 
+            if l.joy(Control.FUNCTION_SCROLL_VERTICAL, delta, 0.0):
+                break
+        else:
+            super(Control, self).scroll_vertical(delta)
+
+
     def button_down(self, button, modifiers):
         if fn := self.map.get(button):
-            self.ship.trigger(fn)
+            for l in self.listeners: 
+                if l.trigger(fn):       
+                    break
         else:
             super(Control, self).button_down(button, modifiers)
 
     def button_up(self, button, modifiers):
         if fn := self.map.get(button):
-             self.ship.release(fn)
+             for l in self.listeners:
+                 if l.release(fn):
+                     break
         else:
             super(Control, self).button_up(button, modifiers)
 
     def update(self, delta):
         if self.dh:
-            rotation = self.ship.model.rotation(self.dh / delta)
-            rotation *= delta
-            self.ship.rotate(rotation)
-            self.dh = 0
-
-        # disabled mouse throttle to avoid janky movement
-        # if self.dv:
-        #     acceleration = self.ship.model.thrust(self.dv / delta)
-        #     acceleration *= delta 
-        #     self.ship.accelerate(acceleration)
-        #     self.dv = 0
+            for l in self.listeners:
+                if l.joy(Control.FUNCTION_HORIZONTAL,self.dh, delta):
+                    break
+        self.dh = 0
+        if self.dv:
+            for l in self.listeners: 
+                if l.joy(Control.FUNCTION_VERTICAL, self.dv, delta):
+                    break
+        self.dv = 0

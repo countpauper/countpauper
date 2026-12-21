@@ -2,6 +2,7 @@ from projectile import Projectile
 from model import *
 from body import Body
 from star_math import rotate
+from control import Control
 from weapon import Weapon
 from space import space
 from explosion import Explosion
@@ -39,10 +40,16 @@ class Ship(Body):
 
     def owner(self):
         return self
-    
-    def rotate(self, degrees):
-        self.turn_right(degrees)
 
+    def joy(self, fn, force, delta):
+        if fn==Control.FUNCTION_HORIZONTAL:
+            degrees = self.model.rotation(force / delta)
+            degrees *= delta
+            self.turn_right(degrees)
+            return True
+        else:
+            return False
+        
     def mass(self):
         return self.model.mass()    # carried ammo mass is negligeble 
 
@@ -87,9 +94,12 @@ class Ship(Body):
             return []
 
     def trigger(self, function):
-        for weapon in self.get_weapons_by_function(function):
-            weapon.trigger()
-        if function in self.thrusters:
+        if weapons := self.get_weapons_by_function(function):
+            for weapon in weapons:
+                weapon.trigger()
+            return True 
+
+        elif function in self.thrusters:
             self.thrusters[function] = True
             if self.engine_player is None:
                 self.engine_player = Fader(self.model.thrusters[function].sound, 
@@ -97,23 +107,30 @@ class Ship(Body):
                                            position=self)
             else:
                 self.engine_player.fade(1.0)
-
+            return True        
         elif function == Model.FUNCTION_DESTRUCT:
             self.destroy(self.owner(), space)
+            return True
         elif function == Model.FUNCTION_CHEAT:
             self.credits += 10000
-
+            return True
+        return False
+        
     def velocity_pitch(self):
         return  math.pow(self.velocity.length(), 0.2)
     
     def release(self, function):
-        for weapon in self.get_weapons_by_function(function):
-            weapon.release()
-        if function in self.thrusters:
+        if weapons := self.get_weapons_by_function(function):
+            for weapon in weapons:
+                weapon.release()
+            return True
+        elif function in self.thrusters:
             self.thrusters[function] = False
             if all(not on for on in self.thrusters.values()):
                self.engine_player.fade_out(-2.0)
-             
+            return True 
+        else:
+            return False    
 
     def pay(self, earned):
         self.credits += earned 

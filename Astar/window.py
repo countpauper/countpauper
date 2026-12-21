@@ -1,15 +1,15 @@
 from arcade import Window, set_background_color, csscolor, Camera2D, types, gui
-from control import Dummy
+from control import Dummy, Control
 from hud import HUD
 from pyglet.math import Vec2
 from space import  space
 from shop import Shop
+from star_math import sigmoid
 
 class StarWindow(Window):
     """
     Main application class.
     """
-
     def __init__(self, ship=None, **kwargs):
         # Call the parent class to set up the window
         width = kwargs.get('width', None)
@@ -35,17 +35,18 @@ class StarWindow(Window):
         self.show_view(self.views['hud'])
         self.paused = False 
 
+        self.focus = None
         self.camera = Camera2D(
             projection=types.LBWH(-width//2, -height//2, width, height),
             position=(0, 0),
-            zoom=1.0,
+            zoom=width/1000
         )
         self.star_camera = Camera2D(
             projection=types.LBWH(-width//2, -height//2, width, height),
             position = (0,0),
-            zoom=1.0,
+            zoom=width/5000
         )
-        self.star_perspective = 0.2
+        # self.star_perspective = 0.2
 
         self.camera.use()        
         self.controller = Dummy()
@@ -58,6 +59,10 @@ class StarWindow(Window):
         self.controller.vertical(dy)
         self.controller.horizontal(dx)
 
+    def on_mouse_scroll(self, x, y, dx, dy):
+        self.controller.scroll_horizontal(dx)
+        self.controller.scroll_vertical(dy)
+
     def on_mouse_press(self, x, y, button, modifiers):
         self.controller.button_down(button, modifiers)
 
@@ -68,10 +73,28 @@ class StarWindow(Window):
         self.controller.button_down(symbol, modifiers)
 
     def on_key_release(self, symbol, modifiers):
-        if symbol==ord(' ' ):
+        self.controller.button_up(symbol, modifiers)
+
+    def trigger(self, fn):
+        pass
+
+    def joy(self, fn, force, delta):
+        if fn==Control.FUNCTION_SCROLL_VERTICAL:
+            self.current_camera.zoom *= 1.0 + sigmoid(force, 10)
+            return True 
+        else:
+            return False
+
+    def release(self, fn):
+        if fn == Control.FUNCTION_SHOP: 
             self.show_view(self.views['shop'])
             self.paused = True
-        self.controller.button_up(symbol, modifiers)
+            return True 
+        elif fn == Control.FUNCTION_MENU:
+            self.close()    # for now just quit
+            return True 
+        else:
+            return True
 
     def on_update(self, delta):
         if not self.paused:
@@ -80,9 +103,9 @@ class StarWindow(Window):
 
     def on_draw_before_ui(self):
         """Render the screen."""
-        if focus := self.controller.ship:
-            self.camera.position = Vec2(focus.center_x, focus.center_y)
-        self.star_camera.position = self.camera.position * self.star_perspective      
+        if self.focus:
+            self.camera.position = Vec2(self.focus.center_x, self.focus.center_y)
+        self.star_camera.position = self.camera.position      
 
         space.draw()
 

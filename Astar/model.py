@@ -4,10 +4,11 @@ import math
 from pyglet.math import Vec2
 
 class Thruster:
-    FUNCTION_FWD = 4
-    FUNCTION_BACK =5
-    FUNCTION_LEFT = 6 
-    FUNCTION_RIGHT = 7
+    FUNCTION_FWD = 10
+    FUNCTION_BACK =11
+    FUNCTION_LEFT = 12 
+    FUNCTION_RIGHT = 13
+
     
     def __init__(self, acceleration, agility=0.5):
         self.acceleration = acceleration
@@ -16,8 +17,8 @@ class Thruster:
         self.sound = load_sound(':sounds:engine.wav')
 
 class Model:
-    FUNCTION_DESTRUCT = 8
-    FUNCTION_CHEAT = 9
+    FUNCTION_DESTRUCT = 14
+    FUNCTION_CHEAT = 15
 
     texture = None 
     

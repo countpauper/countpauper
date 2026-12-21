@@ -15,10 +15,10 @@ class Stars:
     def draw(self):
         old_camera = get_window().current_camera
         get_window().star_camera.use()
-        draw_points(self.dark, color.GRAY, size = 1.0)
-        draw_points(self.dim, color.LIGHT_GRAY, size = 1.0)
-        draw_points(self.normal, color.WHITE, size = 1.0)
-        draw_points(self.bright, color.WHITE, size = 2.0)
+        draw_points(self.dark, color.GRAY, size = 3.5)
+        draw_points(self.dim, color.LIGHT_GRAY, size = 5.0)
+        draw_points(self.normal, color.WHITE, size = 8.0)
+        draw_points(self.bright, color.WHITE, size = 10.0)
         old_camera.use()        
 
     def update(self, delta):
