@@ -119,13 +119,32 @@ This is already similar to asteroid, more depth.
 ## Ships 
 With the money the player can buy: different ships. The basic ship is slow, medium agility, low armor, low weapon, no cost. (1+2+1+1=5)
 The ships probably come best in archetypes: 
-- Racer: high speed, high agility, low armor, low weapon, medium cost       (3+3+1+1-2 =5)
-- Fighter: medium speed, medium agility, medium armor, low weapon, medium cost  (2+2+2+1-2 =5)
-- Miner: low speed, low agility, Very high armor, low weapon, medium cost (1+1+4+1-2 =5)
-- Pirate: medium speed, medium agility, low armor, medium weapon, medium cost (2+2+1+2-2 =5)
-- Cruiser: low speed, low agility, high armor, high weapon, high cost (1+1+3+3-3 = 5)
-- Bomber: medium speed, low agility, low armor, high weapon, medium cost (2+1+1+3-2 = 5)
+Name          | Speed    | Agility  |  Armor   | Firepower |  Cost         | Balance 
+--------------|----------|----------|----------|-----------|---------------|-----
+Bomber        | Medium   | Low      | Low      | Very high | Medium        | 2+1+1+4-2 = 6
+Fighter       | Medium   | High     | Low      | Medium    | Medium        | 2+3+1+2-2 = 6
+Corvette      | Medium   | Low      | High     | High      | High          | 2+1+3+3-3 = 6
+Pirate        | High     | Medium   | Low      | High      | High          | 3+2+1+3-3 = 6
+Miner         | Low      | Low      | High     | Medium    | Low           | 1+1+4+1-1 = 6
+Scout         | High     | High     | Low      | Low       | Medium        | 3+3+1+1-2 = 6
+Basic         | Low      | Medium   | Low      | Low       | None          | 1+2+2+1-0=  6
+Frigate       | Low      | Low      | Very high | Very high | Very High     | 1+1+4+4-4=  6
 
+## Stats 
+Level            |   Low     |  Medium  |   High    | Very High 
+-----------------|-----------|----------|-----------|--------
+Speed  (m/s^2)   |  50       |  100     |   150     |    200  
+Agility (deg/s)  | 270       |  360     |   540?    |    (unused)
+& Maneuverability (%strafe)|   25%     |  50%     |   100%    |  
+Armor (hp)       | 4000 brittle | 6000     |  8000     | 10000 + less brittle     
+Cost             | 20000     | 30000   | 50000     | 100000       
+Firepower   | 1   | 2 (Prim + Sec)     | 3 (Double + Sec) | 4 Double + Sec + Tertiary 
+            |           | or 2xprim    | or Prim+sec+Tertiary | Or Primary + 2x Sec + Tertiary
+ 
+Small variations between ships with the same general stat category can occur favoring further specializaton.
+For example scout is slighly faster than the pirate  
+
+ 
 ## Ship statistics 
 - Speed: mostly maximum speed in meters per second. There is only one maximum speed in space, but there's a drop off. Perhaps this is just 1/mass 
 - agility: strength of thrusters (N) determines acceleration/turning speed 
@@ -237,13 +256,14 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Sounds (Shoot, hit, explosion, asteroid destroyed, asteroid collision, engine sound)
 - [x] Collision sound
 - [x] Sound volume & pan relative to camera 
-- [x] ~~Engine sound pitch with speed~~
+- [x] ~ ~Engine sound pitch with speed~~
 - [x] Weapon charge delay (eg railgun, lasers, missiles) 
 - [x] Speed o meter in HUD 
 - [ ] Projectile sounds (besides launch sounds)
 - [ ] Launch sounds start at 0, before the delay
-- [ ] Load weapons and models from yaml/json
 - [ ] Buy ship upgrade 
+- [ ] Load weapons and models from yaml/json
+- [ ] Weapon purchase options matches slots (0=single, 1 = double, 2=secondary, 3=tertiary, 4=module)
 - [x] Global camera scale based on resolution 
 - [x] Scoll wheel scale 
 - [ ] Zoom limits and aseroid spawn distance tweak

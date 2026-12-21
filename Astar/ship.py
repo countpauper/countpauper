@@ -17,27 +17,34 @@ class Ship(Body):
         self.model = model
         super(Ship,self).__init__(texture=self.model.texture, 
                                   position=Vec2(0,0), angle=0)
-        self.scale = model.length / self.texture.height
-        self.radius = model.length * 0.5 
-        self.hitpoints = model.armor
+        self.set_model(model)
+        
         self.weapon_functions = { 
             Weapon.FUNCTION_FIRE1: [0,1],
             Weapon.FUNCTION_FIRE2: [2],
             Weapon.FUNCTION_FIRE3: [3]
         }
+
+        self.credits = 0
+        self.engine_player=Fader()
+        self.collision_sound = load_sound(":sounds:bump.wav")
+
+    def set_model(self, model):
+        self.model = model
+        self.texture = self.model.texture
+        self.scale = self.model.length / self.texture.height
+        self.radius = self.model.length * 0.5 
+        self.hitpoints = self.model.armor
+
         self.weapons = [
             Weapon(model.weapon),
             None, 
             None,
             None]
-
+    
         self.thrusters = {
             thruster: False for thruster in self.model.thrusters
         }
-        self.credits = 0
-        self.engine_player=Fader()
-        self.collision_sound = load_sound(":sounds:bump.wav")
-
     def owner(self):
         return self
 

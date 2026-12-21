@@ -1,5 +1,6 @@
 from loot import *
 from weapon import Design
+from model import Model 
 from arcade import gui
 
 class StatusBar(gui.UIBoxLayout):
@@ -49,7 +50,10 @@ wares = dict(
     ## todo: double primary for heavily armed ships (in stead off, hide incompatible slots of model) 
     ## if 2nd mount is None: single, else double 
     ## TODO turret slot
-    ship=[],
+    ship=[
+        Model("scout", acceleration=150, maneuverability=1.0, rotation=540, armor=4000, toughness=6, 
+              mounts=[(20,0), None, None, None], price=30000)
+    ],
     supplies=[
         Repair(5000),
         Restock(35),

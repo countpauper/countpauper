@@ -12,7 +12,6 @@ class Thruster:
     
     def __init__(self, acceleration, agility=0.5):
         self.acceleration = acceleration
-        self.agility = agility
         self.mass = acceleration.length() * 100
         self.sound = load_sound(':sounds:engine.wav')
 
@@ -20,33 +19,46 @@ class Model:
     FUNCTION_DESTRUCT = 14
     FUNCTION_CHEAT = 15
 
-    texture = None 
+    textures = dict()
     
     @classmethod 
     def load_resources(cls):
-        cls.texture = load_texture(":textures:ships/basic.png")
+        for name in ['basic', 'scout']:
+            cls.textures[name] = load_texture(f":textures:ships/{name}.png")
 
-    def __init__(self):
-        self.name = "basic"
-        self.texture = Model.texture 
-        self.rotation_agility = 0.5                 # power curve exponent. TODO from mass/engine size
-        self.rotation_speed = 360.0
+    def __init__(self, name: str, **kwargs):
+        self.name = name
+        self.texture = Model.textures.get(name) or None 
+        self.agility = kwargs.get("agility", 0.5)  #  power curve exponent. TODO from mass/engine size
+        self.rotation_speed = kwargs.get("rotation", 360.0) # degrees per second 
 
         self.weapon = Design("railgun", slot=0, ammo="dart", rate=2.0, charge=0.5, speed=1000, mass=150, heat=100)
-
+        acceleration = kwargs.get("acceleration", 50)
+        maneuverability = kwargs.get("maneuverability", 0.5)
         self.thrusters={
-            Thruster.FUNCTION_FWD:Thruster(Vec2(100, 0), 0.5),
-            Thruster.FUNCTION_BACK:Thruster(Vec2(-200, 0), 0.5),
-            Thruster.FUNCTION_RIGHT:Thruster(Vec2(0, -50), 0.45),
-            Thruster.FUNCTION_LEFT:Thruster(Vec2(0, 50), 0.45)
+            Thruster.FUNCTION_FWD:Thruster(Vec2(acceleration, 0), 0.5),
+            Thruster.FUNCTION_BACK:Thruster(Vec2(-1 * (1 + maneuverability) * acceleration, 0), 0.5),
+            Thruster.FUNCTION_RIGHT:Thruster(Vec2(0, -1.0 * maneuverability * acceleration), 0.45),
+            Thruster.FUNCTION_LEFT:Thruster(Vec2(0, 1.0 * maneuverability * acceleration), 0.45)
         } 
-        self.mount=[Vec2(18,0), None, Vec2(12,12), None]
+        # todo from kwargs.slot
+        self.mount=[Vec2(*v) if v else None for v in kwargs.get("mounts", [None] * 5)]
 
         self.friction = 0.1                 # temporary until auto pilot brakes to hover 
-        self.length = 32    # meter 
-        self.armor = 10000 
+        self.length = kwargs.get("size", self.texture.height - 4)    # meter 
+        self.armor = kwargs.get("armor", 5000) 
         self.elasticity = 0.5 
-        self.brittleness = 2                # roughly linear with Charpy impact energy (J)
+        self.brittleness = 10 - kwargs.get("toughness", 2)   # roughly linear with Charpy impact energy (J)
+        self._price = kwargs.get("price", 0)
+        self.description = kwargs.get("description", "TODO")
+
+    def price(self):
+        return self._price 
+
+    def award(self, player, amt):
+        if amt>0:   
+            player.set_model(self)
+     
 
     def mass(self): 
         # 1m thick hardned steel sphere + engines 
@@ -55,11 +67,11 @@ class Model:
  
     def rotation(self, rate):
         REFERENCE_RATE = 2000   # approximate maximum mouse per impulse move in pixels/sec 
-        rotation_scalar = self.rotation_speed /  math.pow(REFERENCE_RATE, self.rotation_agility)
+        rotation_scalar = self.rotation_speed /  math.pow(REFERENCE_RATE, self.agility)
         if rate > 0:
-            return rotation_scalar * math.pow(rate, self.rotation_agility)
+            return rotation_scalar * math.pow(rate, self.agility)
         else:
-            return -rotation_scalar * math.pow(-rate, self.rotation_agility)
+            return -rotation_scalar * math.pow(-rate, self.agility)
 
     def thrust(self, rate):
         REFERENCE_RATE = 2000   # approximate maximum mouse per impulse move in pixels/sec 

@@ -44,7 +44,8 @@ def parse_arguments():
 def main():
     args = parse_arguments()
 
-    player = Ship(Model())
+    player = Ship(Model(name="basic", acceleration=50, maneuverability=0.25, rotation=270, armor=3500, toughness=6, 
+                        mounts=[(18,0), None, None, None]))
     window = StarWindow(width=args.width, height=args.height or args.width, title="A*", ship=player)
     space.add(player)
     space.add(Stars(10000, 100000.0))
