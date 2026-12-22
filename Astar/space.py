@@ -8,7 +8,7 @@ from pyglet.math import Vec2
 
 
 class Space:
-    asteroid_mass = 300000000000
+    asteroid_mass = 500000000000
 
     def __init__(self):
         self.sprites=SpriteList(use_spatial_hash=False)
@@ -43,10 +43,10 @@ class Space:
 
     belt=((0.8,rock),(0.1,mineral),(0.1,metal))
 
-    def spawn_asteroids(self,  exclusion_range, center=Vec2(0,0)):
+    def spawn_asteroids(self, spawn_range=range(Asteroid.max_radius + 50, Asteroid.spawn_radius[1]), center=Vec2(0,0)):
         add_mass = Space.asteroid_mass - self.mass()
         while add_mass > 0:
-            distance = random.choice(range(exclusion_range, Asteroid.spawn_radius))
+            distance = random.choice(spawn_range)
             pos = center + random_vector(distance)
             asteroid = Asteroid(pos, ParamPopulation(*Space.belt), velocity=ParamGauss(25, 10))
             collision = first_collision(asteroid, self.sprites, 1.0)
@@ -79,7 +79,7 @@ class Space:
         for sprite in list(self.overlay):
             sprite.update(delta)
 
-        self.spawn_asteroids(get_window().width+200, get_window().current_camera.position)
+        self.spawn_asteroids(range(*Asteroid.spawn_radius), get_window().current_camera.position)
 
         sprite_copy = list(self.sprites)
         while sprite_copy:

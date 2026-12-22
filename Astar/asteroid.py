@@ -9,8 +9,8 @@ import math
 from star_math import first_collision,  random_vector
 
 class Asteroid(Body):
-    spawn_radius = 3000
-
+    spawn_radius = (3000, 5000)
+    max_radius = 256
     def __init__(self, pos, composition, velocity, radius=None, color=None):
         self.composition = composition() 
         super(Asteroid, self).__init__(texture=self.composition.texture(), 
@@ -22,6 +22,7 @@ class Asteroid(Body):
         self.velocity = random_vector(velocity())
 
     def set_radius(self, radius):
+        radius = min(radius, Asteroid.max_radius)
         margins = 4+4 # pixels where texture may exceed collision circle 
         scale = (radius*2) / (self.texture.width - margins)
         self.scale = scale
@@ -49,7 +50,7 @@ class Asteroid(Body):
         return False
 
     def update(self, delta):
-        self.despawn_distant( Asteroid.spawn_radius )
+        self.despawn_distant( Asteroid.spawn_radius[1])
 
     def hurt(self,*damage):
         self.hitpoints -= sum(damage)

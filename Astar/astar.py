@@ -58,7 +58,7 @@ def main():
 
     space.add(player)
     space.add(Stars(10000, 100000.0))
-    space.spawn_asteroids(300)
+    space.spawn_asteroids()
     control = Control()    
     window.control(control)
     window.focus = player

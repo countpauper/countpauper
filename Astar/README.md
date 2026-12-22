@@ -256,19 +256,21 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Sounds (Shoot, hit, explosion, asteroid destroyed, asteroid collision, engine sound)
 - [x] Collision sound
 - [x] Sound volume & pan relative to camera 
-- [x] ~ ~Engine sound pitch with speed~~
+- [x] ~~Engine sound pitch with speed~~
 - [x] Weapon charge delay (eg railgun, lasers, missiles) 
 - [x] Speed o meter in HUD 
 - [ ] Projectile sounds (besides launch sounds)
 - [ ] Launch sounds start at 0, before the delay
 - [x] Buy ship upgrade 
 - [x] Load weapons and models from yaml/json
-- [ ] Weapon purchase options matches slots (0=single, 1 = double, 2=secondary, 3=tertiary, 4=module)
+- [x] Weapon purchase options matches available model slots (0=single, [0,1] = double, 2=secondary, 3=tertiary, 4=module)
 - [x] Global camera scale based on resolution 
 - [x] Scoll wheel scale 
-- [ ] Zoom limits and aseroid spawn distance tweak
-- [ ] Respawn
+- [x] Zoom limits and asteroid spawn distance tweak
+- [ ] Respawn after death
 - [ ] Lives counter OR alternatively ship permanent damage reducing resell value 
+- [ ] Sell ship/weapon explicitly
+- [ ] Trade in weapon/ship
 - [ ] Buy lives / insurance / clone 
 - [ ] All ships in shop
 - [ ] Show primary & secondary weapon with an icon in GUI (HUD and Shop)
@@ -278,6 +280,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Loot: ammo
 - [ ] Fix Mine placement behind (some sort of weapon offset or arm time ) 
 - [ ] Lasers (from ship to hit). special projectile rendering, different collision
+- [ ] Laser fall off range (and end at 5x range) 
 - [ ] Balance weapons price VS DPS x hit chance (speed, range, charge, agility, ammo)
 - [ ] Show health on damaged asteroids
 - [ ] Loot: bufs 
