@@ -31,8 +31,8 @@ def parse_arguments():
         parser.print_help()
         exit(0)
     return args
-
-def load_resources(resource_path="assets"):
+    
+def load_resources(resource_path="resources"):
     arcade_resources.add_resource_handle("textures", Path(f"{resource_path}/textures").resolve())
     arcade_resources.add_resource_handle("sounds", Path(f"{resource_path}/sounds").resolve())
     arcade_resources.add_resource_handle("data", Path(f"{resource_path}/data").resolve())
