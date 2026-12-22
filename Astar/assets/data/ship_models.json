@@ -1,0 +1,22 @@
+[
+    {
+        "name":"basic",
+        "acceleration":50,
+        "maneuverability":0.25,
+        "rotation":270,
+        "armor":3600,
+        "toughness":7,
+        "mounts":[[18,0], null, null, null],
+        "price":0
+    },
+    {
+        "name":"scout",
+        "acceleration":150,
+        "maneuverability":1.0,
+        "rotation":540,
+        "armor":4000,
+        "toughness":6,
+        "mounts":[[20,0], null, null, null],
+        "price":30000
+    }
+]

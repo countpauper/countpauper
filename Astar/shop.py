@@ -1,6 +1,4 @@
-from loot import *
-from weapon import Design
-from model import Model 
+
 from arcade import gui
 
 class StatusBar(gui.UIBoxLayout):
@@ -17,10 +15,10 @@ class StatusBar(gui.UIBoxLayout):
 class Menu(gui.UIBoxLayout):
     def __init__(self, shop):
         super().__init__(vertical=False, space_between=6)
-        for idx, section in enumerate(("Primary", "Secondary", "Ships", "Supplies")):
-            button = gui.UIFlatButton(text=section, width=104, height=48)
+        for section in shop.sections:
+            button = gui.UIFlatButton(text=section.title(), width=104, height=48)
             button.event("on_click")(
-                lambda event, selected=idx: shop._select_section(selected)
+                lambda event, _section=section: shop._select_section(_section)
             )
             self.add(child=button)
 
@@ -33,33 +31,6 @@ class Menu(gui.UIBoxLayout):
         exit_button.event("on_click")(shop._exit_to_game)
         self.add(child=exit_button)
 
-
-wares = dict(
-    primary=[
-        Design("railgun",   slot=0, ammo="dart",   rate=1.5, speed=1000, mass=150, heat=100, price=10000),
-        Design("gatling",   slot=0, ammo="bullet", rate=5.0, speed=500, mass=20, price=12000),
-        Design("cannon",    slot=0, ammo="bullet", rate=2.0, speed=500, mass=50, heat=500, explosion=10, price=15000),
-        Design("laser",     slot=0, ammo="beam",  rate=1.0, heat=1000, price=25000)
-    ],
-    secondary=[
-        Design("rocket launcher", slot=2, ammo="rocket",  rate=1.0, speed=200, life=2.5,  mass= 50,  heat=1000,  explosion=20, price=15000),
-        Design("mine bay",        slot=2, ammo="mine",    rate=2.0, speed=0,   life=10.0, mass=200,  heat=5000,  agility=1.0, explosion=50, price=20000),
-        Design("missile rack",    slot=2, ammo="missile", rate=0.5, charge=0.5, speed=300, life=5.0,  mass=100,  heat=2000,  agility=3.0, explosion=25, price=30000),
-        Design("torpedo tube",    slot=2, ammo="torpedo", rate=0.3, charge=0.5, speed=100, life=3.5,  mass=300,  heat=10000, agility=2.0, explosion=100, price=28000)
-    ],
-    ## todo: double primary for heavily armed ships (in stead off, hide incompatible slots of model) 
-    ## if 2nd mount is None: single, else double 
-    ## TODO turret slot
-    ship=[
-        Model("scout", acceleration=150, maneuverability=1.0, rotation=540, armor=4000, toughness=6, 
-              mounts=[(20,0), None, None, None], price=30000)
-    ],
-    supplies=[
-        Repair(5000),
-        Restock(35),
-        Life()
-    ],
-)
 
 class Section(gui.UIBoxLayout):
     def __init__(self, title, wares, ship):
@@ -112,6 +83,9 @@ class Section(gui.UIBoxLayout):
 
         self.add(child=grid)
 
+    def title(self):
+        return self.heading.text
+     
     def _update_buy_btn(self, button, item, ship):
         button.disabled = item.price() > ship.credits
 
@@ -120,7 +94,7 @@ class Section(gui.UIBoxLayout):
         item.award(ship, 1)
 
 class Shop(gui.UIView):
-    def __init__(self, ship):
+    def __init__(self, ship, wares):
         super().__init__()
         self.anchor = self.ui.add(gui.UIAnchorLayout())
         columns = [(1.0, None)]
@@ -160,7 +134,7 @@ class Shop(gui.UIView):
         )
 
         self.sections = [
-            Section(name, items, ship) for name, items in wares.items()
+            Section(name, items, ship) for name, items in wares.items() if items
         ]
 
         self.sections[0].visible = True
@@ -181,7 +155,7 @@ class Shop(gui.UIView):
     def _select_section(self, selected):
         for section in self.sections:
             section.visible = False 
-        self.sections[selected].visible = True
+        selected.visible = True
 
     def _exit_to_game(self, event):
         self.window.show_view(self.window.views["hud"])

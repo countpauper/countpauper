@@ -261,17 +261,17 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Speed o meter in HUD 
 - [ ] Projectile sounds (besides launch sounds)
 - [ ] Launch sounds start at 0, before the delay
-- [ ] Buy ship upgrade 
-- [ ] Load weapons and models from yaml/json
+- [x] Buy ship upgrade 
+- [x] Load weapons and models from yaml/json
 - [ ] Weapon purchase options matches slots (0=single, 1 = double, 2=secondary, 3=tertiary, 4=module)
 - [x] Global camera scale based on resolution 
 - [x] Scoll wheel scale 
 - [ ] Zoom limits and aseroid spawn distance tweak
 - [ ] Respawn
-- [ ] Lives counter 
+- [ ] Lives counter OR alternatively ship permanent damage reducing resell value 
 - [ ] Buy lives / insurance / clone 
 - [ ] All ships in shop
-- [ ] Show primary & secondary weapon with an icon in GUI 
+- [ ] Show primary & secondary weapon with an icon in GUI (HUD and Shop)
 - [ ] Ammo count for secondary weapons
 - [ ] Show ammo in HUD under ammo 
 - [ ] Remaining ammo included in destroyed ship explosion 

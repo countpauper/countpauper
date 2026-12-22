@@ -28,8 +28,7 @@ class StarWindow(Window):
         
         set_background_color(kwargs.get('bg', csscolor.BLACK))
         self.views = dict(
-            hud=HUD(ship),
-            shop=Shop(ship)
+            hud=HUD(ship)
             # TODO menu 
         )        
         self.show_view(self.views['hud'])
@@ -54,6 +53,9 @@ class StarWindow(Window):
     def control(self, controller):
         self.controller = controller
 
+    def add_shop(self, ship, wares):
+        self.views['shop'] = Shop(ship, wares)
+    
     def on_mouse_motion(self, x, y, dx, dy):
         """ Handle Mouse Motion """
         self.controller.vertical(dy)
