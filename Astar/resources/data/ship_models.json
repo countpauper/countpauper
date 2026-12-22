@@ -6,7 +6,8 @@
         "rotation":270,
         "armor":3600,
         "toughness":7,
-        "mounts":[[18,0], null, null, null],
+        "mounts":[null, [18,0], null, null],
+        "description":"Free ship with still\npassable agility and defense.",
         "price":0
     },
     {
@@ -16,7 +17,8 @@
         "rotation":540,
         "armor":4000,
         "toughness":6,
-        "mounts":[[20,0], null, null, null],
+        "mounts":[null, [20,0], null, null],
+        "description":"Fastest ship, sacrificing offense\nand defense for speed and agility",
         "price":30000
     }
 ]

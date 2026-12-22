@@ -1,57 +1,63 @@
 [
     {
         "name":"railgun",
-        "slot":1, 
+        "slots":[1], 
         "ammo":"dart",   
         "rate":1.5, 
         "speed":1000, 
         "mass":150, 
         "heat":100,
+        "description":"High velocity projectile launcher.\nRange 1500m Firing rate 40 rpm",
         "price":8000
     },
     {
         "name":"gatling",
-        "slot":1,
+        "slots":[1],
         "ammo":"bullet",
         "rate":5.0,
         "speed":500,
         "mass":20,
+        "description":"High rate of fire gun\nRange 500m Firing rate 300 rpm",
         "price":12000
     },
     {
         "name":"cannon",
-        "slot":1,
+        "slots":[1],
         "ammo":"bullet",
         "rate":2.0,
         "speed":500,
         "mass":50,
         "heat":500,
         "explosion":10,
+        "description":"Explosive projectile launcher\nRange 500m, Firing rate 120 rpm",
         "price":15000
     },
     {
         "name":"laser",
-        "slot":1,
+        "slots":[1],
         "ammo":"beam",
+        "falloff":100,
         "rate":1.0,
         "heat":1000,
+        "description":"Photon beam weapon\nFall off rage 100m",
         "price":25000
     },
     {
         "name":"rocket launcher",
-        "slot":2,
+        "slots":[2],
         "ammo":"rocket",
-        "rate":1.0,
+        "rate":0.833,
         "speed":200,
         "life":2.5,
         "mass":50,
         "heat":1000,
         "explosion":20,
+        "description":"Unguided missile launcher\nRange 500m, 50 rpm\nExplosion radius 20m",
         "price":15000
     },
     {
         "name":"mine bay",
-        "slot":2,
+        "slots":[2],
         "ammo":"mine",
         "rate":2.0,
         "speed":0,
@@ -60,11 +66,12 @@
         "heat":5000,
         "agility":1.0,
         "explosion":50,
+        "description":"Proximity explosive launcher\nDetonates after 10 seconds.\nExplosion radius 50m",
         "price":20000
     },
     {
         "name":"missile rack",
-        "slot":2,
+        "slots":[2],
         "ammo":"missile",
         "rate":0.5,
         "charge":0.5,
@@ -74,11 +81,12 @@
         "heat":2000,
         "agility":3.0,
         "explosion":25,
+        "description":"Guided missile launcher\nSpeed 300m/s\nExplosion radius 25m",
         "price":30000
     },
     {
         "name":"torpedo tube",
-        "slot":2,
+        "slots":[2],
         "ammo":"torpedo",
         "rate":0.3,
         "charge":0.5,
@@ -88,6 +96,7 @@
         "heat":10000,
         "agility":2.0,
         "explosion":100,
+        "description":"Heavy guided missile launcher\nSpeed 100 m/s, explosion radius 100m",
         "price":28000
     }
 ]
