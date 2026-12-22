@@ -70,10 +70,11 @@ class Section(gui.UIBoxLayout):
             )
 
             buy_btn = gui.UIFlatButton(
-                text=f"₵{item.price()}",
+                text=f"₵",
                 font_size=16,
                 style=gui.UIFlatButton.STYLE_BLUE,
             )
+            self._update_buy_btn(buy_btn, item, ship)
             buy_btn.event("on_update")(lambda event, button=buy_btn, item=item, ship=ship: self._update_buy_btn(button, item, ship))
             buy_btn.event("on_click")(lambda event, item=item, ship=ship: self._buy(item, ship))
             grid.add(graphic, column=0, row=row)
@@ -87,7 +88,20 @@ class Section(gui.UIBoxLayout):
         return self.heading.text
      
     def _update_buy_btn(self, button, item, ship):
-        button.disabled = item.price() > ship.credits
+        if sale:=ship.has(item):
+            sell_price = sum(obj.sell_price() for obj in sale)
+            if sell_price>0:
+                button.text=f"Sell ₵{sell_price}"
+                button.enabled = True
+            else:
+                button.text=f"Full"
+                button.disabled = True
+        elif ship.compatible(item):
+            button.text=f"₵{item.price()}"
+            button.disabled = item.price() > ship.credits
+        else:
+            button.text="Incompatible"
+            button.disabled = True
 
     def _buy(self, item, ship):
         ship.credits -= item.price()

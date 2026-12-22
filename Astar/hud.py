@@ -32,4 +32,4 @@ class HUD(gui.UIView):
 
         self.credits.text = f"₵{self.ship.credits:07d}"
         self.speedometer.text = f"{int(self.ship.velocity.length()):05d} m/s"
-        self.health_bar.set_fraction(self.ship.hitpoints / self.ship.model.armor)
+        self.health_bar.set_fraction(self.ship.health_fraction())

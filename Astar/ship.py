@@ -36,12 +36,8 @@ class Ship(Body):
         self.radius = self.model.length * 0.5 
         self.hitpoints = self.model.armor
 
-        self.weapons = [
-            Weapon(model.weapon),
-            None, 
-            None,
-            None]
-    
+        self.weapons = [None] * 5
+        model.weapon.award(self, 1)
         self.thrusters = {
             thruster: False for thruster in self.model.thrusters
         }
@@ -142,7 +138,34 @@ class Ship(Body):
     def pay(self, earned):
         self.credits += earned 
         return earned 
+
+    def sell_price(self):
+        return self.model.price() * 0.5   
     
+    def has(self, item):
+        if isinstance(item, Model):
+            if item==self.model:
+                return [self] 
+        elif isinstance(item, Design):
+            if slots:=self.model.compatible_slots(item):
+                return [weapon for slot in slots if (weapon:=self.weapons[slot]) and weapon.design==item]
+        else:
+            return [item] if item.full(self) else []
+
+    def compatible(self, item):
+        if isinstance(item, Model):
+            return True 
+        elif isinstance(item, Design):
+            if slots:=self.model.compatible_slots(item):
+                return any(self.weapons[slot] is None for slot in slots)
+            else:
+                return False
+        else:
+            return True # Loot
+
+    def health_fraction(self):
+        return float(self.hitpoints) / float(self.model.armor)
+            
     def repair(self, hitpoints):
         repair = min(self.model.armor - self.hitpoints, hitpoints)
         self.hitpoints += repair

@@ -1,14 +1,17 @@
 import math 
 
-class Credits:
+class Gems:
     def __init__(self, credits_per_kg):
         self.credits_per_kg = credits_per_kg
         self.name = "₵"
         self.description = "Credits"
 
     def price(self):
-        return self.credits_per_kg * 1e9
-    
+        return self.credits_per_kg * 1e9 # TODO just ... have credits. and gems is different ? 
+
+    def sell_price(self):
+        return self.credits_per_kg * 1e9   
+
     def award(self, player, kg):
         # TODO change kg to a size category in line with repair and restock bumps
         credits = int(self.credits_per_kg * kg)
@@ -23,7 +26,13 @@ class Repair:
 
     def price(self):
         return self.hitpoints 
-      
+
+    def sell_price(self):
+        return 0   
+
+    def full(self, ship):
+        return ship.health_fraction() >= 1.0
+     
     def award(self, player, amt):
         repaired = player.repair(self.hitpoints * amt)
         return "❤" * int(math.ceil(repaired / 1000))
@@ -37,6 +46,12 @@ class Restock:
     def price(self):
         return self.ammo * 100 
 
+    def sell_price(self):
+        return 0   
+
+    def full(self, ship):
+        return False
+    
     def award(self, player, amt):
         # TODO increae ammo by ammo/amt
         return "Restock Ammo"
@@ -48,6 +63,12 @@ class Life:
 
     def price(self):
         return 25000
+
+    def sell_price(self):
+        return 0   
+
+    def full(self, ship):
+        return True 
 
     def award(self, player, amt):
         # TODO increaes players' clones

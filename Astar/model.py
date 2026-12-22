@@ -32,7 +32,7 @@ class Model:
         self.agility = kwargs.get("agility", 0.5)  #  power curve exponent. TODO from mass/engine size
         self.rotation_speed = kwargs.get("rotation", 360.0) # degrees per second 
 
-        self.weapon = Design("railgun", slot=0, ammo="dart", rate=2.0, charge=0.5, speed=1000, mass=150, heat=100)
+        self.weapon = kwargs.get("weapon", None)
         acceleration = kwargs.get("acceleration", 50)
         maneuverability = kwargs.get("maneuverability", 0.5)
         self.thrusters={
@@ -48,9 +48,9 @@ class Model:
         self.length = kwargs.get("size", self.texture.height - 4)    # meter 
         self.armor = kwargs.get("armor", 5000) 
         self.elasticity = 0.5 
-        self.brittleness = 10 - kwargs.get("toughness", 2)   # roughly linear with Charpy impact energy (J)
-        self._price = kwargs.get("price", 0)
-        self.description = kwargs.get("description", "TODO")
+        self.brittleness = 10 - kwargs.get('toughness', 2)   # roughly linear with Charpy impact energy (J)
+        self._price = kwargs.get('price', 0)
+        self.description = kwargs.get('description', "")
 
     def price(self):
         return self._price 
@@ -58,8 +58,11 @@ class Model:
     def award(self, player, amt):
         if amt>0:   
             player.set_model(self)
-     
+        return f"Boarded {self.name}"
 
+    def compatible_slots(self, design):
+        return [slot for slot in design.slots if self.mount[slot] is not None]
+    
     def mass(self): 
         # 1m thick hardned steel sphere + engines 
         # TODO armor amount as weight? 

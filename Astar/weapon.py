@@ -5,34 +5,40 @@ from arcade import load_sound
 from fader import Fader
 
 class Design:
-    def __init__(self, name=None, slot=0, ammo=None, **kwargs):
+    def __init__(self, name=None, slots=[0], ammo=None, **kwargs):
         self.name = name
-        self.slot = slot 
+        self.slots = slots 
         self.ammo = Ammunition(name=ammo, **kwargs)
         self._price = kwargs.get("price", 0)     # TODO pass, also heat for laser 
         self.rate = kwargs.get('rate', 1.0)        # Hz
         self.charge = kwargs.get('charge', 0.0)
-        self.description = "Description TODO"
+        self.description = kwargs.get('description', '')
         self.sound = load_sound(f':sounds:{name}.wav') if name is not None else None
         
     def price(self):
         return self._price
 
     def award(self, player, amt):
-        player.weapons[self.slot] = Weapon(self)
-        return self.name
+        for slot in player.model.compatible_slots(self):    
+            player.weapons[slot] = Weapon(self, slot=slot)
+        return f"Mounted {self.name}"
+
 
 class Weapon:
     FUNCTION_FIRE1 = 16
     FUNCTION_FIRE2 = 17
     FUNCTION_FIRE3 = 18
 
-    def __init__(self, design):
+    def __init__(self, design, slot=0):
+        self.slot = slot
         self.design = design
         self.cooldown = self.design.charge       # sec
         self.triggered = False
         self.player = None
 
+    def sell_price(self):
+        return self.design.price() * 0.5
+    
     def trigger(self):
         self.triggered = True 
 
@@ -48,7 +54,7 @@ class Weapon:
                 # Create a projectile 
                 pos = ship.position
                 self.player = Fader(self.design.sound, position=pos)  
-                if offset:= ship.model.mount[self.design.slot]:
+                if offset:= ship.model.mount[self.slot]:
                     pos += rotate(offset, 90 - ship.angle)
                     return Projectile(self.design.ammo, pos, ship.angle, ship.velocity, ship)
                 return self.design.ammo
