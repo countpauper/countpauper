@@ -268,6 +268,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Scoll wheel scale 
 - [x] Zoom limits and asteroid spawn distance tweak
 - [ ] Respawn after death
+- [ ] Death view with respawn/exit, perhaps some stats, ship damage, but mostly a breather
 - [ ] Lives counter OR alternatively ship permanent damage reducing resell value 
 - [ ] Sell ship/weapon explicitly
 - [ ] Trade in weapon/ship

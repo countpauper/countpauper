@@ -2,15 +2,15 @@
 from arcade import gui
 
 class StatusBar(gui.UIBoxLayout):
-    def __init__(self, ship):
+    def __init__(self, player):
         super().__init__(vertical=False, space_between=12)
-        self.ship = ship
+        self.player = player
         self.credits = gui.UILabel(text="₵0000000", font_size=20, bold=True)
         self.add(child=self.credits)
         self.credits.event("on_update")(self.update)
 
     def update(self, dt):
-        self.credits.text = f"₵{self.ship.credits:07d}"
+        self.credits.text = f"₵{self.player.credits:07d}"
 
 class Menu(gui.UIBoxLayout):
     def __init__(self, shop):
@@ -33,7 +33,7 @@ class Menu(gui.UIBoxLayout):
 
 
 class Section(gui.UIBoxLayout):
-    def __init__(self, title, wares, ship):
+    def __init__(self, title, wares, player):
         super().__init__(vertical=True, align="center", space_between=16)
         self.visible = False
         self.heading = gui.UILabel(
@@ -74,9 +74,9 @@ class Section(gui.UIBoxLayout):
                 font_size=16,
                 style=gui.UIFlatButton.STYLE_BLUE,
             )
-            self._update_buy_btn(buy_btn, item, ship)
-            buy_btn.event("on_update")(lambda event, button=buy_btn, item=item, ship=ship: self._update_buy_btn(button, item, ship))
-            buy_btn.event("on_click")(lambda event, item=item, ship=ship: self._buy(item, ship))
+            self._update_buy_btn(buy_btn, item, player)
+            buy_btn.event("on_update")(lambda event, button=buy_btn, item=item, player=player: self._update_buy_btn(button, item, player))
+            buy_btn.event("on_click")(lambda event, item=item, player=player: self._buy(item, player))
             grid.add(graphic, column=0, row=row)
             grid.add(item_lbl, column=1, row=row)
             grid.add(desc_lbl, column=2, row=row)  
@@ -87,8 +87,8 @@ class Section(gui.UIBoxLayout):
     def title(self):
         return self.heading.text
      
-    def _update_buy_btn(self, button, item, ship):
-        if sale:=ship.has(item):
+    def _update_buy_btn(self, button, item, player):
+        if sale:=player.ship().has(item):
             sell_price = sum(obj.sell_price() for obj in sale)
             if sell_price>0:
                 button.text=f"Sell ₵{sell_price}"
@@ -96,19 +96,19 @@ class Section(gui.UIBoxLayout):
             else:
                 button.text=f"Full"
                 button.disabled = True
-        elif ship.compatible(item):
+        elif player.ship().compatible(item):
             button.text=f"₵{item.price()}"
-            button.disabled = item.price() > ship.credits
+            button.disabled = item.price() > player.credits
         else:
             button.text="Incompatible"
             button.disabled = True
 
-    def _buy(self, item, ship):
-        ship.credits -= item.price()
-        item.award(ship, 1)
+    def _buy(self, item, player):
+        player.credits -= item.price()
+        item.award(player.ship(), 1)
 
 class Shop(gui.UIView):
-    def __init__(self, ship, wares):
+    def __init__(self, player, wares):
         super().__init__()
         self.anchor = self.ui.add(gui.UIAnchorLayout())
         columns = [(1.0, None)]
@@ -140,7 +140,7 @@ class Shop(gui.UIView):
                 )
                 cells[(row_idx, col_idx)] = cell
 
-        self.status_bar = StatusBar(ship)
+        self.status_bar = StatusBar(player)
         cells[(0, 0)].add(
             self.status_bar,
             anchor_x="center",
@@ -148,7 +148,7 @@ class Shop(gui.UIView):
         )
 
         self.sections = [
-            Section(name, items, ship) for name, items in wares.items() if items
+            Section(name, items, player) for name, items in wares.items() if items
         ]
 
         self.sections[0].visible = True

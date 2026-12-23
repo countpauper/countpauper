@@ -30,6 +30,6 @@ class HUD(gui.UIView):
     def on_draw_before_ui(self):
         self.window.on_draw_before_ui()
 
-        self.credits.text = f"₵{self.ship.credits:07d}"
+        self.credits.text = f"₵{self.ship.pilot.credits:07d}"
         self.speedometer.text = f"{int(self.ship.velocity.length()):05d} m/s"
         self.health_bar.set_fraction(self.ship.health_fraction())

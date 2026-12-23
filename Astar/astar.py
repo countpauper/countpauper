@@ -51,19 +51,19 @@ def main():
 
     load_resources()
     wares = load_wares(":data:ship_models.json", ":data:weapon_designs.json")
-    player = Ship(wares['ships'][0])
+    player = Control()    
+    
+    ship = Ship(player, wares['ships'][0])
+    player.subscribe(ship)
 
-    window = StarWindow(width=args.width, height=args.height or args.width, title="A*", ship=player)
-    window.add_shop(player, wares)
-
-    space.add(player)
+    space.add(ship)
     space.add(Stars(10000, 100000.0))
     space.spawn_asteroids()
-    control = Control()    
-    window.control(control)
-    window.focus = player
-    control.subscribe(player)
-    control.subscribe(window)
+
+    window = StarWindow(width=args.width, height=args.height or args.width, title="A*", player=player)
+    window.add_shop(player, wares)
+
+    window.control(player)
 
     run() 
     return 0

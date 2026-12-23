@@ -11,7 +11,7 @@ class StarWindow(Window):
     """
     Main application class.
     """
-    def __init__(self, ship=None, **kwargs):
+    def __init__(self, player, **kwargs):
         # Call the parent class to set up the window
         width = kwargs.get('width', None)
         height = kwargs.get('height', width)
@@ -29,7 +29,7 @@ class StarWindow(Window):
         
         set_background_color(kwargs.get('bg', csscolor.BLACK))
         self.views = dict(
-            hud=HUD(ship)
+            hud=HUD(player.ship())
             # TODO menu 
         )        
         self.show_view(self.views['hud'])
@@ -52,6 +52,8 @@ class StarWindow(Window):
 
     def control(self, controller):
         self.controller = controller
+        self.focus = controller.ship()
+        self.controller.subscribe(self)
 
     def add_shop(self, ship, wares):
         self.views['shop'] = Shop(ship, wares)

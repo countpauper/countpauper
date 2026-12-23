@@ -13,8 +13,9 @@ import math
 
 class Ship(Body):
         
-    def __init__(self, model):
+    def __init__(self, pilot, model):
         self.model = model
+        self.pilot = pilot
         super(Ship,self).__init__(texture=self.model.texture, 
                                   position=Vec2(0,0), angle=0)
         self.set_model(model)
@@ -25,7 +26,6 @@ class Ship(Body):
             Weapon.FUNCTION_FIRE3: [3]
         }
 
-        self.credits = 0
         self.engine_player=Fader()
         self.collision_sound = load_sound(":sounds:bump.wav")
 
@@ -115,7 +115,7 @@ class Ship(Body):
             self.destroy(self.owner(), space)
             return True
         elif function == Model.FUNCTION_CHEAT:
-            self.credits += 10000
+            self.pilot.pay(10000)
             return True
         return False
         
@@ -135,10 +135,6 @@ class Ship(Body):
         else:
             return False    
 
-    def pay(self, earned):
-        self.credits += earned 
-        return earned 
-
     def sell_price(self):
         return self.model.price() * 0.5   
     
@@ -156,8 +152,8 @@ class Ship(Body):
         if isinstance(item, Model):
             return True 
         elif isinstance(item, Design):
-            if slots:=self.model.compatible_slots(item):
-                return any(self.weapons[slot] is None for slot in slots)
+            if self.model.compatible_slots(item):
+                return True
             else:
                 return False
         else:

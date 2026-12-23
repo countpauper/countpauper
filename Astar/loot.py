@@ -12,10 +12,10 @@ class Gems:
     def sell_price(self):
         return self.credits_per_kg * 1e9   
 
-    def award(self, player, kg):
+    def award(self, ship, kg):
         # TODO change kg to a size category in line with repair and restock bumps
         credits = int(self.credits_per_kg * kg)
-        earned = player.pay(credits)
+        earned = ship.pilot.pay(credits)
         return f"₵{earned}"  
 
 class Repair:

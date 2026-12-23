@@ -45,6 +45,7 @@ class Control(Dummy):
         self.listeners =[]
         self.dh = 0 
         self.dv = 0
+        self.credits = 0
         self.map={ MOUSE_BUTTON_LEFT:Weapon.FUNCTION_FIRE1, 
                    MOUSE_BUTTON_RIGHT:Weapon.FUNCTION_FIRE2,
                    MOUSE_BUTTON_MIDDLE:Weapon.FUNCTION_FIRE3,
@@ -63,6 +64,9 @@ class Control(Dummy):
     def unsubscribe(self, listener):
         self.listeners.remove(listener)
 
+    def ship(self):
+        return self.listeners[0] if self.listeners else None 
+    
     def horizontal(self, delta):
         self.dh += delta 
 
@@ -111,3 +115,7 @@ class Control(Dummy):
                 if l.joy(Control.FUNCTION_VERTICAL, self.dv, delta):
                     break
         self.dv = 0
+
+    def pay(self, earned):
+        self.credits += earned 
+        return earned 
