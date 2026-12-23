@@ -2,7 +2,6 @@ from arcade import Window, set_background_color, csscolor, Camera2D, types, gui
 from control import Dummy, Control
 from hud import HUD
 from pyglet.math import Vec2, clamp
-from space import space
 from shop import Shop
 from star_math import sigmoid
 from asteroid import Asteroid
@@ -11,10 +10,11 @@ class StarWindow(Window):
     """
     Main application class.
     """
-    def __init__(self, player, **kwargs):
+    def __init__(self, player, game, **kwargs):
         # Call the parent class to set up the window
         width = kwargs.get('width', None)
         height = kwargs.get('height', width)
+        self.game=game 
 
         if width is None or height is None:
             width = 1920
@@ -29,13 +29,11 @@ class StarWindow(Window):
         
         set_background_color(kwargs.get('bg', csscolor.BLACK))
         self.views = dict(
-            hud=HUD(player.ship())
+            hud=HUD(player)
             # TODO menu 
         )        
         self.show_view(self.views['hud'])
         self.paused = False 
-
-        self.focus = None
         self.camera = Camera2D(
             projection=types.LBWH(-width//2, -height//2, width, height),
             position=(0, 0)
@@ -52,7 +50,6 @@ class StarWindow(Window):
 
     def control(self, controller):
         self.controller = controller
-        self.focus = controller.ship()
         self.controller.subscribe(self)
 
     def add_shop(self, ship, wares):
@@ -109,13 +106,13 @@ class StarWindow(Window):
     def on_update(self, delta):
         if not self.paused:
             self.controller.update(delta)
-            space.update(delta)
+            self.game.update(delta)
 
     def on_draw_before_ui(self):
         """Render the screen."""
-        if self.focus:
-            self.camera.position = Vec2(self.focus.center_x, self.focus.center_y)
+        if focus := self.controller.ship():
+            self.camera.position = Vec2(focus.center_x, focus.center_y)
         self.star_camera.position = self.camera.position
 
-        space.draw()
+        self.game.draw()
 

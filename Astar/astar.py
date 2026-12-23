@@ -11,7 +11,7 @@ from explosion import Explosion
 from model import Model
 
 from window import StarWindow
-from space import space
+from space import Space
 from control import Control
 global window   # keep alive 
 from stars import Stars
@@ -55,12 +55,12 @@ def main():
     
     ship = Ship(player, wares['ships'][0])
     player.subscribe(ship)
-
+    space = Space()
     space.add(ship)
     space.add(Stars(10000, 100000.0))
     space.spawn_asteroids()
 
-    window = StarWindow(width=args.width, height=args.height or args.width, title="A*", player=player)
+    window = StarWindow(width=args.width, height=args.height or args.width, title="A*", game=space, player=player)
     window.add_shop(player, wares)
 
     window.control(player)

@@ -267,9 +267,9 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Global camera scale based on resolution 
 - [x] Scoll wheel scale 
 - [x] Zoom limits and asteroid spawn distance tweak
-- [ ] Respawn after death
+- [x] Respawn after death
 - [ ] Death view with respawn/exit, perhaps some stats, ship damage, but mostly a breather
-- [ ] Lives counter OR alternatively ship permanent damage reducing resell value 
+- [x] ~~Lives counter~~ OR ~~ship permanent damage reducing resell value~~ OR just pay for new ship (20%) 
 - [ ] Sell ship/weapon explicitly
 - [ ] Trade in weapon/ship
 - [ ] Buy lives / insurance / clone 

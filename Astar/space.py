@@ -4,13 +4,14 @@ from star_math import random_vector, first_collision
 from composition import rock, mineral, metal
 from parameter import ParamPopulation, ParamGauss
 import random
-from pyglet.math import Vec2
-
+from pyglet.math import Vec2    
 
 class Space:
     asteroid_mass = 500000000000
+    singleton = None 
 
     def __init__(self):
+        Space.singleton = self
         self.sprites=SpriteList(use_spatial_hash=False)
         self.overlay=SpriteList(use_spatial_hash=False)
         self.drawlist=[]
@@ -41,17 +42,20 @@ class Space:
     def mass(self):
         return sum(s.mass() if hasattr(s, "mass") else 0 for s in self.sprites)
 
+    def find_spawn(self, body, center, spawn_range):
+        distance = random.choice(spawn_range)
+        body.position = center + random_vector(distance)
+        collision = first_collision(body, self.sprites, 1.0)
+        return collision[0] is None
+
     belt=((0.8,rock),(0.1,mineral),(0.1,metal))
 
     def spawn_asteroids(self, spawn_range=range(Asteroid.max_radius + 50, Asteroid.spawn_radius[1]), center=Vec2(0,0)):
         add_mass = Space.asteroid_mass - self.mass()
         while add_mass > 0:
-            distance = random.choice(spawn_range)
-            pos = center + random_vector(distance)
-            asteroid = Asteroid(pos, ParamPopulation(*Space.belt), velocity=ParamGauss(25, 10))
-            collision = first_collision(asteroid, self.sprites, 1.0)
-            if collision[0] is None:
-                space.add(asteroid)
+            asteroid = Asteroid(Vec2(0,0), ParamPopulation(*Space.belt), velocity=ParamGauss(25, 10))
+            if self.find_spawn(asteroid, center, spawn_range):
+                self.add(asteroid)
                 add_mass -= asteroid.mass()
 
     def despawn_distant(self, body, radius):
@@ -96,6 +100,4 @@ class Space:
                 self.collide(sprite, target, normal.normalize(), delta - t)
                 sprite.position+=sprite.velocity * (delta - t)
 
-global space
-space = Space()
 

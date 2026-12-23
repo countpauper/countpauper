@@ -2,9 +2,9 @@ from arcade import gui, color, get_window
 from ui_bar import HorizontalBar
 
 class HUD(gui.UIView):
-    def __init__(self, ship, **kwargs):
+    def __init__(self, player, **kwargs):
         super().__init__()
-        self.ship = ship
+        self.player = player
         self.credits = gui.UILabel(text="₵0000000")
         self.speedometer = gui.UILabel(text="000000 m/s")
         self.health_bar = HorizontalBar(200, 16, color.GREEN, color.RED)
@@ -29,7 +29,15 @@ class HUD(gui.UIView):
 
     def on_draw_before_ui(self):
         self.window.on_draw_before_ui()
+        self.credits.text = f"₵{self.player.credits:07d}"
+        if self.player.credits <0:
+            self.credits.update_font(font_color=color.RED_DEVIL)
+        else:
+            self.credits.update_font(font_color=color.GOLD)
 
-        self.credits.text = f"₵{self.ship.pilot.credits:07d}"
-        self.speedometer.text = f"{int(self.ship.velocity.length()):05d} m/s"
-        self.health_bar.set_fraction(self.ship.health_fraction())
+        if ship:=self.player.ship():
+            self.speedometer.text = f"{int(ship.velocity.length()):05d} m/s"
+            self.health_bar.set_fraction(ship.health_fraction())
+        else:
+            self.speedometer.text = ""
+            self.health_bar.set_fraction(0)

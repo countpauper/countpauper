@@ -1,6 +1,7 @@
 from weapon import Weapon
 from model import Thruster, Model
 from arcade import MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE
+from pyglet import clock
 
 class Dummy:
     def __init__(self):
@@ -46,6 +47,7 @@ class Control(Dummy):
         self.dh = 0 
         self.dv = 0
         self.credits = 0
+        self._ship = None
         self.map={ MOUSE_BUTTON_LEFT:Weapon.FUNCTION_FIRE1, 
                    MOUSE_BUTTON_RIGHT:Weapon.FUNCTION_FIRE2,
                    MOUSE_BUTTON_MIDDLE:Weapon.FUNCTION_FIRE3,
@@ -60,12 +62,17 @@ class Control(Dummy):
 
     def subscribe(self, listener):
         self.listeners.append(listener)
-
+        if not self._ship:
+            assert(hasattr(listener, 'pilot') and listener.pilot==self)
+            self._ship = listener 
+        
     def unsubscribe(self, listener):
         self.listeners.remove(listener)
+        if self._ship == listener:
+            self._ship = None
 
     def ship(self):
-        return self.listeners[0] if self.listeners else None 
+        return self._ship
     
     def horizontal(self, delta):
         self.dh += delta 
@@ -119,3 +126,12 @@ class Control(Dummy):
     def pay(self, earned):
         self.credits += earned 
         return earned 
+
+    def respawn(self, dt:float, old_ship):
+        new_ship = old_ship.respawn()
+        self.credits -= new_ship.price()//5
+        self.subscribe(new_ship)
+
+    def eject(self, ship):
+        clock.schedule_once(self.respawn, 2.5, ship)
+        self.unsubscribe(ship)
