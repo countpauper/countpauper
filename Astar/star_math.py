@@ -27,25 +27,29 @@ def collision(p0, r0:float, v0, p1, r1:float, v1) -> float|None:
     if a == 0:
         return 0 if p.length_squared() <= r * r else None
 
+    speed = math.sqrt(a)
     b = 2 * dot_product(p, v)
-    c = p.length_squared() - r * r
-    D = b * b - 4 * a * c
+    cross = p.x * v.y - p.y * v.x
+    perpendicular_distance = abs(cross) / speed
+    if perpendicular_distance > r:
+        return None
 
-    if D < 0:
-        return None 
-    elif D == 0:
-        t = -b / (2 * a)
-        return t if t >= 0 else None
+    half_chord = math.sqrt((r - perpendicular_distance) * (r + perpendicular_distance))
+    sqrt_D = 2 * speed * half_chord
+    c = p.length_squared() - r * r
+
+    # This form avoids subtracting nearly equal values when finding the smaller root.
+    q = -0.5 * (b + math.copysign(sqrt_D, b))
+    if q == 0:
+        t1 = t2 = 0.0
     else:
-        sqrt_D = math.sqrt(D)
-        t1 = (-b - sqrt_D) / (2 * a)
-        t2 = (-b + sqrt_D) / (2 * a)
-        if t1 >= 0:
-            return t1    # in front
-        if t2 < 0:
-            return None  # behind
-        else:
-            return 0     # inside 
+        t1, t2 = sorted((q / a, c / q))
+
+    if t1 >= 0:
+        return t1    # in front
+    if t2 < 0:
+        return None  # behind
+    return 0         # inside
 
 def first_collision(a, sprites, threshold: float):
     """Compute the first sprite that a will collide with and the time until the collision
@@ -107,3 +111,15 @@ def steer_to(p0, v0, p1) -> float:
     # 2D cross product gives the sine (direction), dot product gives the cosine
     cross = vel.x * v.y - vel.y * v.x
     return  math.atan2(cross, vel.dot(v))
+
+
+def rad2deg(deg:float) -> float:
+    return deg * 180.0 / math.pi
+
+def deg2rad(rad:float) -> float:
+    return rad * math.pi / 180.0
+
+def angle2rad(angle:float) -> float:
+    """Convert a Python Arcade sprite angle (degrees, clockwise, +Y axis is 0) to radians (Counter clockwise +X is 0)"""
+    return deg2rad(90 - angle)
+

@@ -101,7 +101,7 @@ class StarWindow(Window):
             self.close()    # for now just quit
             return True 
         else:
-            return True
+            return False
 
     def on_update(self, delta):
         if not self.paused:

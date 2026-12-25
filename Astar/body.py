@@ -1,4 +1,4 @@
-from arcade import Sprite 
+from arcade import Sprite, Texture
 import math
 from pyglet.math import Vec2
 from star_math import bounce, first_collision, rotate, sigmoid
@@ -13,7 +13,7 @@ class Body(Sprite):
     mass_power_scale = 0.4          # The effect of mass on the impact is m^mass_power_scale
     kinetic_energy_scale = 0.5      # The effect of kinetic energy is further scalled as E^kinetic_energy_scale 
 
-    def __init__(self, texture, position, angle=0):
+    def __init__(self, texture:Texture, position: Vec2, angle=0):
         super().__init__(path_or_texture=texture,
                          center_x = position[0],
                          center_y = position[1],
@@ -28,22 +28,35 @@ class Body(Sprite):
         else:
             return None, math.inf
 
-    def collide(self, against, space, normal, delta):
+    def move(self, delta):
+        self.position += self.velocity * delta 
+
+    def collide(self, against, space, hit_location, normal, delta):
         elasticity =  self.elasticity() * against.elasticity()
         a_mass = self.mass()
         b_mass = against.mass()
         
         kinetic = self.kinetic_damage(against, normal)
-        heat = against.heat(delta)
+        heat = against.heat((against.position - hit_location).length(), delta)
         if self.hurt(kinetic, heat):
             self.destroy(against.owner(), space)
             return     
         self.velocity = bounce(a_mass, self.velocity, b_mass, against.velocity, normal, elasticity)
-        if kinetic > 0 and self.collision_sound and not self.collision_player.is_playing():
-            self.collision_player = Fader(self.collision_sound, 
-                                          volume = sigmoid(kinetic, 1000.0), 
-                                          position = self.position)
+        self.play_collision_sound(kinetic)
 
+    def play_collision_sound(self, impact):
+        if impact<=0:
+            return False
+        if not self.collision_sound:
+            return False
+        if self.collision_player.is_playing():
+            return False 
+        
+        self.collision_player = Fader(self.collision_sound, 
+                                        volume = sigmoid(impact, 1000.0), 
+                                        position = self.position)
+        return True 
+    
     def owner(self):
         return None 
 
@@ -60,7 +73,7 @@ class Body(Sprite):
     def accelerate(self, g):
         self.velocity += rotate(g, 90 - self.angle)    
 
-    def heat(self, delta):
+    def heat(self, distance, delta):
         return 0
 
     def kinetic_damage(self, b, normal):
@@ -81,7 +94,8 @@ class Body(Sprite):
         # For game balance the power scales are applied to m, to v^2 and to the finale energy 
         # And the relative brittleness between a and b is factored into the velocity factor 
         mass = b.mass()
-
+        if mass<=0:
+            return 0.0
         penetration = brittle * velocity_factor
         energy= 0.5 * math.pow(mass, Body.mass_power_scale) * penetration 
         kinetic = math.pow(energy, Body.kinetic_energy_scale)

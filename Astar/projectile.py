@@ -1,6 +1,6 @@
 from body import Body
 from pyglet.math import Vec2, clamp
-from star_math import steer_to
+from star_math import steer_to, rad2deg
 from explosion import Explosion
 import math 
 
@@ -28,7 +28,7 @@ class Projectile(Body):
                 max_da = self.ammo.agility * delta
                 rotate = clamp(da, -max_da, max_da)
                 self.velocity = Vec2(*self.velocity).rotate(rotate)
-                self.angle -= rotate * 180 / math.pi
+                self.angle -= rad2deg(rotate)
 
     def find_target(self):
         target, nearest = None, math.inf
@@ -47,7 +47,7 @@ class Projectile(Body):
     def mass(self):
         return self.ammo.mass 
 
-    def heat(self, delta):
+    def heat(self, distance, delta):
         return self.ammo.heat if self.ammo.radius is None else 0
     
     def elasticity(self):
@@ -65,3 +65,6 @@ class Projectile(Body):
             if self.ammo.radius is not None:
                 space.add(Explosion(self.position, radius=self.ammo.radius, heat=self.ammo.heat, owner=self.owner()))
         self.life = 0
+
+    def trigger_released(self):
+        return 0.0

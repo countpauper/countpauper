@@ -1,5 +1,4 @@
-from weapon import Design
-from arcade import load_texture, load_sound
+from arcade import load_texture, load_sound, Texture
 import math
 from pyglet.math import Vec2
 
@@ -9,26 +8,34 @@ class Thruster:
     FUNCTION_LEFT = 12 
     FUNCTION_RIGHT = 13
 
-    
+    sound = None    
+
+    @classmethod 
+    def load_resources(cls):
+        cls.sound = load_sound(':sounds:engine.wav')
+
     def __init__(self, acceleration, agility=0.5):
         self.acceleration = acceleration
         self.mass = acceleration.length() * 100
-        self.sound = load_sound(':sounds:engine.wav')
-
+        self.sound = Thruster.sound 
+    
 class Model:
     FUNCTION_DESTRUCT = 14
     FUNCTION_CHEAT = 15
 
     textures = dict()
-    
+    collision_sound = None
+
     @classmethod 
     def load_resources(cls):
         for name in ['basic', 'scout']:
             cls.textures[name] = load_texture(f":textures:ships/{name}.png")
+        Thruster.load_resources()
+        cls.collision_sound = load_sound(":sounds:bump.wav")
 
     def __init__(self, name: str, **kwargs):
-        self.name = name
-        self.texture = Model.textures.get(name) or None 
+        self.name=name
+        self.texture = Model.textures.get(self.name, Texture.create_empty("empty",(1,1)))
         self.agility = kwargs.get("agility", 0.5)  #  power curve exponent. TODO from mass/engine size
         self.rotation_speed = kwargs.get("rotation", 360.0) # degrees per second 
 
@@ -44,8 +51,8 @@ class Model:
         # todo from kwargs.slot
         self.mount=[Vec2(*v) if v else None for v in kwargs.get("mounts", [None] * 5)]
 
-        self.friction = 0.1                 # temporary until auto pilot brakes to hover 
-        self.length = kwargs.get("size", self.texture.height - 4)    # meter 
+        self.friction = 0.1                 # temporary until auto pilot brakes to hover
+        self.length = kwargs.get("size", self.texture.height - 4 if self.texture else 0)    # meter
         self.armor = kwargs.get("armor", 5000) 
         self.elasticity = 0.5 
         self.brittleness = 10 - kwargs.get('toughness', 2)   # roughly linear with Charpy impact energy (J)
@@ -86,5 +93,5 @@ class Model:
         acceleration_scalar = math.pow(rate, thruster.agility) /  math.pow(REFERENCE_RATE, thruster.agility)
         return thruster.acceleration * acceleration_scalar
 
-
+test = Model(name="", size=10)
 

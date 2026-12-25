@@ -53,7 +53,7 @@ def main():
     wares = load_wares(":data:ship_models.json", ":data:weapon_designs.json")
     player = Control()    
     
-    ship = Ship(player, wares['ships'][0])
+    ship = Ship(wares['ships'][0],pilot=player)
     player.subscribe(ship)
     space = Space()
     space.add(ship)

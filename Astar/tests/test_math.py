@@ -15,6 +15,8 @@ def test_collision():
     assert collision(Vec2(0,0), 0, Vec2( 1.0), Vec2(0,0), 1, Vec2(0,0)) == 0.0  # inside
     assert collision(Vec2(2,0), 0, Vec2(-1.0), Vec2(0,0), 1, Vec2(-0.5,0)) == 2.0  # catch up
     assert collision(Vec2(2,0), 0, Vec2(-1.0), Vec2(0,0), 1, Vec2(-1, 0)) is None  # same speed
+    assert collision(Vec2(-6.47, -17.79), 0, Vec2(298e6, 0), Vec2(0, 0), 16.5, Vec2(0, 0)) is None
+    assert collision(Vec2(-100, -16.50001), 0, Vec2(298e6, 0), Vec2(0, 0), 16.5, Vec2(0, 0)) is None
      
 def test_bounce():
     assert bounce(1, Vec2(1,0), math.inf, Vec2(0,0), Vec2(-1,0), 1.0) == Vec2(-1,0)      # perfect elastic  bounce
@@ -48,3 +50,13 @@ def test_sigmoid():
     assert sigmoid(-100.0, 100.0) == approx(-0.5) 
     assert sigmoid( 100.0, -100.0) == approx(-0.5) 
     assert sigmoid(math.inf) == approx(1.0)
+
+def test_rad2deg():
+    assert rad2deg(0) == 0
+    assert rad2deg(math.pi) == 180.0
+    assert rad2deg(-0.5 * math.pi) == approx(-90.0)
+
+def test_deg2rad():
+    assert deg2rad(0) == 0
+    assert deg2rad(180.0) == math.pi
+    assert deg2rad(-90) == approx(-0.5 * math.pi)

@@ -1,8 +1,10 @@
 from ammunition import Ammunition
 from projectile import Projectile
+from beam import Beam
 from star_math import rotate 
 from arcade import load_sound
 from fader import Fader
+import math
 
 class Design:
     def __init__(self, name=None, slots=[0], ammo=None, **kwargs):
@@ -44,21 +46,25 @@ class Weapon:
 
     def release(self):
         self.triggered = False
+        if self.last_projectile:
+            self.cooldown -= self.last_projectile.trigger_released()
+            self.last_projectile = None 
 
     def fire(self, delta, ship):        
         self.cooldown -= delta 
         if self.cooldown <= 0:
             if self.triggered:
                 self.cooldown += 1.0/self.design.rate
-                assert self.cooldown > 0 # rate higher than update rate
                 # Create a projectile 
                 pos = ship.position
                 self.player = Fader(self.design.sound, position=pos)  
                 if offset:= ship.model.mount[self.slot]:
                     pos += rotate(offset, 90 - ship.angle)
-                    return Projectile(self.design.ammo, pos, ship.angle, ship.velocity, ship)
-                return self.design.ammo
+                    if self.design.ammo.speed == math.inf:
+                        self.last_projectile = Beam(self.design.ammo, pos, ship.angle, ship)
+                    else:
+                        self.last_projectile = Projectile(self.design.ammo, pos, ship.angle, ship.velocity, ship)
+                    return self.last_projectile
             else:
                 self.cooldown = self.design.charge
-        else:
-            return None 
+        return None 

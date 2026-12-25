@@ -2,6 +2,8 @@ from arcade import BasicSprite, SpriteList, load_spritesheet
 from star_math import random_vector
 import random
 from parameter import RandomFloat, RandomInt, RandomStr
+import math
+from pyglet.math import Vec2 
 
 class Particle(BasicSprite):
 
@@ -41,12 +43,19 @@ class Particles(SpriteList):
                                  life=life,
                                  texture=texture,
                                  scale=size() / float(texture.width)))
+        self.position = center
+        self.velocity = Vec2(0,0)
 
     def update(self, delta):
         for particle in self:
             particle.update(delta)
         return len(self)>0
 
+    def collision(self, sprite, delta):
+        return None, math.inf
+
+    def move(self, delta):
+        self.position += self.velocity * delta 
 
     def draw(self):
         super().draw()

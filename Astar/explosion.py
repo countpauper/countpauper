@@ -64,14 +64,21 @@ class Explosion(Sprite):
         else:
             return None, math.inf
 
-    def collide(self, against, space, normal, delta):
+    def move(self, delta):
+        self.position += self.velocity * delta 
+    
+    def collide(self, against, space, hit_location, normal, delta):
         pass 
     
     def mass(self):
         return 0 
 
-    def heat(self, delta):
-        return self._heat * delta
+    def heat(self, distance, delta):
+        if self.radius==0:
+            falloff = 1.0
+        else:
+            falloff = 0.5 + distance / self.radius
+        return self._heat * falloff * delta
     
     def elasticity(self):
         return 0 

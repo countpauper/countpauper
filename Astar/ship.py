@@ -1,4 +1,5 @@
-from model import *
+from model import Model
+from weapon import Design
 from space import Space 
 from body import Body
 from control import Control
@@ -10,7 +11,7 @@ from arcade import load_sound
 import math
 
 class Ship(Body):   
-    def __init__(self, pilot, model):
+    def __init__(self, model, pilot=None):
         self.model = model
         self.pilot = pilot
         super(Ship,self).__init__(texture=self.model.texture, 
@@ -25,7 +26,7 @@ class Ship(Body):
         }
 
         self.engine_player=Fader()
-        self.collision_sound = load_sound(":sounds:bump.wav")
+        self.collision_sound = Model.collision_sound
 
     def set_model(self, model):
         self.model = model
@@ -33,7 +34,8 @@ class Ship(Body):
         self.scale = self.model.length / self.texture.height
         self.radius = self.model.length * 0.5 
         self.hitpoints = self.model.armor
-        model.weapon.award(self, 1)
+        if model.weapon:
+            model.weapon.award(self, 1)
         self.thrusters = {
             thruster: False for thruster in self.model.thrusters
         }
@@ -70,7 +72,8 @@ class Ship(Body):
             self.kill()
             space.add(Explosion(self.position, radius=100, owner=self.owner(), duration=1.5))
         self.hitpoints = 0
-        self.pilot.eject(self)
+        if self.pilot:
+            self.pilot.eject(self)
         for weapon in self.weapons:
             if weapon is not None:
                 weapon.release()            
@@ -85,7 +88,7 @@ class Ship(Body):
         for weapon in self.weapons:
             if weapon: 
                 if projectile:= weapon.fire(delta, self):
-                    self.sprite_lists[0].append(projectile)
+                    Space.singleton.add(projectile)
         if self.engine_player:
             # clicking self.engine_player.pitch(self.velocity_pitch())
             if not self.engine_player.update(delta):
@@ -116,7 +119,7 @@ class Ship(Body):
         elif function == Model.FUNCTION_DESTRUCT:
             self.destroy(self.owner(), Space.singleton)
             return True
-        elif function == Model.FUNCTION_CHEAT:
+        elif function == Model.FUNCTION_CHEAT and self.pilot:
             self.pilot.pay(10000)
             return True
         return False
@@ -170,9 +173,8 @@ class Ship(Body):
         return repair 
 
     def respawn(self):
-        # TODO with weapons
-        ship = Ship(self.pilot, self.model)
-        ship.weapons = self.weapons
+        ship = Ship(self.model, self.pilot)
+        ship.weapons = [None if old_weapon is None else Weapon(old_weapon.design, old_weapon.slot) for old_weapon in self.weapons]
         spawn_distance=500
         while not Space.singleton.find_spawn(ship, self.position, range(spawn_distance)):
             spawn_distance += 500

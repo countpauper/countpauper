@@ -270,31 +270,31 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Respawn after death
 - [ ] Death view with respawn/exit, perhaps some stats, ship damage, but mostly a breather
 - [x] ~~Lives counter~~ OR ~~ship permanent damage reducing resell value~~ OR just pay for new ship (20%) 
+- [x] Lasers (from ship to hit). special projectile rendering, different collision
+- [x] Laser fall off range (and end at 5x range) and explosion (distance to hit location) 
+- [ ] Laser render line with stretched texture and alpha drop off to end (requires custom shader)
+- [x] Laser pulse length 
+- [ ] Fix Mine placement behind (some sort of weapon offset or arm time or reverse launch velocity option)
 - [ ] Sell ship/weapon explicitly
 - [ ] Trade in weapon/ship
-- [ ] Buy lives / insurance / clone 
+- [ ] Loot: bufs 
+- [ ] Loot credits (yellow tubes)
 - [ ] All ships in shop
+- [ ] Pirates spawn
+- [ ] Pirates aim and shoot
+- [ ] Pirates fly towards player 
+- [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
 - [ ] Show primary & secondary weapon with an icon in GUI (HUD and Shop)
 - [ ] Ammo count for secondary weapons
 - [ ] Show ammo in HUD under ammo 
 - [ ] Remaining ammo included in destroyed ship explosion 
 - [ ] Loot: ammo
-- [ ] Fix Mine placement behind (some sort of weapon offset or arm time ) 
-- [ ] Lasers (from ship to hit). special projectile rendering, different collision
-- [ ] Laser fall off range (and end at 5x range) 
 - [ ] Balance weapons price VS DPS x hit chance (speed, range, charge, agility, ammo)
 - [ ] Show health on damaged asteroids
-- [ ] Loot: bufs 
-- [ ] Loot credits (yellow tubes)
- 
 - [ ] Thruster agility based on physical strength and model mass (a=F/m)
 - [ ] Engine exhaust locations and flames/sizes (color?) 
 - [ ] Screen shake when asteroid destroyed or other explosions 
 - [ ] Auto pilot = brake in the direction(s) the ship is not facing (after a delay?) instead of friction
-- [ ] Pirates spawn
-- [ ] Pirates aim and shoot
-- [ ] Pirates fly towards player 
-- [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
 - [ ] Space base, special (non debris) asteroid spawn. Get close to shop.
 - [ ] Space bases defend themselves if hit a lot 
 - [ ] Pirates attack bases? 

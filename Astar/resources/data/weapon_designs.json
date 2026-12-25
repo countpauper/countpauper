@@ -36,9 +36,10 @@
         "name":"laser",
         "slots":[1],
         "ammo":"beam",
-        "falloff":100,
+        "falloff":200,
         "rate":1.0,
-        "heat":1000,
+        "life":0.5,
+        "heat":2500,
         "description":"Photon beam weapon\nFall off rage 100m",
         "price":25000
     },

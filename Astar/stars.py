@@ -1,5 +1,6 @@
 import random 
 from arcade import draw_points, color, get_window
+import math
 
 def random_stars(count, space):
     return [(random.uniform(-0.5 * space, 0.5 * space),
@@ -12,6 +13,7 @@ class Stars:
         self.normal = random_stars(count * 0.4, size)
         self.bright = random_stars(count * 0.1, size)
 
+
     def draw(self):
         old_camera = get_window().current_camera
         get_window().star_camera.use()
@@ -23,3 +25,6 @@ class Stars:
 
     def update(self, delta):
         return True
+
+    def move(self, delta):
+        pass

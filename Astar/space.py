@@ -65,9 +65,9 @@ class Space:
             return True
         return False
 
-    def collide(self, a, b, normal, delta):
-        a.collide(b, self, normal, delta)
-        b.collide(a, self, -normal, delta)
+    def collide(self, a, b, hit_location, normal, delta):
+        a.collide(b, self, hit_location, normal, delta)
+        b.collide(a, self, hit_location, -normal, delta)
 
     def update(self, delta):
         remove_list=[]
@@ -85,19 +85,25 @@ class Space:
 
         self.spawn_asteroids(range(*Asteroid.spawn_radius), get_window().current_camera.position)
 
-        sprite_copy = list(self.sprites)
-        while sprite_copy:
-            sprite = sprite_copy.pop()
-            target, t = sprite.collision(sprite_copy, delta)
+        self.collisions(delta)
+
+    def collisions(self, delta):
+        
+        remaining = list(self.sprites) + [draw for draw in self.drawlist if hasattr(draw,'collide')]
+        
+        while remaining:
+            body = remaining.pop()
+            target, t = body.collision(remaining, delta)
             if target is None:
-                # sprite.update(delta_time=delta) this is dumb and uses velocity sprites per update frame. 
-                # overridden sprites do not call super 
-                sprite.position += sprite.velocity * delta 
+                body.move(delta)
             else:
-                sprite.position+=sprite.velocity * t
-                normal = sprite.position 
-                normal -= target.position + target.velocity * t 
-                self.collide(sprite, target, normal.normalize(), delta - t)
-                sprite.position+=sprite.velocity * (delta - t)
+                body_position = body.position + body.velocity * t
+                body.move(t)
+                target_position_at_collision = target.position + target.velocity * t
+                vec = body_position - target_position_at_collision 
+                normal = vec.normalize()
+                location = target_position_at_collision + normal * target.radius
+                self.collide(body, target, location, normal, delta - t)
+                body.move(delta - t)
 
 

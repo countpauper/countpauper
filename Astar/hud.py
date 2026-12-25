@@ -31,7 +31,7 @@ class HUD(gui.UIView):
         self.window.on_draw_before_ui()
         self.credits.text = f"₵{self.player.credits:07d}"
         if self.player.credits <0:
-            self.credits.update_font(font_color=color.RED_DEVIL)
+            self.credits.update_font(font_color=color.RED)
         else:
             self.credits.update_font(font_color=color.GOLD)
 
