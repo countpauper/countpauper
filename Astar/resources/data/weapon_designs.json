@@ -37,6 +37,8 @@
         "slots":[1],
         "ammo":"beam",
         "falloff":200,
+        "width":3.0,
+        "color":[128,240, 255,255],
         "rate":1.0,
         "life":0.5,
         "heat":2500,

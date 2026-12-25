@@ -1,11 +1,17 @@
 from pyglet.math import Vec2
-from arcade import draw_line, color
-import math
+from arcade import get_window
+from arcade.gl import BufferDescription
+from array import array
+from pathlib import Path
 from star_math import first_collision, angle2rad
 
 
 class Beam:
     speed = 299792458
+    _render_context = None
+    _program = None
+    _vertex_buffer = None
+    _geometry = None
 
     def __init__(self, ammo, pos, angle, owner):
         self.ammo = ammo 
@@ -15,10 +21,8 @@ class Beam:
         self.offset = (self.position - self._owner.position).rotate(-angle2rad(self._owner.angle))
         self.visible = False
         self.velocity = Vec2(Beam.speed, 0).rotate(angle2rad(self.angle))
-        self.radius=0.0
+        self.radius= 0.0
         self.life = self.ammo.life 
-        self.color = color.WHITE
-        self.width = 3
 
     def update(self, delta):
         self.angle = self._owner.angle 
@@ -30,8 +34,68 @@ class Beam:
         return self.life > 0
     
     def draw(self):
-        draw_line(self.position.x, self.position.y, self.end.x, self.end.y, self.color, self.width)
+        direction = self.end - self.position
+        length = direction.length()
+        if length == 0:
+            return
 
+        window = get_window()
+        ctx = window.ctx
+        self._ensure_renderer(ctx)
+
+        atlas = ctx.default_atlas
+        if not atlas.has_texture(self.ammo.texture):
+            atlas.add(self.ammo.texture)
+        uvs = atlas.get_texture_region_info(self.ammo.texture.atlas_name).texture_coordinates
+        upper_left, upper_right, lower_left, lower_right = (
+            uvs[0:2], uvs[2:4], uvs[4:6], uvs[6:8]
+        )
+        
+        normal = Vec2(-direction.y, direction.x) * (self.ammo.width / (2 * length))
+        start = self._normalize_color(self.ammo.color)
+        end_color = self.ammo.color.replace(a=self.ammo.color.a * self.compute_falloff(length))
+        end = self._normalize_color(end_color)
+        vertices = array("f", (
+            self.position.x + normal.x, self.position.y + normal.y, *upper_left, *start,
+            self.position.x - normal.x, self.position.y - normal.y, *upper_right, *start,
+            self.end.x + normal.x, self.end.y + normal.y, *lower_left, *end,
+            self.end.x - normal.x, self.end.y - normal.y, *lower_right, *end,
+        ))
+
+        self._vertex_buffer.write(vertices)
+        self._program["projection"] = window.projection
+        self._program["view"] = window.view
+        self._program["beam_texture"] = 0
+        atlas.texture.use(0)
+        with ctx.enabled(ctx.BLEND):
+            self._geometry.render(self._program)
+
+    @classmethod
+    def _ensure_renderer(cls, ctx):
+        if cls._render_context is ctx:
+            return
+
+        shader_dir = Path(__file__).resolve().parent / "resources" / "shaders"
+        cls._program = ctx.load_program(
+            vertex_shader=shader_dir / "beam_vs.glsl",
+            fragment_shader=shader_dir / "beam_fs.glsl",
+        )
+        cls._vertex_buffer = ctx.buffer(reserve=4 * 8 * 4, usage="dynamic")
+        cls._geometry = ctx.geometry(
+            [
+                BufferDescription(
+                    cls._vertex_buffer,
+                    "2f 2f 4f",
+                    ("in_position", "in_uv", "in_color"),
+                )
+            ],
+            mode=ctx.TRIANGLE_STRIP,
+        )
+        cls._render_context = ctx
+
+    @staticmethod
+    def _normalize_color(rgba):
+        return tuple(channel / 255 for channel in rgba)
     
     def owner(self):
         return self._owner
@@ -39,9 +103,12 @@ class Beam:
     def mass(self):
         return self.ammo.mass 
 
-    def heat(self, distance, delta):
+    def compute_falloff(self, distance):
         falloff = distance / self.ammo.falloff
-        heat = self.ammo.heat / 2.0**falloff 
+        return 1.0 / 2.0**falloff
+    
+    def heat(self, distance, delta):
+        heat = self.ammo.heat * self.compute_falloff(distance)
         return heat * delta    # TODO distance to target and fall off
 
     def kinetic_damage(self, b, normal):

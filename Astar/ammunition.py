@@ -1,4 +1,5 @@
 from arcade import load_spritesheet
+from arcade.types import Color
 
 import math
 
@@ -23,6 +24,8 @@ class Ammunition:
     def __init__(self, **kwargs):
         self.name = kwargs.get("name")
         self.texture = Ammunition.textures[self.name] if self.name else None
+        self.width = kwargs.get("width", 3.0)
+        self.color = Color(*kwargs.get("color", (255, 255, 255, 255)))
         self.speed = kwargs.get("speed", math.inf)   # m/sec
         self.agility = kwargs.get('agility')
         self.life = kwargs.get("life", 1)        # sec
