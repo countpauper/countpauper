@@ -32,7 +32,7 @@ python astar.py
 ```
 Use `python astar.py --help` for command line options.
 
-# Design 
+# Game Design 
 
 ## Rendering 
 python [Arcade](https://api.arcade.academy/en/stable/api_docs/api/sprites.html#arcade.Sprite)
@@ -57,7 +57,7 @@ Ships in the middle. Faster and medium weight.
 Lasers do heat damage, no momentum 
 Explosions do heat damage and force 
 
-## Astedestroyed 
+## Asteroid destroyed 
 Momentum partially preserved (divided) but small explosion vector in a random direction added to each new particle, which also determines the starting location inside the original. 
 
 ## Damage 
@@ -105,7 +105,7 @@ When they break they fall apart into smaller asteroids of different random types
 - Minerals ($)
 - Ores ($)
 - Dust (free cloak)
-- A mysterious treasure chest (if shot, health, ammo, $ if dont need either)
+- A mysterious treasure chest (if shot, health, ammo, $, bufs 
 - ...
 - Space Monster (rare)
 
@@ -160,7 +160,7 @@ The player can also buy many weapons (see Xenon, Lager)
 - [x] Rail gun: fast projectile, low damage, straight, medium rate (2Hz)
 - [x] Gatling, bullets at high rate, slightly slower and less damage (like 50% damage, but 6Hz)  
 - [x] Canon: slower projectile (shell) 1Hz small explosion (epxlosions can cause movement to asteroids/enemies)
-- [ ] Laser: Line (infinite speed) low damage, straight, low rate cooldown (but sustained, red = weak, green medium, blue (cyan) high. Higher damage = longer cooldown + higher price /size) 
+- [x] Laser: Line (infinite speed) low damage, straight, low rate cooldown (but sustained, red = weak, green medium, blue (cyan) high. Higher damage = longer cooldown + higher price /size) 
 Secondary
 
 ### Double 
@@ -176,9 +176,9 @@ Like the primary just 2 at a time and damage slightly nerfed
 - [ ] Magnetic mine: Proximity slow enemy down (and attract metal and ore asteroids and bullets) 
 - [ ] Plasma: big slow blob, high damage 
 ### Turret 
-- [ ] Gun turret: auto aim like gatling 
-- [ ] Laser turret: auto aim like laser (colors) 
-- [ ] Rocket turret
+- [ ] Laser turret: auto aim like laser (colors) has to check range
+- [ ] Gun turret: auto aim like gatling, had to lead target and check range 
+- [ ] Rocket turret has to lead ,range and have a minimum range to avoid self destruction
 
 ### Tertiary: 
 - [ ] Force field: briefly invulnerable, push back bullets and asteroids. Doesnt work on lasers  
@@ -198,11 +198,11 @@ Tuning (Higher agility)
 Armor plates (3 more health) 
 
 ## Enemies 
-The controls in lager/bratwurst were a bit meh and online play takes too much effort. Instead AI enemies, but they are somewhat rare (at first) 
+The multi player controls in lager/bratwurst were a bit annoying and online play takes too much effort. Instead AI enemies, but they are somewhat rare (at first) 
 
 - Pirates: enemies ship of one of those types (random) that try to shoot the player and avoid asteroids. precious metals (reward) 
 - UFOs: Fast special enemies with tractor beams and shields, burst into gems 
-- Monsters: Creepy enemies with a melee attack and or plasma (see xenon II)
+- Monsters: Creepy enemies with a melee attack and or plasma (like Xenon II bosses)
 
 ## End of the level 
 
@@ -279,8 +279,8 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Trade in weapon on purchase of another weapon
 - [x] Trade in ship
 - [ ] Trade ~~in or keep~~ weapon on trade in of sale ship, decide and price (may not be compatible)
-- [ ] Loot credits (yellow/gold tubes)
-- [ ] Loot: bufs (blue and green tubes)
+- [x] Loot credits (yellow/gold tubes)
+- [ ] Loot: bufs (blue, green, pink tubes): shield, double damage (rate or width), double thrust 
 - [ ] All ships in shop
 - [ ] Fix shop layout on resolutions, text cut off, widths 
 - [ ] Fix Mine placement behind with some sort of weapon offset or arm time or reverse launch velocity option, would be good if they brake or start with some reverse speed but slow down.
@@ -300,7 +300,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Show ammo in HUD under ammo 
 - [ ] Remaining ammo included in destroyed ship explosion 
 - [ ] Loot: ammo
-- [ ] Balance weapons price VS DPS x hit chance (speed, range, charge, agility, ammo)
+- [ ] Balance weapons price VS DPS x hit chance (rate, range, charge, agility, ammo)
 - [ ] Show health on damaged asteroids
 - [ ] Thruster agility based on physical strength and model mass (a=F/m)
 - [ ] Engine exhaust locations and flames/sizes (color?) 

@@ -4,7 +4,7 @@ class Gems:
     def __init__(self, credits_per_kg):
         self.credits_per_kg = credits_per_kg
         self.name = "₵"
-        self.description = "Credits"
+        self.description = "Gems"
 
     def price(self):
         return self.credits_per_kg * 1e9 # TODO just ... have credits. and gems is different ? 
@@ -16,6 +16,22 @@ class Gems:
         # TODO change kg to a size category in line with repair and restock bumps
         credits = int(self.credits_per_kg * kg)
         earned = ship.pilot.pay(credits)
+        return f"₵{earned}"  
+
+class Treasure:
+    def __init__(self, credits):
+        self.credits = credits
+        self.name = "₵"
+        self.description = "Credits"
+
+    def price(self):
+        return self.credits
+
+    def sell_price(self):
+        return self.credits   
+
+    def award(self, ship, kg):
+        earned = ship.pilot.pay(self.credits)
         return f"₵{earned}"  
 
 class Repair:

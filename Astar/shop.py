@@ -7,9 +7,8 @@ class StatusBar(gui.UIBoxLayout):
         self.player = player
         self.credits = gui.UILabel(text="₵0000000", font_size=20, bold=True)
         self.add(child=self.credits)
-        self.credits.event("on_update")(self.update)
 
-    def update(self, dt):
+    def refresh(self):
         self.credits.text = f"₵{self.player.credits:07d}"
 
 class Menu(gui.UIBoxLayout):
@@ -49,29 +48,26 @@ class BuyButton(ShopButton):
                 font_size=16,
                 style=gui.UIFlatButton.STYLE_BLUE,
                 **kwargs)
-        self.event("on_click")(lambda event, ware=ware, player=player: self._buy(ware, player))
-        self.event("on_update")(lambda dt, ware=ware, player=player: self._update_button(ware, player))
-        self._update_button(ware, player)
+        self.ware = ware
+        self.player = player
+        self.refresh()
 
-    def _buy(self, ware, player):
-        player.credits -= player.ship().upgrade_price(ware)
-        ware.award(player.ship(), 1)
+    def _buy(self, event):
+        self.player.credits -= self.player.ship().upgrade_price(self.ware)
+        self.ware.award(self.player.ship(), 1)
 
-    def _update_button(self, ware, player):
-        if player.ship().has(ware):
+    def refresh(self):
+        if self.player.ship().has(self.ware):
             self.visible = False 
         else:
             self.visible = True
-            if player.ship().compatible(ware):
-                price = player.ship().upgrade_price(ware)
+            if self.player.ship().compatible(self.ware):
+                price = self.player.ship().upgrade_price(self.ware)
                 self.text = f"₵{price}"
-                self.disabled = price > player.credits
+                self.disabled = price > self.player.credits
             else:
                 self.text = "Incompatible"
                 self.disabled = True
-            self.visible = True 
-        if mng:=self.get_ui_manager():
-            mng.execute_layout()
 
 class SellButton(ShopButton):
     def __init__(self, ware, player, **kwargs):
@@ -80,18 +76,18 @@ class SellButton(ShopButton):
                 font_size=16,
                 style=gui.UIFlatButton.DEFAULT_STYLE,
                 **kwargs)
-        self.event("on_click")(lambda event, ware=ware, player=player: self._sell(ware, player))
-        self.event("on_update")(lambda dt, ware=ware, player=player: self._update_button(ware, player))
-        self._update_button(ware, player)
+        self.ware = ware
+        self.player = player
+        self.refresh()
 
-    def _sell(self, ware, player):
-        sale=player.ship().has(ware)
+    def _sell(self, event):
+        sale = self.player.ship().has(self.ware)
         for item in sale:
-            player.credits += item.sell_price()
-            player.ship().remove(item)
+            self.player.credits += item.sell_price()
+            self.player.ship().remove(item)
 
-    def _update_button(self,item, player):
-        if sale:=player.ship().has(item):
+    def refresh(self):
+        if sale := self.player.ship().has(self.ware):
             self.visible = True 
             sell_price = sum(obj.sell_price() for obj in sale)
             if sell_price > 0:
@@ -102,13 +98,13 @@ class SellButton(ShopButton):
                 self.disabled = True
         else:
             self.visible = False
-        if mng:=self.get_ui_manager():
-            mng.execute_layout()
 
 class Section(gui.UIBoxLayout):
-    def __init__(self, title, wares, player):
+    def __init__(self, title, wares, player, shop):
         super().__init__(vertical=True, align="center", space_between=16)
         self.visible = False
+        self.shop = shop
+        self.button_pairs = []
         self.heading = gui.UILabel(
             text=title,
             font_size=28,
@@ -145,6 +141,14 @@ class Section(gui.UIBoxLayout):
             button_layout = gui.UIAnchorLayout(width=120, height=20, align='left')
             buy_btn = BuyButton(ware, player)
             sell_btn = SellButton(ware, player)
+            for button, action in (
+                (buy_btn, buy_btn._buy),
+                (sell_btn, sell_btn._sell),
+            ):
+                button.event("on_click")(self._after_button_click)
+                # Pushed handlers run before the section's refresh handler.
+                button.push_handlers(on_click=action)
+            self.button_pairs.append((buy_btn, sell_btn))
             
             grid.add(graphic, column=0, row=row)
             grid.add(item_lbl, column=1, row=row)
@@ -155,6 +159,14 @@ class Section(gui.UIBoxLayout):
 
         self.add(child=grid)
     
+    def refresh(self):
+        for buy_button, sell_button in self.button_pairs:
+            buy_button.refresh()
+            sell_button.refresh()
+
+    def _after_button_click(self, event):
+        self.shop.refresh()
+
     def title(self):
         return self.heading.text
      
@@ -200,7 +212,9 @@ class Shop(gui.UIView):
         )
 
         self.sections = [
-            Section(name, items, player) for name, items in wares.items() if items
+            Section(name, items, player, self)
+            for name, items in wares.items()
+            if items
         ]
 
         self.sections[0].visible = True
@@ -223,10 +237,17 @@ class Shop(gui.UIView):
             section.visible = False 
         selected.visible = True
 
+    def refresh(self):
+        self.status_bar.refresh()
+        for section in self.sections:
+            section.refresh()
+        self.ui.execute_layout()
+
     def _exit_to_game(self, event):
         self.window.show_view(self.window.views["hud"])
         self.window.paused = False
     
     def on_show_view(self):
         super().on_show_view()
+        self.refresh()
         self.window.set_exclusive_mouse(exclusive=False)

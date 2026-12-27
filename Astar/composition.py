@@ -10,7 +10,7 @@ class Composition:
     @classmethod
     def load_resources(cls):
        sheet = load_spritesheet(":textures:asteroids.png")
-       cls.textures = sheet.get_texture_grid((128,128), columns=16, count=70)
+       cls.textures = sheet.get_texture_grid((128,128), columns=16, count=79)
     
     def __init__(self, shapes:RandomInt, color:RandomAny, minimum_size, size:RandomFloat, loot, density, hitpoints, elasticity, brittleness):
         self.shapes = shapes        # random texture index
@@ -75,7 +75,7 @@ metal = Composition(
     brittleness=4)
 
 health = Composition(
-    shapes = ParamChoice(range(64,68)),
+    shapes = ParamChoice(range(64,67)),
     color= Param((255,255,255)),
     minimum_size = 12.0, 
     size = Param(32.0),
@@ -86,13 +86,22 @@ health = Composition(
     brittleness=7
 )
 
+treasure = Composition(
+    shapes = ParamChoice(range(73,76)),
+    color= Param((255,255,255)),
+    minimum_size = 12.0, 
+    size = Param(32.0),
+    loot = Treasure(5000), 
+    density = 1,
+    hitpoints = 1000,
+    elasticity = 0.5,
+    brittleness=7
+)
+
 rock.debris=ParamPopulation(
     (0.5, (rock, ParamUniform(0.2,0.65))),
-    (0.28, (mineral, ParamUniform(0.3, 0.5))),
-    (0.2, (metal, ParamUniform(0.1, 0.4))),
-    (0.02, (health, Param(0.5)))
-    # TODO dust 
-    # TODO treasure 
+    (0.3, (mineral, ParamUniform(0.3, 0.5))),
+    (0.2, (metal, ParamUniform(0.1, 0.4)))
     # TODO monster
 )
 
@@ -103,8 +112,9 @@ mineral.debris=None
 
 metal.debris=ParamPopulation(
     (0.4, (rock, ParamUniform(0.3, 0.5))),
-    (0.4, (metal, ParamUniform(0.2, 0.4))),
-    (0.1, (health, Param(0.8)))
+    (0.375, (metal, ParamUniform(0.2, 0.4))),
+    (0.1, (health, Param(0.8))),
+    (0.025, (treasure, Param(0.8)))
 )
 
 
