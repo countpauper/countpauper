@@ -272,18 +272,25 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] ~~Lives counter~~ OR ~~ship permanent damage reducing resell value~~ OR just pay for new ship (20%) 
 - [x] Lasers (from ship to hit). special projectile rendering, different collision
 - [x] Laser fall off range (and end at 5x range) and explosion (distance to hit location) 
-- [ ] Laser render line with stretched texture and alpha drop off to end (requires custom shader)
+- [x] Laser render line with stretched texture and alpha drop off to end (requires custom shader)
 - [x] Laser pulse length 
-- [ ] Fix Mine placement behind (some sort of weapon offset or arm time or reverse launch velocity option)
-- [ ] Sell ship/weapon explicitly
-- [ ] Trade in weapon/ship
+- [x] Sell weapon explicitly
+- [ ] Sell ship (except if it's free)
+- [ ] Trade in weapon on purchase of another ship
+- [ ] Trade in ship
 - [ ] Loot: bufs 
 - [ ] Loot credits (yellow tubes)
 - [ ] All ships in shop
+- [ ] Fix shop layout on resolutions, text cut off, widths 
+- [ ] Fix Mine placement behind (some sort of weapon offset or arm time or reverse launch velocity option, would be good if they brake or start with some reverse speed but slow down. 
 - [ ] Pirates spawn
 - [ ] Pirates aim and shoot
 - [ ] Pirates fly towards player 
 - [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
+- [ ] Space base, special (non debris) asteroid spawn. Get close to shop.
+- [ ] Space bases defend themselves if hit a lot 
+
+## Optional
 - [ ] Show primary & secondary weapon with an icon in GUI (HUD and Shop)
 - [ ] Ammo count for secondary weapons
 - [ ] Show ammo in HUD under ammo 
@@ -295,8 +302,6 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Engine exhaust locations and flames/sizes (color?) 
 - [ ] Screen shake when asteroid destroyed or other explosions 
 - [ ] Auto pilot = brake in the direction(s) the ship is not facing (after a delay?) instead of friction
-- [ ] Space base, special (non debris) asteroid spawn. Get close to shop.
-- [ ] Space bases defend themselves if hit a lot 
 - [ ] Pirates attack bases? 
 - [ ] Aliens (is a special ship with a lot of speed and agility)
 - [ ] Tractor beams 

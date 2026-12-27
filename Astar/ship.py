@@ -141,7 +141,7 @@ class Ship(Body):
             return False    
 
     def sell_price(self):
-        return self.model.price() * 0.5   
+        return self.model.price() // 2   
     
     def has(self, item):
         if isinstance(item, Model):
@@ -183,3 +183,6 @@ class Ship(Body):
         
     def price(self):
         return self.model.price() + sum(weapon.design.price() for weapon in self.weapons if weapon)
+
+    def remove(self, item):
+        self.weapons = [None if weapon is item else weapon for weapon in self.weapons]

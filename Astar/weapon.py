@@ -40,7 +40,7 @@ class Weapon:
         self.last_projectile = None 
         
     def sell_price(self):
-        return self.design.price() * 0.5
+        return self.design.price() // 2
     
     def trigger(self):
         self.triggered = True 
