@@ -276,9 +276,9 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Laser pulse length 
 - [x] Sell weapon explicitly
 - [x] Sell ship (except if it's free)
-- [ ] Trade in weapon on purchase of another weapon
-- [ ] Trade in ship
-- [ ] Trade in or keep weapon on trade in of sale ship, decide and price (may not be compatible)
+- [x] Trade in weapon on purchase of another weapon
+- [x] Trade in ship
+- [ ] Trade ~~in or keep~~ weapon on trade in of sale ship, decide and price (may not be compatible)
 - [ ] Loot credits (yellow/gold tubes)
 - [ ] Loot: bufs (blue and green tubes)
 - [ ] All ships in shop

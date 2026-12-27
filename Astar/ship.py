@@ -11,6 +11,9 @@ from arcade import load_sound
 import math
 
 class Ship(Body):   
+
+    refund_fraction = 0.5
+
     def __init__(self, model, pilot=None):
         self.model = model
         self.pilot = pilot
@@ -162,6 +165,18 @@ class Ship(Body):
         else:
             return True # Loot
 
+    def upgrade_price(self, ware):
+        price = ware.price()
+        if isinstance(ware, Design):
+            price -= sum(
+                weapon.sell_price()
+                for slot in self.model.compatible_slots(ware)
+                if (weapon := self.weapons[slot]) is not None
+            )
+        elif isinstance(ware, Model):
+            return ware.price() - self.sell_price()
+        return price
+
     def health_fraction(self):
         return float(self.hitpoints) / float(self.model.armor)
             
@@ -186,5 +201,5 @@ class Ship(Body):
             self.weapons = [None if weapon is item else weapon for weapon in self.weapons]
 
     def sell_price(self):
-        return self.model.price() //2 + sum(weapon.sell_price() for weapon in self.weapons if weapon and 
+        return int(Ship.refund_fraction * self.model.price()) + sum(weapon.sell_price() for weapon in self.weapons if weapon and 
                                        weapon.design is not self.model.weapon)

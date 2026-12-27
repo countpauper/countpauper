@@ -31,6 +31,8 @@ class Weapon:
     FUNCTION_FIRE2 = 17
     FUNCTION_FIRE3 = 18
 
+    refund_fraction = 0.5
+
     def __init__(self, design, slot=0):
         self.slot = slot
         self.design = design
@@ -40,7 +42,7 @@ class Weapon:
         self.last_projectile = None 
         
     def sell_price(self):
-        return self.design.price() // 2
+        return int(self.design.price() * Weapon.refund_fraction)
     
     def trigger(self):
         self.triggered = True 

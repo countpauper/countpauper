@@ -54,7 +54,7 @@ class BuyButton(ShopButton):
         self._update_button(ware, player)
 
     def _buy(self, ware, player):
-        player.credits -= ware.price()
+        player.credits -= player.ship().upgrade_price(ware)
         ware.award(player.ship(), 1)
 
     def _update_button(self, ware, player):
@@ -63,8 +63,9 @@ class BuyButton(ShopButton):
         else:
             self.visible = True
             if player.ship().compatible(ware):
-                self.text = f"₵{ware.price()}"
-                self.disabled = ware.price() > player.credits
+                price = player.ship().upgrade_price(ware)
+                self.text = f"₵{price}"
+                self.disabled = price > player.credits
             else:
                 self.text = "Incompatible"
                 self.disabled = True
