@@ -275,20 +275,24 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Laser render line with stretched texture and alpha drop off to end (requires custom shader)
 - [x] Laser pulse length 
 - [x] Sell weapon explicitly
-- [ ] Sell ship (except if it's free)
-- [ ] Trade in weapon on purchase of another ship
+- [x] Sell ship (except if it's free)
+- [ ] Trade in weapon on purchase of another weapon
 - [ ] Trade in ship
-- [ ] Loot: bufs 
-- [ ] Loot credits (yellow tubes)
+- [ ] Trade in or keep weapon on trade in of sale ship, decide and price (may not be compatible)
+- [ ] Loot credits (yellow/gold tubes)
+- [ ] Loot: bufs (blue and green tubes)
 - [ ] All ships in shop
 - [ ] Fix shop layout on resolutions, text cut off, widths 
-- [ ] Fix Mine placement behind (some sort of weapon offset or arm time or reverse launch velocity option, would be good if they brake or start with some reverse speed but slow down. 
+- [ ] Fix Mine placement behind with some sort of weapon offset or arm time or reverse launch velocity option, would be good if they brake or start with some reverse speed but slow down.
 - [ ] Pirates spawn
-- [ ] Pirates aim and shoot
 - [ ] Pirates fly towards player 
+- [ ] Pirates aim and shoot
 - [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
-- [ ] Space base, special (non debris) asteroid spawn. Get close to shop.
-- [ ] Space bases defend themselves if hit a lot 
+- [ ] Space base, special (non debris) asteroid spawn. Get close to shop instead of space bar.
+- [ ] Space bases defend themselves if hit a lot / for some time with missiles 
+- [ ] Turrets 
+- [ ] Space bases have laser turrets
+
 
 ## Optional
 - [ ] Show primary & secondary weapon with an icon in GUI (HUD and Shop)
@@ -305,7 +309,6 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Pirates attack bases? 
 - [ ] Aliens (is a special ship with a lot of speed and agility)
 - [ ] Tractor beams 
-- [ ] Turrets 
 - [ ] Tertiary modules 
 - [ ] Space monsters spawn (is an asteroid type that can also spawn in belt, it just homes in on ships)
 - [ ] Game menu (exit, options, credits, load, save)

@@ -39,6 +39,7 @@ class Ship(Body):
         self.thrusters = {
             thruster: False for thruster in self.model.thrusters
         }
+        self.velocity = Vec2(0,0)
 
     def owner(self):
         return self
@@ -140,9 +141,6 @@ class Ship(Body):
         else:
             return False    
 
-    def sell_price(self):
-        return self.model.price() // 2   
-    
     def has(self, item):
         if isinstance(item, Model):
             if item==self.model:
@@ -180,9 +178,13 @@ class Ship(Body):
             spawn_distance += 500
         Space.singleton.add(ship)
         return ship
-        
-    def price(self):
-        return self.model.price() + sum(weapon.design.price() for weapon in self.weapons if weapon)
-
+    
     def remove(self, item):
-        self.weapons = [None if weapon is item else weapon for weapon in self.weapons]
+        if item is self:
+            self.set_model(Model.default)
+        else:
+            self.weapons = [None if weapon is item else weapon for weapon in self.weapons]
+
+    def sell_price(self):
+        return self.model.price() //2 + sum(weapon.sell_price() for weapon in self.weapons if weapon and 
+                                       weapon.design is not self.model.weapon)

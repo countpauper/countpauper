@@ -95,7 +95,7 @@ class SellButton(ShopButton):
             sell_price = sum(obj.sell_price() for obj in sale)
             if sell_price > 0:
                 self.text = f"Sell ₵{sell_price}"
-                self.enabled = True
+                self.disabled = False
             else:
                 self.text = f"Full"
                 self.disabled = True
@@ -225,7 +225,7 @@ class Shop(gui.UIView):
     def _exit_to_game(self, event):
         self.window.show_view(self.window.views["hud"])
         self.window.paused = False
-
+    
     def on_show_view(self):
         super().on_show_view()
         self.window.set_exclusive_mouse(exclusive=False)

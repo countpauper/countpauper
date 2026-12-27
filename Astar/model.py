@@ -26,6 +26,8 @@ class Model:
     textures = dict()
     collision_sound = None
 
+    default = None
+
     @classmethod 
     def load_resources(cls):
         for name in ['basic', 'scout']:
