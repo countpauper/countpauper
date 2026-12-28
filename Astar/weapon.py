@@ -60,10 +60,12 @@ class Weapon:
                 self.cooldown += 1.0/self.design.rate
                 # Create a projectile 
                 pos = ship.position
-                self.player = Fader(self.design.sound, position=pos)  
                 if offset:= ship.model.mount[self.slot]:
+                    self.player = Fader(self.design.sound, position=pos)  
                     pos += rotate(offset, 90 - ship.angle)
                     if self.design.ammo.speed == math.inf:
+                        if self.last_projectile: 
+                            return None
                         self.last_projectile = Beam(self.design.ammo, pos, ship.angle, ship)
                     else:
                         self.last_projectile = Projectile(self.design.ammo, pos, ship.angle, ship.velocity, ship)

@@ -34,7 +34,7 @@ class Ship(Body):
     def set_model(self, model):
         self.model = model
         self.texture = self.model.texture
-        self.scale = self.model.length / self.texture.height
+        self.scale = 1.0 
         self.radius = self.model.length * 0.5 
         self.hitpoints = self.model.armor
         if model.weapon:

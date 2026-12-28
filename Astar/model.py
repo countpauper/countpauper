@@ -1,4 +1,4 @@
-from arcade import load_texture, load_sound, Texture
+from arcade import load_spritesheet, load_sound, Texture
 import math
 from pyglet.math import Vec2
 
@@ -30,8 +30,18 @@ class Model:
 
     @classmethod 
     def load_resources(cls):
-        for name in ['basic', 'scout']:
-            cls.textures[name] = load_texture(f":textures:ships/{name}.png")
+        sheet = load_spritesheet(f":textures:ships.png")
+        texture_sheet = sheet.get_texture_grid((64,64), columns=8, count=8)
+        cls.textures = dict(
+            basic=texture_sheet[0],
+            bomber=texture_sheet[1],
+            corvette=texture_sheet[2],
+            fighter=texture_sheet[3],
+            frigate=texture_sheet[4],
+            interceptor=texture_sheet[5],
+            miner=texture_sheet[6],
+            scout=texture_sheet[7],
+            )
         Thruster.load_resources()
         cls.collision_sound = load_sound(":sounds:bump.wav")
 
@@ -54,7 +64,7 @@ class Model:
         self.mount=[Vec2(*v) if v else None for v in kwargs.get("mounts", [None] * 5)]
 
         self.friction = 0.1                 # temporary until auto pilot brakes to hover
-        self.length = kwargs.get("size", self.texture.height - 4 if self.texture else 0)    # meter
+        self.length = kwargs.get("radius", 0)    # meter
         self.armor = kwargs.get("armor", 5000) 
         self.elasticity = 0.5 
         self.brittleness = 10 - kwargs.get('toughness', 2)   # roughly linear with Charpy impact energy (J)
@@ -95,5 +105,5 @@ class Model:
         acceleration_scalar = math.pow(rate, thruster.agility) /  math.pow(REFERENCE_RATE, thruster.agility)
         return thruster.acceleration * acceleration_scalar
 
-test = Model(name="", size=10)
+test = Model(name="", size=10, mounts=[(10,0),(-10,0), (0,0), (0,-10)])
 

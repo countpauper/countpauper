@@ -40,7 +40,7 @@ class Control(Dummy):
     FUNCTION_MENU = 100
     FUNCTION_SHOP = 101
 
-
+    insurance_fraction=0.25
 
     def __init__(self):
         self.listeners =[]
@@ -129,7 +129,7 @@ class Control(Dummy):
 
     def respawn(self, dt:float, old_ship):
         new_ship = old_ship.respawn()
-        self.credits -= new_ship.price()//5
+        self.credits -= int(new_ship.sell_price() * Control.insurance_fraction)
         self.subscribe(new_ship)
 
     def eject(self, ship):

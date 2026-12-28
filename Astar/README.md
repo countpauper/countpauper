@@ -126,18 +126,18 @@ Fighter       | Medium   | High     | Low      | Medium    | Medium        | 2+3
 Corvette      | Medium   | Low      | High     | High      | High          | 2+1+3+3-3 = 6
 Interceptor   | High     | Medium   | Low      | High      | High          | 3+2+1+3-3 = 6
 Miner         | Low      | Low      | High     | Medium    | Low           | 1+1+4+1-1 = 6
-Scout         | High     | High     | Low      | Low       | Medium        | 3+3+1+1-2 = 6
+Scout         | Very High| High     | Low      | Low       | Medium        | 4+3+1+1-2 = 7
 Basic         | Low      | Medium   | Low      | Low       | None          | 1+2+2+1-0=  6
-Frigate       | Low      | Low      | Very high | Very high | Very High     | 1+1+4+4-4=  6
+Frigate       | Low      | Low      | Very high | Very high| Very High     | 1+1+4+4-4=  6
 
 ## Stats 
 Level            |   Low     |  Medium  |   High    | Very High 
 -----------------|-----------|----------|-----------|--------
-Speed  (m/s^2)   |  50       |  100     |   150     |    200  
+Speed  (m/s^2)   |  35       |  100     |   150     |    200  
 Agility (deg/s)  | 270       |  360     |   540?    |    (unused)
 & Maneuverability (%strafe)|   25%     |  50%     |   100%    |  
 Armor (hp)       | 4000 brittle | 6000     |  8000     | 10000 + less brittle     
-Cost             | 20000     | 30000   | 50000     | 100000       
+Cost             | 20000     | 40000   | 60000     | 100000       
 Firepower   | 1   | 2 (Prim + Sec)     | 3 (Double + Sec) | 4 Double + Sec + Tertiary 
             |           | or 2xprim    | or Prim+sec+Tertiary | Or Primary + 2x Sec + Tertiary
  
@@ -280,8 +280,8 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Trade in ship
 - [ ] Trade ~~in or keep~~ weapon on trade in of sale ship, decide and price (may not be compatible)
 - [x] Loot credits (yellow/gold tubes)
-- [ ] Loot: bufs (blue, green, pink tubes): shield, double damage (rate or width), double thrust 
-- [ ] All ships in shop
+- [ ] Loot: bufs (ship part looking): shield, double damage (rate or width+heat), double thrust 
+- [x] All ships in shop
 - [ ] Fix shop layout on resolutions, text cut off, widths 
 - [ ] Fix Mine placement behind with some sort of weapon offset or arm time or reverse launch velocity option, would be good if they brake or start with some reverse speed but slow down.
 - [ ] Pirates spawn
