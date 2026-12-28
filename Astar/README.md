@@ -164,7 +164,11 @@ The player can also buy many weapons (see Xenon, Lager)
 Secondary
 
 ### Double 
-Like the primary just 2 at a time and damage slightly nerfed 
+Like the primary just 2 at a time and damage slightly nerfed (25% each), perhaps in different way. Price also not doubled but 50% more 
+- [x] rail gun: lower mass, see if gun 2 can have half a cycle delay 
+- [x] gatling: lower rate 
+- [x] canon: lower heat 
+- [x] laser: lower heat 
 
 ### Secondary 
 
@@ -282,6 +286,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Loot credits (yellow/gold tubes)
 - [ ] Loot: bufs (ship part looking): shield, double damage (rate or width+heat), double thrust 
 - [x] All ships in shop
+- [x] Double guns 
 - [ ] Fix shop layout on resolutions, text cut off, widths 
 - [ ] Fix Mine placement behind with some sort of weapon offset or arm time or reverse launch velocity option, would be good if they brake or start with some reverse speed but slow down.
 - [ ] Pirates spawn
@@ -307,6 +312,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Screen shake when asteroid destroyed or other explosions 
 - [ ] Auto pilot = brake in the direction(s) the ship is not facing (after a delay?) instead of friction
 - [ ] Pirates attack bases? 
+- [ ] Mine and basic ship pirates mine
 - [ ] Aliens (is a special ship with a lot of speed and agility)
 - [ ] Tractor beams 
 - [ ] Tertiary modules 

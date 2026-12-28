@@ -28,7 +28,8 @@ def load_ship_models(resource, weapon_designs):
 def load_wares(model_path, design_path):
     wares=dict()
     designs = load_weapon_designs(design_path)
-    wares['primary']= [design for design in designs if 1 in design.slots]
+    wares['primary']= [design for design in designs if design.slots==[1]]
+    wares['double'] = [design for design in designs if design.slots==[0,1]]
     wares['secondary']= [design for design in designs if 2 in design.slots]
     wares['tertiary']= [design for design in designs if 3 in design.slots]
 

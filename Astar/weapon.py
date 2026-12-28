@@ -20,9 +20,11 @@ class Design:
     def price(self):
         return self._price
 
-    def award(self, player, amt):
-        for slot in player.model.compatible_slots(self):    
-            player.weapons[slot] = Weapon(self, slot=slot)
+    def award(self, ship, amt):
+        for slot in self.slots:
+            if current_weapon:=ship.weapons[slot]:
+                ship.remove(current_weapon.design)    
+            ship.weapons[slot] = Weapon(self, slot=slot)
         return f"Mounted {self.name}"
 
 
@@ -53,7 +55,7 @@ class Weapon:
             self.cooldown -= self.last_projectile.trigger_released()
             self.last_projectile = None 
 
-    def fire(self, delta, ship):        
+    def fire(self, delta, ship):
         self.cooldown -= delta 
         if self.cooldown <= 0:
             if self.triggered:
@@ -64,8 +66,6 @@ class Weapon:
                     self.player = Fader(self.design.sound, position=pos)  
                     pos += rotate(offset, 90 - ship.angle)
                     if self.design.ammo.speed == math.inf:
-                        if self.last_projectile: 
-                            return None
                         self.last_projectile = Beam(self.design.ammo, pos, ship.angle, ship)
                     else:
                         self.last_projectile = Projectile(self.design.ammo, pos, ship.angle, ship.velocity, ship)

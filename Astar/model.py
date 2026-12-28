@@ -80,8 +80,12 @@ class Model:
         return f"Boarded {self.name}"
 
     def compatible_slots(self, design):
-        return [slot for slot in design.slots if self.mount[slot] is not None]
-    
+        slots = [slot for slot in design.slots if self.mount[slot] is not None]
+        if len(slots)==len(design.slots):
+            return slots
+        else:
+            return []
+        
     def mass(self): 
         # 1m thick hardned steel sphere + engines 
         # TODO armor amount as weight? 

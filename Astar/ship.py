@@ -37,6 +37,7 @@ class Ship(Body):
         self.scale = 1.0 
         self.radius = self.model.length * 0.5 
         self.hitpoints = self.model.armor
+        self.weapons=[None]*5
         if model.weapon:
             model.weapon.award(self, 1)
         self.thrusters = {
@@ -197,6 +198,8 @@ class Ship(Body):
     def remove(self, item):
         if item is self:
             self.set_model(Model.default)
+        elif isinstance(item, Design):
+            self.weapons = [None if weapon and weapon.design is item else weapon for weapon in self.weapons]
         else:
             self.weapons = [None if weapon is item else weapon for weapon in self.weapons]
 

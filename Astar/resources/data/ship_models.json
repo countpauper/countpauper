@@ -31,7 +31,7 @@
         "armor":8000,
         "toughness":8,
         "radius":24,
-        "mounts":[[24,3], [24,-3],[-18,18], [-18,-18]],
+        "mounts":[null, [24,-3],[-18,18], [-18,-18]],
         "description":"Heavily armed and armored fighter.",
         "price":70000
     },

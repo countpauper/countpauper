@@ -53,6 +53,16 @@ def test_weapon_coolsdown_before_triggered():
     weapon.trigger()
     assert weapon.fire(0.0, ship)
 
+
+def test_energy_weapon_coolsdown():
+    ship = Ship(test)
+    weapon = Weapon(Design(rate=1.0, speed=math.inf, life=0.5))
+    weapon.trigger()
+    assert weapon.fire(0.2, ship)
+    assert not weapon.fire(0.3, ship)
+    assert not weapon.fire(0.4, ship)
+    assert weapon.fire(0.2, ship)
+    
 def test_energy_weapon_coolsdown_after_short_burst():
     ship = Ship(test)
     weapon = Weapon(Design(rate=1.0, speed=math.inf, life=0.5))

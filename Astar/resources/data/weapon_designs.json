@@ -42,8 +42,54 @@
         "rate":1.0,
         "life":0.5,
         "heat":2500,
-        "description":"Photon beam weapon\nFall off rage 100m",
+        "description":"Photon beam weapon\nFall off rage 200m",
         "price":25000
+    },
+    {
+        "name":"railgun",
+        "slots":[0, 1], 
+        "ammo":"dart",   
+        "rate":1.5, 
+        "speed":1000, 
+        "mass":100, 
+        "heat":100,
+        "description":"Two high velocity projectile launcher.s\nRange 1500m Firing rate 40 rpm",
+        "price":12000
+    },
+    {
+        "name":"gatling",
+        "slots":[0, 1],
+        "ammo":"bullet",
+        "rate":3.5,
+        "speed":500,
+        "mass":20,
+        "description":"Two high rate of fire guns\nRange 500m Firing rate 210 rpm each",
+        "price":17500
+    },
+    {
+        "name":"cannon",
+        "slots":[0, 1],
+        "ammo":"bullet",
+        "rate":1.6666,
+        "speed":500,
+        "mass":50,
+        "heat":450,
+        "explosion":10,
+        "description":"Two explosive projectile launchers\nRange 500m, Firing rate 100 rpm",
+        "price":22500
+    },
+    {
+        "name":"laser",
+        "slots":[0,1],
+        "ammo":"beam",
+        "falloff":150,
+        "width":2.5,
+        "color":[128,240, 255,255],
+        "rate":1.0,
+        "life":0.5,
+        "heat":2000,
+        "description":"Double photon beams\nFall off rage 150m",
+        "price":37500
     },
     {
         "name":"rocket launcher",
