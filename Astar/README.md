@@ -293,16 +293,17 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Pirate respawn
 - [x] Pirate bounties
 - [x] Pirates fly towards player 
-- [ ] Pirates aim and shoot
-- [ ] Pirates spawn with random and compatible weapons 
+- [x] Pirates aim and shoot
+- [ ] Pirates spawn with random and compatible weapons (and use them right) 
 - [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
 - [x] Space station, special (non debris) asteroid spawn. 
-- [ ] Space station loot is health, treasure
+- [x] Space station loot is health, treasure
 - [ ] Get close to station to shop instead of space bar.
 - [ ] Space bases defend themselves if hit a lot / for some time with missiles 
 - [ ] Turrets 
 - [ ] Space bases have laser turrets
-
+- [ ] Tertiary modules 
+- [ ] Balance weapons price VS DPS x hit chance (rate, range, charge, agility, ammo)
 
 ## Optional
 - [ ] Show primary & secondary weapon with an icon in GUI (HUD and Shop)
@@ -310,8 +311,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Show ammo in HUD under ammo 
 - [ ] Remaining ammo included in destroyed ship explosion 
 - [ ] Loot: ammo
-- [ ] Balance weapons price VS DPS x hit chance (rate, range, charge, agility, ammo)
-- [ ] Show health on damaged asteroids
+- [ ] Show health on damaged asteroids and bases when hurt
 - [ ] Thruster agility based on physical strength and model mass (a=F/m)
 - [ ] Engine exhaust locations and flames/sizes (color?) 
 - [ ] Screen shake when asteroid destroyed or other explosions 
@@ -320,7 +320,6 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Mine and basic ship pirates mine
 - [ ] Aliens (is a special ship with a lot of speed and agility)
 - [ ] Tractor beams 
-- [ ] Tertiary modules 
 - [ ] Space monsters spawn (is an asteroid type that can also spawn in belt, it just homes in on ships)
 - [ ] Game menu (exit, options, credits, load, save)
 - [ ] load & save 

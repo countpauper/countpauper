@@ -1,5 +1,4 @@
 from body import Body
-from arcade import get_window
 from composition import Composition
 from banner import Banner
 from particles import Particles
@@ -41,13 +40,6 @@ class Asteroid(Body):
 
     def brittleness(self):
         return self.composition.brittleness
-    
-    def despawn_distant(self, radius):
-        camera_distance = (get_window().current_camera.position - self.position).length()
-        if  camera_distance > radius:
-            self.kill()
-            return True
-        return False
 
     def update(self, delta):
         self.despawn_distant( Asteroid.spawn_radius[1])
@@ -108,8 +100,7 @@ class Asteroid(Body):
                 life=5 ))
 
         if who and (loot:=self.composition.loot):
-            msg = loot.award(who, self.mass())
-            if msg:
+            
+            if msg := loot.award(who, self.mass()):
                 space.add_overlay(Banner(self.position, msg, 2.71828))
-        else:
-            msg = "nothing"
+
