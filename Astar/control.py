@@ -28,6 +28,9 @@ class Dummy:
     def update(self, delta):
         pass
 
+    def is_player(self):
+        return False
+
 class Control(Dummy):
     FUNCTION_HORIZONTAL = 1
     FUNCTION_VERTICAL = 2
@@ -70,6 +73,9 @@ class Control(Dummy):
         self.listeners.remove(listener)
         if self._ship == listener:
             self._ship = None
+
+    def is_player(self):
+        return True
 
     def ship(self):
         return self._ship

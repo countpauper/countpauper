@@ -91,7 +91,7 @@
         "armor":4000,
         "toughness":6,
         "radius":18,
-        "mounts":[null, [19,0], null, null],
+        "mounts":[null, [20,0], null, null],
         "description":"Fastest ship, sacrificing offense\nand defense for speed and agility",
         "price":30000
     }

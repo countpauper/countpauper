@@ -54,12 +54,13 @@ def main():
     player = Control()    
 
     Model.default = wares['ships'][0]
-    ship = Ship(Model.default,pilot=player)
-    player.subscribe(ship)
     space = Space()
+    ship = Ship(space, Model.default,pilot=player)
+    player.subscribe(ship)
     space.add(ship)
     space.add(Stars(10000, 100000.0))
     space.spawn_asteroids()
+    space.spawn_pirates(wares['ships'])
 
     window = StarWindow(width=args.width, height=args.height or args.width, title="A*", game=space, player=player)
     window.add_shop(player, wares)

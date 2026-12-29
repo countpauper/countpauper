@@ -17,7 +17,7 @@ class Gems:
         credits = int(self.credits_per_kg * kg)
         earned = ship.pilot.pay(credits)
         return f"₵{earned}"  
-
+    
 class Treasure:
     def __init__(self, credits):
         self.credits = credits

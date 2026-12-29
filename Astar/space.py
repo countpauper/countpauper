@@ -1,20 +1,22 @@
 from asteroid import Asteroid
 from arcade import BasicSprite, SpriteList, get_window
 from star_math import random_vector, first_collision
-from composition import rock, mineral, metal
+from composition import rock, mineral, metal, station
 from parameter import ParamPopulation, ParamGauss
+from pirate import Pirate
+from ship import Ship
 import random
 from pyglet.math import Vec2    
 
 class Space:
     asteroid_mass = 500000000000
-    singleton = None 
+    pirate_threat = 5
 
     def __init__(self):
-        Space.singleton = self
         self.sprites=SpriteList(use_spatial_hash=False)
         self.overlay=SpriteList(use_spatial_hash=False)
         self.drawlist=[]
+        self.pirates = Pirate()
 
     def draw(self):
         for obj in self.drawlist:
@@ -42,21 +44,33 @@ class Space:
     def mass(self):
         return sum(s.mass() if hasattr(s, "mass") else 0 for s in self.sprites)
 
+    def threat(self):
+        return 0
+
     def find_spawn(self, body, center, spawn_range):
         distance = random.choice(spawn_range)
         body.position = center + random_vector(distance)
         collision = first_collision(body, self.sprites, 1.0)
         return collision[0] is None
 
-    belt=((0.8,rock),(0.1,mineral),(0.1,metal))
+    belt=((0.850,rock),(0.015,mineral),(0.125,metal), (0.010, station))
 
     def spawn_asteroids(self, spawn_range=range(Asteroid.max_radius + 50, Asteroid.spawn_radius[1]), center=Vec2(0,0)):
         add_mass = Space.asteroid_mass - self.mass()
         while add_mass > 0:
-            asteroid = Asteroid(Vec2(0,0), ParamPopulation(*Space.belt), velocity=ParamGauss(25, 10))
+            asteroid = Asteroid(center, ParamPopulation(*Space.belt), velocity=ParamGauss(25, 10))
             if self.find_spawn(asteroid, center, spawn_range):
                 self.add(asteroid)
                 add_mass -= asteroid.mass()
+
+    def spawn_pirates(self, models, spawn_range=range(Pirate.max_radius + 500, Pirate.spawn_radius[1]), center=Vec2(0,0)):
+        add_threat = Space.pirate_threat - self.threat()
+        while add_threat > 0 :
+            ship = Ship(self, random.choice(models), self.pirates)
+            if self.find_spawn(ship, center, spawn_range):
+                self.add(ship)
+                add_threat -= ship.threat()
+
 
     def despawn_distant(self, body, radius):
         camera_distance = (get_window().current_camera.position - body.position).length()

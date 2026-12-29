@@ -10,7 +10,7 @@ class Composition:
     @classmethod
     def load_resources(cls):
        sheet = load_spritesheet(":textures:asteroids.png")
-       cls.textures = sheet.get_texture_grid((128,128), columns=16, count=79)
+       cls.textures = sheet.get_texture_grid((128,128), columns=16, count=80)
     
     def __init__(self, shapes:RandomInt, color:RandomAny, minimum_size, size:RandomFloat, loot, density, hitpoints, elasticity, brittleness):
         self.shapes = shapes        # random texture index
@@ -86,6 +86,18 @@ health = Composition(
     brittleness=7
 )
 
+station = Composition(
+    shapes = ParamChoice(range(76,80)),
+    color= Param((255,255,255)),
+    minimum_size = 128.0, 
+    size = Param(128),
+    loot = None, 
+    density = 0.5,
+    hitpoints = 25000,
+    elasticity = 0.7,
+    brittleness=8
+)
+
 treasure = Composition(
     shapes = ParamChoice(range(73,76)),
     color= Param((255,255,255)),
@@ -117,4 +129,9 @@ metal.debris=ParamPopulation(
     (0.025, (treasure, Param(0.8)))
 )
 
+station.debris=ParamPopulation(
+    (0.4, (metal, ParamUniform(0.1, 0.2))),
+    (0.3, (health, Param(0.25))),
+    (0.3, (treasure, Param(0.25)))
+)
 

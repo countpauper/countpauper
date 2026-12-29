@@ -23,16 +23,18 @@ class Model:
     FUNCTION_DESTRUCT = 14
     FUNCTION_CHEAT = 15
 
-    textures = dict()
+    player_textures = dict()
+    hostile_textures=dict()
     collision_sound = None
+    max_radius = 30
 
     default = None
 
     @classmethod 
     def load_resources(cls):
         sheet = load_spritesheet(f":textures:ships.png")
-        texture_sheet = sheet.get_texture_grid((64,64), columns=8, count=8)
-        cls.textures = dict(
+        texture_sheet = sheet.get_texture_grid((64,64), columns=8, count=16)
+        cls.player_textures = dict(
             basic=texture_sheet[0],
             bomber=texture_sheet[1],
             corvette=texture_sheet[2],
@@ -41,13 +43,22 @@ class Model:
             interceptor=texture_sheet[5],
             miner=texture_sheet[6],
             scout=texture_sheet[7],
-            )
+        )
+        cls.hostile_textures = dict(
+            basic=texture_sheet[8],
+            bomber=texture_sheet[9],
+            corvette=texture_sheet[10],
+            fighter=texture_sheet[11],
+            frigate=texture_sheet[12],
+            interceptor=texture_sheet[13],
+            miner=texture_sheet[14],
+            scout=texture_sheet[15],
+        )
         Thruster.load_resources()
         cls.collision_sound = load_sound(":sounds:bump.wav")
 
     def __init__(self, name: str, **kwargs):
         self.name=name
-        self.texture = Model.textures.get(self.name, Texture.create_empty("empty",(1,1)))
         self.agility = kwargs.get("agility", 0.5)  #  power curve exponent. TODO from mass/engine size
         self.rotation_speed = kwargs.get("rotation", 360.0) # degrees per second 
 
@@ -64,12 +75,19 @@ class Model:
         self.mount=[Vec2(*v) if v else None for v in kwargs.get("mounts", [None] * 5)]
 
         self.friction = 0.1                 # temporary until auto pilot brakes to hover
-        self.length = kwargs.get("radius", 0)    # meter
+        self.radius = kwargs.get("radius", 0)    # meter
+        Model.max_radius = max(Model.max_radius, self.radius)
         self.armor = kwargs.get("armor", 5000) 
         self.elasticity = 0.5 
         self.brittleness = 10 - kwargs.get('toughness', 2)   # roughly linear with Charpy impact energy (J)
         self._price = kwargs.get('price', 0)
         self.description = kwargs.get('description', "")
+
+    def texture(self, player):
+        if player:
+            return Model.player_textures.get(self.name, Texture.create_empty("empty",(1,1)))
+        else:
+            return Model.hostile_textures.get(self.name, Texture.create_empty("empty",(1,1)))
 
     def price(self):
         return self._price 
@@ -89,7 +107,7 @@ class Model:
     def mass(self): 
         # 1m thick hardned steel sphere + engines 
         # TODO armor amount as weight? 
-        return math.pi * self.length * self.length * 7900 + sum(t.mass for t in self.thrusters.values())    
+        return math.pi * self.radius * self.radius * 7900 + sum(t.mass for t in self.thrusters.values())    
  
     def rotation(self, rate):
         REFERENCE_RATE = 2000   # approximate maximum mouse per impulse move in pixels/sec 

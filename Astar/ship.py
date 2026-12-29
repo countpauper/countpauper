@@ -1,24 +1,23 @@
 from model import Model
 from weapon import Design
-from space import Space 
 from body import Body
 from control import Control
 from weapon import Weapon
 from explosion import Explosion
 from fader import Fader
 from pyglet.math import Vec2
-from arcade import load_sound 
 import math
 
 class Ship(Body):   
 
     refund_fraction = 0.5
 
-    def __init__(self, model, pilot=None):
+    def __init__(self, space, model, pilot=None, position=Vec2(0,0), angle=0):
+        self.space = space
         self.model = model
         self.pilot = pilot
-        super(Ship,self).__init__(texture=self.model.texture, 
-                                  position=Vec2(0,0), angle=0)
+        super(Ship,self).__init__(texture=self.model.texture(pilot and pilot.is_player()), 
+                                  position=position, angle=angle)
         self.weapons = [None] * 5
         self.set_model(model)
 
@@ -33,11 +32,11 @@ class Ship(Body):
 
     def set_model(self, model):
         self.model = model
-        self.texture = self.model.texture
+        self.texture = self.model.texture(self.pilot and self.pilot.is_player())
         self.scale = 1.0 
-        self.radius = self.model.length * 0.5 
+        self.radius = self.model.radius
         self.hitpoints = self.model.armor
-        self.weapons=[None]*5
+        self.weapons = [None] * 5
         if model.weapon:
             model.weapon.award(self, 1)
         self.thrusters = {
@@ -48,6 +47,9 @@ class Ship(Body):
     def owner(self):
         return self
 
+    def threat(self):
+        return 1    # TODO compute from price or model/weapon threat (which should be correlated)
+    
     def joy(self, fn, force, delta):
         if fn==Control.FUNCTION_HORIZONTAL:
             degrees = self.model.rotation(force / delta)
@@ -75,7 +77,7 @@ class Ship(Body):
     def destroy(self, who, space):
         if self.sprite_lists:
             self.kill()
-            space.add(Explosion(self.position, radius=100, owner=self.owner(), duration=1.5))
+            space.add(Explosion(self.position, radius=100, owner=who, duration=1.5))
         self.hitpoints = 0
         if self.pilot:
             self.pilot.eject(self)
@@ -90,10 +92,11 @@ class Ship(Body):
                 self.accelerate(self.model.thrusters[thruster].acceleration * delta)
         self.velocity *= (1.0-self.model.friction * delta)
 
+        global space
         for weapon in self.weapons:
             if weapon: 
                 if projectile:= weapon.fire(delta, self):
-                    Space.singleton.add(projectile)
+                    self.space.add(projectile)
         if self.engine_player:
             # clicking self.engine_player.pitch(self.velocity_pitch())
             if not self.engine_player.update(delta):
@@ -122,7 +125,8 @@ class Ship(Body):
                 self.engine_player.fade(1.0)
             return True        
         elif function == Model.FUNCTION_DESTRUCT:
-            self.destroy(self.owner(), Space.singleton)
+            global space
+            self.destroy(self.owner(), self.space)
             return True
         elif function == Model.FUNCTION_CHEAT and self.pilot:
             self.pilot.pay(10000)
@@ -187,12 +191,12 @@ class Ship(Body):
         return repair 
 
     def respawn(self):
-        ship = Ship(self.model, self.pilot)
+        ship = Ship(self.space, self.model, self.pilot)
         ship.weapons = [None if old_weapon is None else Weapon(old_weapon.design, old_weapon.slot) for old_weapon in self.weapons]
         spawn_distance=500
-        while not Space.singleton.find_spawn(ship, self.position, range(spawn_distance)):
+        while not self.space.find_spawn(ship, self.position, range(spawn_distance)):
             spawn_distance += 500
-        Space.singleton.add(ship)
+        self.space.add(ship)
         return ship
     
     def remove(self, item):

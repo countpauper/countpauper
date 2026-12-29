@@ -284,16 +284,20 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Trade in ship
 - [ ] Trade ~~in or keep~~ weapon on trade in of sale ship, decide and price (may not be compatible)
 - [x] Loot credits (yellow/gold tubes)
-- [ ] Loot: bufs (ship part looking): shield, double damage (rate or width+heat), double thrust 
+- [ ] Loot (metal and station): bufs (ship part looking): shield, double damage (rate or width+heat), double thrust 
 - [x] All ships in shop
 - [x] Double guns 
 - [ ] Fix shop layout on resolutions, text cut off, widths 
 - [ ] Fix Mine placement behind with some sort of weapon offset or arm time or reverse launch velocity option, would be good if they brake or start with some reverse speed but slow down.
-- [ ] Pirates spawn
+- [x] Pirates spawn
+- [ ] Pirate respawn
+- [ ] Pirate bounties
 - [ ] Pirates fly towards player 
 - [ ] Pirates aim and shoot
 - [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
-- [ ] Space base, special (non debris) asteroid spawn. Get close to shop instead of space bar.
+- [x] Space station, special (non debris) asteroid spawn. 
+- [ ] Space station loot is health, treasure
+- [ ] Get close to station to shop instead of space bar.
 - [ ] Space bases defend themselves if hit a lot / for some time with missiles 
 - [ ] Turrets 
 - [ ] Space bases have laser turrets
@@ -329,3 +333,4 @@ The level ends when a money target is made, dividing the progression up into a w
 * Asteroid art: warspan hosted by [OpenGameArt.org](https://opengameart.org/content/asteroid)
 * Flash particle art: JoesAlotofthing hosted by [OpenGameArt.org](https://opengameart.org/content/alot-of-particles-starour-special-effect-alotofparticles19)
 * Smoke particle art: Beast, hosted by [OpenGameArt.org](https://opengameart.org/content/smoke-aura)
+* Space station art: [Millionth Vector](https://millionthvector.blogspot.com/p/free-sprites.html)
