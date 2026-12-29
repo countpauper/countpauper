@@ -10,13 +10,13 @@ from pyglet.math import Vec2
 
 class Space:
     asteroid_mass = 500000000000
-    pirate_threat = 5
 
     def __init__(self):
         self.sprites=SpriteList(use_spatial_hash=False)
         self.overlay=SpriteList(use_spatial_hash=False)
         self.drawlist=[]
         self.pirates = Pirate()
+        self.pirate_threat = 1.0
 
     def draw(self):
         for obj in self.drawlist:
@@ -64,13 +64,8 @@ class Space:
                 add_mass -= asteroid.mass()
 
     def spawn_pirates(self, models, spawn_range=range(Pirate.max_radius + 500, Pirate.spawn_radius[1]), center=Vec2(0,0)):
-        add_threat = Space.pirate_threat - self.threat()
-        while add_threat > 0 :
-            ship = Ship(self, random.choice(models), self.pirates)
-            if self.find_spawn(ship, center, spawn_range):
-                self.add(ship)
-                add_threat -= ship.threat()
-
+        self.pirate_models = models
+        self.pirates.spawn(self, self.pirate_threat, self.pirate_models, spawn_range, center)
 
     def despawn_distant(self, body, radius):
         camera_distance = (get_window().current_camera.position - body.position).length()
@@ -85,6 +80,9 @@ class Space:
 
     def update(self, delta):
         remove_list=[]
+        self.pirate_threat += Pirate.rate * delta
+        self.pirates.update(delta)
+
         for sprite in list(self.sprites):
             sprite.update(delta)
         
@@ -98,7 +96,7 @@ class Space:
             sprite.update(delta)
 
         self.spawn_asteroids(range(*Asteroid.spawn_radius), get_window().current_camera.position)
-
+        self.spawn_pirates(self.pirate_models, range(*Pirate.spawn_radius), get_window().current_camera.position)
         self.collisions(delta)
 
     def collisions(self, delta):

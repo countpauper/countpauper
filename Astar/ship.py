@@ -5,6 +5,8 @@ from control import Control
 from weapon import Weapon
 from explosion import Explosion
 from fader import Fader
+from banner import Banner
+from arcade import color    
 from pyglet.math import Vec2
 import math
 
@@ -16,6 +18,7 @@ class Ship(Body):
         self.space = space
         self.model = model
         self.pilot = pilot
+        self.loot = []
         super(Ship,self).__init__(texture=self.model.texture(pilot and pilot.is_player()), 
                                   position=position, angle=angle)
         self.weapons = [None] * 5
@@ -77,7 +80,14 @@ class Ship(Body):
     def destroy(self, who, space):
         if self.sprite_lists:
             self.kill()
-            space.add(Explosion(self.position, radius=100, owner=who, duration=1.5))
+            space.add(Explosion(self.position, radius=self.radius*5, owner=who, duration=1.5))
+
+        if who:
+            for loot in self.loot:
+                msg = loot.award(who, self.mass())
+                if msg:
+                    space.add_overlay(Banner(self.position, msg, 3.14159, color.GOLD))
+
         self.hitpoints = 0
         if self.pilot:
             self.pilot.eject(self)

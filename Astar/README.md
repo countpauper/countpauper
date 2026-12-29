@@ -290,10 +290,11 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Fix shop layout on resolutions, text cut off, widths 
 - [ ] Fix Mine placement behind with some sort of weapon offset or arm time or reverse launch velocity option, would be good if they brake or start with some reverse speed but slow down.
 - [x] Pirates spawn
-- [ ] Pirate respawn
-- [ ] Pirate bounties
+- [x] Pirate respawn
+- [x] Pirate bounties
 - [ ] Pirates fly towards player 
 - [ ] Pirates aim and shoot
+- [ ] Pirates spawn with random and compatible weapons 
 - [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
 - [x] Space station, special (non debris) asteroid spawn. 
 - [ ] Space station loot is health, treasure
