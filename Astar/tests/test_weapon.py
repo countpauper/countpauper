@@ -4,7 +4,7 @@ from model import test
 import math
 
 def test_weapon_fires_when_triggered():
-    ship = Ship(test)
+    ship = Ship(None, test)
     weapon = Weapon(Design(rate=1.0))
     assert weapon.fire(1.0, ship) is None 
     weapon.trigger()
@@ -13,7 +13,7 @@ def test_weapon_fires_when_triggered():
     assert weapon.fire(1.0, ship) is None 
 
 def test_weapon_fire_rate():
-    ship = Ship(test)
+    ship = Ship(None, test)
     weapon = Weapon(Design(rate=1.0, speed=100.0))
     weapon.trigger()
     assert weapon.fire(0.1, ship)
@@ -23,7 +23,7 @@ def test_weapon_fire_rate():
     assert weapon.fire(0.3, ship)
 
 def test_weapon_slow_rate():
-    ship = Ship(test)
+    ship = Ship(None, test)
     weapon = Weapon(Design(rate=0.2, speed=100.0))
     weapon.trigger()
     assert weapon.fire(0.1, ship)
@@ -31,7 +31,7 @@ def test_weapon_slow_rate():
     assert weapon.fire(2.0, ship)
 
 def test_weapon_charge_delay():
-    ship = Ship(test)
+    ship = Ship(None, test)
     weapon = Weapon(Design(charge=0.5, speed=100.0))
     weapon.trigger()
     assert not weapon.fire(0.1, ship)
@@ -40,7 +40,7 @@ def test_weapon_charge_delay():
     assert weapon.fire(0.45, ship)
 
 def test_weapon_coolsdown_before_triggered():
-    ship = Ship(test)
+    ship = Ship(None, test)
     weapon = Weapon(Design(rate=1.0, speed=100.0))
     weapon.trigger()
     assert weapon.fire(0.1, ship)
@@ -55,7 +55,7 @@ def test_weapon_coolsdown_before_triggered():
 
 
 def test_energy_weapon_coolsdown():
-    ship = Ship(test)
+    ship = Ship(None, test)
     weapon = Weapon(Design(rate=1.0, speed=math.inf, life=0.5))
     weapon.trigger()
     assert weapon.fire(0.2, ship)
@@ -64,7 +64,7 @@ def test_energy_weapon_coolsdown():
     assert weapon.fire(0.2, ship)
     
 def test_energy_weapon_coolsdown_after_short_burst():
-    ship = Ship(test)
+    ship = Ship(None, test)
     weapon = Weapon(Design(rate=1.0, speed=math.inf, life=0.5))
     weapon.trigger()
     assert weapon.fire(0.2, ship)

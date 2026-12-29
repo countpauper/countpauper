@@ -3,8 +3,7 @@ from arcade import BasicSprite, SpriteList, get_window
 from star_math import random_vector, first_collision
 from composition import rock, mineral, metal, station
 from parameter import ParamPopulation, ParamGauss
-from pirate import Pirate
-from ship import Ship
+from pirate import Pirate, PirateFaction
 import random
 from pyglet.math import Vec2    
 
@@ -15,8 +14,8 @@ class Space:
         self.sprites=SpriteList(use_spatial_hash=False)
         self.overlay=SpriteList(use_spatial_hash=False)
         self.drawlist=[]
-        self.pirates = Pirate()
-        self.pirate_threat = 1.0
+        self.pirates = PirateFaction()
+        self.pirate_threat = 15.0
 
     def draw(self):
         for obj in self.drawlist:
@@ -81,7 +80,7 @@ class Space:
     def update(self, delta):
         remove_list=[]
         self.pirate_threat += Pirate.rate * delta
-        self.pirates.update(delta)
+        self.pirates.update(self, delta)
 
         for sprite in list(self.sprites):
             sprite.update(delta)

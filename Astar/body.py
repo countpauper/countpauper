@@ -19,6 +19,7 @@ class Body(Sprite):
                          center_y = position[1],
                          angle=angle)
         self.velocity = Vec2(0,0)
+        self.position = position
         self.collision_sound = None 
         self.collision_player = Fader()
 

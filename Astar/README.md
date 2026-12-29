@@ -292,7 +292,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Pirates spawn
 - [x] Pirate respawn
 - [x] Pirate bounties
-- [ ] Pirates fly towards player 
+- [x] Pirates fly towards player 
 - [ ] Pirates aim and shoot
 - [ ] Pirates spawn with random and compatible weapons 
 - [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)

@@ -123,3 +123,14 @@ def angle2rad(angle:float) -> float:
     """Convert a Python Arcade sprite angle (degrees, clockwise, +Y axis is 0) to radians (Counter clockwise +X is 0)"""
     return deg2rad(90 - angle)
 
+def rad2angle(rad: float) -> float:
+    return 90 - rad2deg(rad)
+
+def shortest_delta_deg(current: float, to: float) -> float:
+    delta = (to - current) % 360.0 
+    if delta > 180:
+        return delta - 360
+    elif delta <= -180:
+        return delta + 360
+    else:
+        return delta

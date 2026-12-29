@@ -7,7 +7,8 @@ from explosion import Explosion
 from fader import Fader
 from banner import Banner
 from arcade import color    
-from pyglet.math import Vec2
+from pyglet.math import Vec2, clamp
+from star_math import shortest_delta_deg, rotate, angle2rad
 import math
 
 class Ship(Body):   
@@ -49,9 +50,6 @@ class Ship(Body):
 
     def owner(self):
         return self
-
-    def threat(self):
-        return 1    # TODO compute from price or model/weapon threat (which should be correlated)
     
     def joy(self, fn, force, delta):
         if fn==Control.FUNCTION_HORIZONTAL:
@@ -61,7 +59,18 @@ class Ship(Body):
             return True
         else:
             return False
-        
+
+    def aim(self, angle, delta):
+        delta_angle = shortest_delta_deg(self.angle, angle)
+        self.turn_right(clamp(delta_angle, -self.model.rotation_speed * delta, self.model.rotation_speed*delta))
+
+    def thrust(self, velocity, delta):
+        delta_velocity = (velocity - self.velocity)
+        forward_dv = rotate(delta_velocity, angle2rad(-self.angle))
+        thrust = self.model.clamp_acceleration(forward_dv)
+        acceleration_vector = rotate(thrust, angle2rad(self.angle))
+        self.velocity += acceleration_vector * delta
+
     def mass(self):
         return self.model.mass()    # carried ammo mass is negligeble 
 

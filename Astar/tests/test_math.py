@@ -60,3 +60,9 @@ def test_deg2rad():
     assert deg2rad(0) == 0
     assert deg2rad(180.0) == math.pi
     assert deg2rad(-90) == approx(-0.5 * math.pi)
+
+def test_rad2angle():
+    assert rad2angle(0) == 90
+    assert rad2angle(0.5 * math.pi) == 0
+    assert rad2angle(math.pi) == -90
+    assert rad2angle(-0.5 * math.pi) == 180.0

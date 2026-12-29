@@ -1,6 +1,6 @@
 from arcade import load_spritesheet, load_sound, Texture
 import math
-from pyglet.math import Vec2
+from pyglet.math import Vec2, clamp
 
 class Thruster:
     FUNCTION_FWD = 10
@@ -126,6 +126,12 @@ class Model:
             rate = - rate 
         acceleration_scalar = math.pow(rate, thruster.agility) /  math.pow(REFERENCE_RATE, thruster.agility)
         return thruster.acceleration * acceleration_scalar
-
+    
+    def clamp_acceleration(self, dv):
+        return Vec2(
+            clamp(dv.x, self.thrusters[Thruster.FUNCTION_BACK].acceleration.x, self.thrusters[Thruster.FUNCTION_FWD].acceleration.x),
+            clamp(dv.y, self.thrusters[Thruster.FUNCTION_RIGHT].acceleration.y, self.thrusters[Thruster.FUNCTION_LEFT].acceleration.y),
+        )
+    
 test = Model(name="", size=10, mounts=[(10,0),(-10,0), (0,0), (0,-10)])
 

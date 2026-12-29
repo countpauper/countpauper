@@ -9,9 +9,13 @@
             "type": "debugpy",
             "request": "launch",
             "program": "astar.py",
+            "justMyCode": false,
             // explicit path to .venv interpreter to work around for a bug where python environments extension blocks setting of interpeter
             "linux": {
               "python": "${workspaceFolder}/.venv/bin/python",
             },    
             "console": "internalConsole",
             "args": ["--width", "800"]
+        }
+    ]
+}
