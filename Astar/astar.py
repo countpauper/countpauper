@@ -60,7 +60,7 @@ def main():
     space.add(ship)
     space.add(Stars(10000, 100000.0))
     space.spawn_asteroids()
-    space.spawn_pirates(wares['ships'])
+    space.spawn_pirates(wares)
 
     window = StarWindow(width=args.width, height=args.height or args.width, title="A*", game=space, player=player)
     window.add_shop(player, wares)

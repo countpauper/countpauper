@@ -1,6 +1,7 @@
 from model import Model 
 from ship import Ship
 from loot import Treasure
+from weapon import Weapon
 from star_math import rad2angle
 from pyglet.math import Vec2
 import random
@@ -17,9 +18,16 @@ class Pirate:
         self._ship.loot.append(Treasure(int(self._ship.sell_price() * Pirate.bounty_fraction)))
         self._velocity_setpoint = Vec2(0,0)
         self.angle_setpoint = None
+        self.trigger_setpoint = dict()
+        self.reaction_speed = 1.0   # determines desired speed limit and obstacle avoidance 
+        self.engage_distance = 1000.0 
+
+    def arm(self, weapon_designs):
+        if weapon_designs and (design:=random.choice(weapon_designs)):
+            design.award(self.ship(), 1)
 
     def _pick_target(self, targets):
-        if near_targets:=[t for t in targets if Vec2(*t.position).distance(self._ship.position)<1000.0]:
+        if near_targets:=[t for t in targets if Vec2(*t.position).distance(self._ship.position) <= self.engage_distance]:
             return near_targets[0]
         else:
             return None
@@ -46,15 +54,26 @@ class Pirate:
                 self.angle_setpoint = rad2angle(target_rad)
             desired_distance = 100      # TODO based on weapon, more for explosives 
             delta_distance = target_distance - desired_distance 
-            if delta_distance > 0 :
-                desired_speed = min(100, delta_distance)
-            else:
-                desired_speed = max(-100, delta_distance)
+            brake_time = -self.reaction_speed        # Don't go faster than can brake in reaction speed
+            desired_speed = self._ship.model.clamp_acceleration(Vec2(delta_distance / brake_time, 0))[0] * brake_time
             self.velocity_setpoint = target_vector.normalize() * desired_speed
+
+            for function in Ship.weapon_functions:
+                self.trigger_setpoint[function] = self.firing_solution(function, target_vector, target.radius)    
         else:
-            self.velocity_setpoint = Vec2(0,0)
+            self.velocity_setpoint = Vec2(0, 0)
             self.angle_setpoint = None
 
+    def firing_solution(self, function, target_vector, target_radius):
+        if not self._ship:
+            return False
+        if weapons:= self._ship.get_weapons_by_function(function):
+            distance = target_vector.length() 
+            for weapon in weapons:
+                if int(distance-target_radius) in weapon.safe_range():
+                    return True
+        return False 
+        
     def fly(self, delta): 
         if not self._ship:
             return 
@@ -62,6 +81,11 @@ class Pirate:
             self._ship.aim(self.angle_setpoint, delta)
         if self.velocity_setpoint is not None:
             self._ship.thrust(self.velocity_setpoint, delta)
+        for fn, trigger in self.trigger_setpoint.items():
+            if trigger: 
+                self._ship.trigger(fn)
+            else:
+                self._ship.release(fn)
 
     def pay(self, earned):
         return None
@@ -80,11 +104,15 @@ class PirateFaction:
     def threat(self):
         return sum(member.threat() for member in self.members)
     
-    def spawn(self, space, max_threat, models, spawn_range, center):
+    def spawn(self, space, max_threat, wares, spawn_range, center):
         new_threat = max_threat- self.threat()
         while new_threat > 0:
-            pirate = Pirate(space, random.choice(models))
+            pirate = Pirate(space, random.choice(wares['ships']))
             if space.find_spawn(pirate.ship(), center, spawn_range):
+                pirate.arm(wares['double'])
+                pirate.arm(wares['primary'])
+                pirate.arm(wares['secondary'])
+                pirate.arm(wares['tertiary'])
                 space.add(pirate.ship())
                 self.subscribe(pirate)
                 new_threat -= pirate.threat()
@@ -102,7 +130,10 @@ class PirateFaction:
         while members:
             pirate = members.pop()
             if pirate.ship():
-                pirate.ai(targets)
-                pirate.fly(delta)
+                if pirate.ship().despawn_distant(Pirate.spawn_radius[1]):
+                    self.unsubscribe(pirate)
+                else:
+                    pirate.ai(targets)
+                    pirate.fly(delta)
             else:
                 self.unsubscribe(pirate)

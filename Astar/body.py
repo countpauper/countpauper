@@ -1,4 +1,4 @@
-from arcade import Sprite, Texture
+from arcade import Sprite, Texture, get_window
 import math
 from pyglet.math import Vec2
 from star_math import bounce, first_collision, rotate, sigmoid
@@ -31,6 +31,13 @@ class Body(Sprite):
 
     def move(self, delta):
         self.position += self.velocity * delta 
+
+    def despawn_distant(self, radius):
+        camera_distance = (get_window().current_camera.position - self.position).length()
+        if  camera_distance > radius:
+            self.kill()
+            return True
+        return False
 
     def collide(self, against, space, hit_location, normal, delta):
         elasticity =  self.elasticity() * against.elasticity()

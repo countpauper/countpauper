@@ -14,10 +14,11 @@ class HorizontalBar(gui.UIAnchorLayout):
 
     def set_fraction(self, fraction):
         fraction = clamp(fraction, 0.0, 1.0)
-        if fraction<=0:
+        width = int(self.width * fraction)
+        if width<=0:
             self.bar.visible = False
         else:
-            self.bar.width = int(self.width * fraction)  
+            self.bar.width = width  
             rgb = (int(c) for c in lerp(fraction, self.empty_color, self.full_color))
             self.bar.with_background(color=Color(*rgb))
             self.bar.visible = True

@@ -14,6 +14,11 @@ import math
 class Ship(Body):   
 
     refund_fraction = 0.5
+    weapon_functions = { 
+        Weapon.FUNCTION_FIRE1: [0,1],
+        Weapon.FUNCTION_FIRE2: [2],
+        Weapon.FUNCTION_FIRE3: [3]
+    }
 
     def __init__(self, space, model, pilot=None, position=Vec2(0,0), angle=0):
         self.space = space
@@ -25,11 +30,6 @@ class Ship(Body):
         self.weapons = [None] * 5
         self.set_model(model)
 
-        self.weapon_functions = { 
-            Weapon.FUNCTION_FIRE1: [0,1],
-            Weapon.FUNCTION_FIRE2: [2],
-            Weapon.FUNCTION_FIRE3: [3]
-        }
 
         self.engine_player=Fader()
         self.collision_sound = Model.collision_sound
@@ -123,7 +123,7 @@ class Ship(Body):
 
 
     def get_weapons_by_function(self, function):
-        if weapon_slots := self.weapon_functions.get(function):
+        if weapon_slots := Ship.weapon_functions.get(function):
             return [self.weapons[slot] for slot in weapon_slots if self.weapons[slot]]
         else:
             return []

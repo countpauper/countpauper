@@ -26,8 +26,7 @@ class Design:
                 ship.remove(current_weapon.design)    
             ship.weapons[slot] = Weapon(self, slot=slot)
         return f"Mounted {self.name}"
-
-
+        
 class Weapon:
     FUNCTION_FIRE1 = 16
     FUNCTION_FIRE2 = 17
@@ -73,3 +72,6 @@ class Weapon:
             else:
                 self.cooldown = self.design.charge
         return None 
+
+    def safe_range(self):
+        return self.design.ammo.safe_range()

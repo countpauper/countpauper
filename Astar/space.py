@@ -62,9 +62,9 @@ class Space:
                 self.add(asteroid)
                 add_mass -= asteroid.mass()
 
-    def spawn_pirates(self, models, spawn_range=range(Pirate.max_radius + 500, Pirate.spawn_radius[1]), center=Vec2(0,0)):
-        self.pirate_models = models
-        self.pirates.spawn(self, self.pirate_threat, self.pirate_models, spawn_range, center)
+    def spawn_pirates(self, wares, spawn_range=range(Pirate.max_radius + 500, Pirate.spawn_radius[1]), center=Vec2(0,0)):
+        self.pirate_wares = wares
+        self.pirates.spawn(self, self.pirate_threat, self.pirate_wares, spawn_range, center)
 
     def despawn_distant(self, body, radius):
         camera_distance = (get_window().current_camera.position - body.position).length()
@@ -95,7 +95,7 @@ class Space:
             sprite.update(delta)
 
         self.spawn_asteroids(range(*Asteroid.spawn_radius), get_window().current_camera.position)
-        self.spawn_pirates(self.pirate_models, range(*Pirate.spawn_radius), get_window().current_camera.position)
+        self.spawn_pirates(self.pirate_wares, range(*Pirate.spawn_radius), get_window().current_camera.position)
         self.collisions(delta)
 
     def collisions(self, delta):

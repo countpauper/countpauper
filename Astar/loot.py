@@ -16,7 +16,10 @@ class Gems:
         # TODO change kg to a size category in line with repair and restock bumps
         credits = int(self.credits_per_kg * kg)
         earned = ship.pilot.pay(credits)
-        return f"₵{earned}"  
+        if earned is None:
+            return None
+        else:
+            return f"₵{earned}"  
     
 class Treasure:
     def __init__(self, credits):
@@ -31,8 +34,10 @@ class Treasure:
         return self.credits   
 
     def award(self, ship, kg):
-        earned = ship.pilot.pay(self.credits)
-        return f"₵{earned}"  
+        if earned :=ship.pilot.pay(self.credits):
+            return f"₵{earned}"  
+        else:
+            return None 
 
 class Repair:
     def __init__(self, hitpoints):

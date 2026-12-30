@@ -36,3 +36,14 @@ class Ammunition:
         self.elasticity = 0.1
         self.brittleness = 0.2
 
+    def safe_range(self):
+        min_range = 1
+        range_margin = 0.9
+        safe_radius = 1.75
+        if self.speed == math.inf:
+            if self.falloff:
+                return range(min_range, int(self.falloff * 5.0 * range_margin))
+            else:
+                return range(min_range, 10000)
+        else:
+            return range(int(self.radius*safe_radius) if self.radius else min_range, int(self.life * self.speed * range_margin))
