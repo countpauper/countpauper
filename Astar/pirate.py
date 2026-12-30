@@ -2,7 +2,7 @@ from model import Model
 from ship import Ship
 from loot import Treasure
 from control import Dummy
-from star_math import rad2angle
+from star_math import rad2angle, first_collision
 from pyglet.math import Vec2
 import random
 
@@ -19,7 +19,7 @@ class Pirate(Dummy):
         self._velocity_setpoint = Vec2(0,0)
         self.angle_setpoint = None
         self.trigger_setpoint = dict()
-        self.reaction_speed = 1.0   # determines desired speed limit and obstacle avoidance 
+        self.reaction_speed = 2.5    # determines desired speed limit and obstacle avoidance 
         self.engage_distance = 1000.0 
         self.escape_vector = None 
         self.name = "pirate"
@@ -52,6 +52,7 @@ class Pirate(Dummy):
         self.angle_setpoint = rad2angle(vector.heading())
         # TODO wait to turn roughly to setpoint 
         self.velocity_setpoint = vector * 100.0
+        self.velocity_setpoint += self.obstacle_avoidance()
         self.hold_fire()
 
     def attack(self, target):
@@ -67,7 +68,7 @@ class Pirate(Dummy):
         brake_time = -self.reaction_speed        # Don't go faster than can brake in reaction speed
         desired_speed = self._ship.model.clamp_acceleration(Vec2(delta_distance / brake_time, 0))[0] * brake_time
         self.velocity_setpoint = target_vector.normalize() * desired_speed
-
+        self.velocity_setpoint += self.obstacle_avoidance()
         for function in Ship.weapon_functions:
             self.trigger_setpoint[function] = self.firing_solution(function, target_vector, target.radius)    
 
@@ -103,6 +104,17 @@ class Pirate(Dummy):
             else:
                 self._ship.release(fn)
 
+    def obstacle_avoidance(self):
+        if (ship:=self._ship) and (space:=self._ship.space):
+            collision, delta = first_collision(ship, space.sprites, self.reaction_speed)
+            if collision is not None:
+                collision_vector = collision.position - ship.position
+                avoidance_vector = Vec2(collision_vector.y, collision_vector.x)
+                dot = ship.velocity.normalize().dot(avoidance_vector.normalize())
+                avoidance_vector -= ship.velocity * dot
+                return avoidance_vector
+        return Vec2(0,0)
+    
     def attacked(self, by):
         if isinstance(by, Ship) and by is not self.ship():
             self.escape_vector = None 

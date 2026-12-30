@@ -30,8 +30,6 @@ class Ship(Body):
                                   position=position, angle=angle)
         self.weapons = [None] * 5
         self.set_model(model)
-
-
         self.engine_player=Fader()
         self.collision_sound = Model.collision_sound
 
@@ -41,6 +39,8 @@ class Ship(Body):
         self.scale = 1.0 
         self.radius = self.model.radius
         self.hitpoints = self.model.armor
+        if self.pilot.is_player():
+            self.hitpoints = 1e9    ## hack to test luring pirates
         self.weapons = [None] * 5
         if model.weapon:
             model.weapon.award(self, 1)
