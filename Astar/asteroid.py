@@ -44,7 +44,7 @@ class Asteroid(Body):
     def update(self, delta):
         self.despawn_distant( Asteroid.spawn_radius[1])
 
-    def hurt(self,*damage):
+    def hurt(self, who, *damage):
         self.hitpoints -= sum(damage)
         if self.hitpoints <= 0:
             return True

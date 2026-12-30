@@ -20,7 +20,15 @@ class Gems:
             return None
         else:
             return f"₵{earned}"  
-    
+
+class Kill:
+    def __init__(self, victim):
+        self.victim = victim
+
+    def award(self, ship, kg):
+        ship.pilot.kill(self.victim)
+        return f"💀{self.victim.pilot.name}"  
+
 class Treasure:
     def __init__(self, credits):
         self.credits = credits

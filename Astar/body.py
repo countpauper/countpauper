@@ -46,7 +46,7 @@ class Body(Sprite):
         
         kinetic = self.kinetic_damage(against, normal)
         heat = against.heat((against.position - hit_location).length(), delta)
-        if self.hurt(kinetic, heat):
+        if self.hurt(against.owner(), kinetic, heat):
             self.destroy(against.owner(), space)
             return     
         self.velocity = bounce(a_mass, self.velocity, b_mass, against.velocity, normal, elasticity)

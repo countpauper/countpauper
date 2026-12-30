@@ -179,7 +179,9 @@ Like the primary just 2 at a time and damage slightly nerfed (25% each), perhaps
 - [ ] Laser mine: proximity left behind: Shoots aiming lasers 
 - [ ] Magnetic mine: Proximity slow enemy down (and attract metal and ore asteroids and bullets) 
 - [ ] Plasma: big slow blob, high damage 
+
 ### Turret 
+These slot into tertiary 
 - [ ] Laser turret: auto aim like laser (colors) has to check range
 - [ ] Gun turret: auto aim like gatling, had to lead target and check range 
 - [ ] Rocket turret has to lead ,range and have a minimum range to avoid self destruction
@@ -294,8 +296,11 @@ The level ends when a money target is made, dividing the progression up into a w
 - [x] Pirate bounties
 - [x] Pirates fly towards player 
 - [x] Pirates aim and shoot
-- [ ] Pirates spawn with random and compatible weapons (and use them right) 
+- [x] Pirates spawn with random and compatible weapons and use (most of) them right
+- [x] Pirates despawn or (better yet) fly off after a kill to avoid chain kills, but retaliate 
+- [ ] Pirates use mines right (or don't equip them)
 - [ ] Pirates avoid collisions with some simple AI (obstacle repulsion vector field)
+- [ ] Reduce initial pirate threat
 - [x] Space station, special (non debris) asteroid spawn. 
 - [x] Space station loot is health, treasure
 - [ ] Get close to station to shop instead of space bar.
@@ -303,6 +308,7 @@ The level ends when a money target is made, dividing the progression up into a w
 - [ ] Turrets 
 - [ ] Space bases have laser turrets
 - [ ] Tertiary modules 
+- [ ] Pirates use tertiary modules right (or don't equip them)
 - [ ] Balance weapons price VS DPS x hit chance (rate, range, charge, agility, ammo)
 
 ## Optional

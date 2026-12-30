@@ -1,13 +1,13 @@
 from model import Model 
 from ship import Ship
 from loot import Treasure
-from weapon import Weapon
+from control import Dummy
 from star_math import rad2angle
 from pyglet.math import Vec2
 import random
 
 
-class Pirate:
+class Pirate(Dummy):
     spawn_radius = (3000, 5000)     # Spawn min and max distance from camera 
     max_radius = Model.max_radius   # Largest pirate radius, used for spawn radius margin
     bounty_fraction = 0.1           # fraction of sell price of pirate ship awarded as bounty loot
@@ -21,7 +21,9 @@ class Pirate:
         self.trigger_setpoint = dict()
         self.reaction_speed = 1.0   # determines desired speed limit and obstacle avoidance 
         self.engage_distance = 1000.0 
-
+        self.escape_vector = None 
+        self.name = "pirate"
+    
     def arm(self, weapon_designs):
         if weapon_designs and (design:=random.choice(weapon_designs)):
             design.award(self.ship(), 1)
@@ -32,37 +34,51 @@ class Pirate:
         else:
             return None
 
-    def is_player(self):
-        return False
-
-    def ship(self):
-        return self._ship 
-
     def threat(self):
         return 1    # TODO compute from price or model/weapon threat (which should be correlated)
 
     def ai(self, targets):
         if not self._ship:
             return 
-        
-        if target:=self._pick_target(targets):
-            target_vector = target.position - self._ship.position
-            target_distance = target_vector.length() 
-            if target_distance >= self._ship.radius + target.radius:
-                target_rad = target_vector.heading()
-                # TODO aim should lead by projectile time (distance/speed) and target velocity
-                self.angle_setpoint = rad2angle(target_rad)
-            desired_distance = 100      # TODO based on weapon, more for explosives 
-            delta_distance = target_distance - desired_distance 
-            brake_time = -self.reaction_speed        # Don't go faster than can brake in reaction speed
-            desired_speed = self._ship.model.clamp_acceleration(Vec2(delta_distance / brake_time, 0))[0] * brake_time
-            self.velocity_setpoint = target_vector.normalize() * desired_speed
-
-            for function in Ship.weapon_functions:
-                self.trigger_setpoint[function] = self.firing_solution(function, target_vector, target.radius)    
+        if self.escape_vector is not None: 
+            self.escape(self.escape_vector)
+        elif target:=self._pick_target(targets):
+            self.attack(target)
         else:
-            self.velocity_setpoint = Vec2(0, 0)
-            self.angle_setpoint = None
+            self.loiter()
+
+    def escape(self, vector):
+        # TODO avoid obstacles or destroy 
+        self.angle_setpoint = rad2angle(vector.heading())
+        # TODO wait to turn roughly to setpoint 
+        self.velocity_setpoint = vector * 100.0
+        self.hold_fire()
+
+    def attack(self, target):
+        target_vector = target.position - self._ship.position
+        target_distance = target_vector.length() 
+        if target_distance >= self._ship.radius + target.radius:
+            target_rad = target_vector.heading()
+            # TODO aim should/could lead by projectile time (distance/speed) and target velocity
+            # but this is the only grace the player gets now so perhaps scale it with difficulty/pilot skill
+            self.angle_setpoint = rad2angle(target_rad)
+        desired_distance = 100                  # TODO based on weapon, more for explosives 
+        delta_distance = target_distance - desired_distance 
+        brake_time = -self.reaction_speed        # Don't go faster than can brake in reaction speed
+        desired_speed = self._ship.model.clamp_acceleration(Vec2(delta_distance / brake_time, 0))[0] * brake_time
+        self.velocity_setpoint = target_vector.normalize() * desired_speed
+
+        for function in Ship.weapon_functions:
+            self.trigger_setpoint[function] = self.firing_solution(function, target_vector, target.radius)    
+
+    def loiter(self):
+        self.velocity_setpoint = Vec2(0, 0)
+        self.angle_setpoint = None
+        self.hold_fire()
+
+    def hold_fire(self):
+        for function in Ship.weapon_functions:
+            self.trigger_setpoint[function] = False
 
     def firing_solution(self, function, target_vector, target_radius):
         if not self._ship:
@@ -87,11 +103,13 @@ class Pirate:
             else:
                 self._ship.release(fn)
 
-    def pay(self, earned):
-        return None
+    def attacked(self, by):
+        if isinstance(by, Ship) and by is not self.ship():
+            self.escape_vector = None 
 
-    def respawn(self, dt:float, old_ship):
-        pass
+    def kill(self, victim):
+        if self._ship:
+            self.escape_vector = (self._ship.position - victim.position).normalize()
     
     def eject(self, ship):
         self._ship = None

@@ -56,7 +56,7 @@ class Projectile(Body):
     def brittleness(self):
         return self.ammo.brittleness
 
-    def hurt(self, *damage):
+    def hurt(self, who, *damage):
         return True
 
     def destroy(self, who, space):

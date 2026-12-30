@@ -86,7 +86,7 @@ class Explosion(Sprite):
     def brittleness(self):
         return 0
 
-    def hurt(self, *damage):
+    def hurt(self, who, *damage):
         return False
 
     def destroy(self, who, space):

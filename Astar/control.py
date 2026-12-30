@@ -5,8 +5,9 @@ from pyglet import clock
 
 class Dummy:
     def __init__(self):
-        self.ship = None
-        
+        self._ship = None
+        self.name = "dummy"
+
     def horizontal(self, delta):
         pass
 
@@ -31,6 +32,21 @@ class Dummy:
     def is_player(self):
         return False
 
+    def ship(self):
+        return self._ship 
+
+    def pay(self, earned):
+        pass
+
+    def respawn(self, dt:float, old_ship):
+        pass
+
+    def attacked(self, by):
+        pass
+
+    def eject(self, ship):
+        pass
+
 class Control(Dummy):
     FUNCTION_HORIZONTAL = 1
     FUNCTION_VERTICAL = 2
@@ -51,6 +67,7 @@ class Control(Dummy):
         self.dv = 0
         self.credits = 0
         self._ship = None
+        self.name = "player"
         self.map={ MOUSE_BUTTON_LEFT:Weapon.FUNCTION_FIRE1, 
                    MOUSE_BUTTON_RIGHT:Weapon.FUNCTION_FIRE2,
                    MOUSE_BUTTON_MIDDLE:Weapon.FUNCTION_FIRE3,
@@ -70,16 +87,16 @@ class Control(Dummy):
             self._ship = listener 
         
     def unsubscribe(self, listener):
-        self.listeners.remove(listener)
-        if self._ship == listener:
-            self._ship = None
-
+        try:
+            self.listeners.remove(listener)
+            if self._ship == listener:
+                self._ship = None
+        except ValueError:
+            pass
+    
     def is_player(self):
         return True
 
-    def ship(self):
-        return self._ship
-    
     def horizontal(self, delta):
         self.dh += delta 
 
@@ -132,6 +149,9 @@ class Control(Dummy):
     def pay(self, earned):
         self.credits += earned 
         return earned 
+
+    def kill(self, victim):
+        pass
 
     def respawn(self, dt:float, old_ship):
         new_ship = old_ship.respawn()

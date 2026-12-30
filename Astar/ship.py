@@ -3,6 +3,7 @@ from weapon import Design
 from body import Body
 from control import Control
 from weapon import Weapon
+from loot import Kill
 from explosion import Explosion
 from fader import Fader
 from banner import Banner
@@ -24,7 +25,7 @@ class Ship(Body):
         self.space = space
         self.model = model
         self.pilot = pilot
-        self.loot = []
+        self.loot = [Kill(self)]
         super(Ship,self).__init__(texture=self.model.texture(pilot and pilot.is_player()), 
                                   position=position, angle=angle)
         self.weapons = [None] * 5
@@ -80,10 +81,11 @@ class Ship(Body):
     def brittleness(self):
         return self.model.brittleness 
     
-    def hurt(self, *damage):
+    def hurt(self, who, *damage):
         self.hitpoints -= sum(damage)
         if self.hitpoints <= 0: 
             return True
+        self.pilot.attacked(who)
         return False
 
     def destroy(self, who, space):
@@ -92,11 +94,7 @@ class Ship(Body):
             space.add(Explosion(self.position, radius=self.radius*5, owner=who, duration=1.5))
 
         if who:
-            for loot in self.loot:
-                msg = loot.award(who, self.mass())
-                if msg:
-                    space.add_overlay(Banner(self.position, msg, 3.14159, color.GOLD))
-
+            self.award_loot(who, space)
         self.hitpoints = 0
         if self.pilot:
             self.pilot.eject(self)
@@ -104,6 +102,17 @@ class Ship(Body):
             if weapon is not None:
                 weapon.release()            
         self.thrusters={thruster: False for thruster in self.thrusters}
+
+    def award_loot(self, to, space):
+        msgs = []
+        for loot in self.loot:
+            msg = loot.award(to, self.mass())
+            if msg:
+                msgs.append(msg)
+
+        if msgs:
+            space.add_overlay(Banner(self.position, '\n'.join(msgs), 3.14159, color.GOLD))
+
 
     def update(self, delta):
         for thruster, triggered in self.thrusters.items(): 
