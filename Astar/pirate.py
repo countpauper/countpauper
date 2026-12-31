@@ -20,7 +20,7 @@ class Pirate(Dummy):
         self.angle_setpoint = None
         self.trigger_setpoint = dict()
         self.reaction_speed = 2.5    # determines desired speed limit and obstacle avoidance 
-        self.engage_distance = 1000.0 
+        self.radar_radius = 1000.0
         self.escape_vector = None 
         self.name = "pirate"
     
@@ -29,7 +29,7 @@ class Pirate(Dummy):
             design.award(self.ship(), 1)
 
     def _pick_target(self, targets):
-        if near_targets:=[t for t in targets if Vec2(*t.position).distance(self._ship.position) <= self.engage_distance]:
+        if near_targets:=[t for t in targets if Vec2(*t.position).distance(self._ship.position) < self.radar_radius + t.radius]:
             return near_targets[0]
         else:
             return None
@@ -38,24 +38,26 @@ class Pirate(Dummy):
         return 1    # TODO compute from price or model/weapon threat (which should be correlated)
 
     def ai(self, targets):
-        if not self._ship:
+        if not (ship:=self._ship) or not (space:=ship.space):
             return 
-        if self.escape_vector is not None: 
-            self.escape(self.escape_vector)
-        elif target:=self._pick_target(targets):
-            self.attack(target)
-        else:
-            self.loiter()
+        radar = space.find(lambda body, position=ship.position, distance=self.radar_radius: 
+                           body.distance(position) < distance)
 
-    def escape(self, vector):
-        # TODO avoid obstacles or destroy 
+        if self.escape_vector is not None: 
+            self.escape(self.escape_vector, radar)
+        elif target:=self._pick_target(targets):
+            self.attack(target, radar)
+        else:
+            self.loiter(radar)
+
+    def escape(self, vector, radar):
         self.angle_setpoint = rad2angle(vector.heading())
         # TODO wait to turn roughly to setpoint 
         self.velocity_setpoint = vector * 100.0
-        self.velocity_setpoint += self.obstacle_avoidance()
+        self.velocity_setpoint += self.vector_field(radar)
         self.hold_fire()
 
-    def attack(self, target):
+    def attack(self, target, radar):
         target_vector = target.position - self._ship.position
         target_distance = target_vector.length() 
         if target_distance >= self._ship.radius + target.radius:
@@ -63,17 +65,19 @@ class Pirate(Dummy):
             # TODO aim should/could lead by projectile time (distance/speed) and target velocity
             # but this is the only grace the player gets now so perhaps scale it with difficulty/pilot skill
             self.angle_setpoint = rad2angle(target_rad)
-        desired_distance = 100                  # TODO based on weapon, more for explosives 
-        delta_distance = target_distance - desired_distance 
-        brake_time = -self.reaction_speed        # Don't go faster than can brake in reaction speed
-        desired_speed = self._ship.model.clamp_acceleration(Vec2(delta_distance / brake_time, 0))[0] * brake_time
-        self.velocity_setpoint = target_vector.normalize() * desired_speed
-        self.velocity_setpoint += self.obstacle_avoidance()
+        # TODO based on weapon, more for explosives 
+        # TODO as part of vector_field, but with override compared to other ships
+        desired_distance = 100                  
+        delta_distance = max(0,target_distance - desired_distance)
+        v_safe = 200 # TODO sqrt(2 * self._ship.brake_deceleration() * brake_clearance) where brake clearance may be radius + Asteroid.max_radius
+        self.velocity_setpoint = target_vector.normalize() * max(delta_distance, v_safe)
+        self.velocity_setpoint += self.vector_field(radar)
         for function in Ship.weapon_functions:
             self.trigger_setpoint[function] = self.firing_solution(function, target_vector, target.radius)    
 
-    def loiter(self):
-        self.velocity_setpoint = Vec2(0, 0)
+    def loiter(self, radar):
+        # TODO add radar velocities to avoid getting run over by asteroids or allies
+        self.velocity_setpoint = self.vector_field(radar)
         self.angle_setpoint = None
         self.hold_fire()
 
@@ -104,17 +108,23 @@ class Pirate(Dummy):
             else:
                 self._ship.release(fn)
 
-    def obstacle_avoidance(self):
-        if (ship:=self._ship) and (space:=self._ship.space):
-            collision, delta = first_collision(ship, space.sprites, self.reaction_speed)
-            if collision is not None:
-                collision_vector = collision.position - ship.position
-                avoidance_vector = Vec2(collision_vector.y, collision_vector.x)
-                dot = ship.velocity.normalize().dot(avoidance_vector.normalize())
-                avoidance_vector -= ship.velocity * dot
-                return avoidance_vector
-        return Vec2(0,0)
-    
+    # def obstacle_avoidance(self):
+    #     if (ship:=self._ship) and (space:=self._ship.space):
+    #         collision, delta = first_collision(ship, space.sprites, self.reaction_speed)
+    #         if collision is not None:
+    #             collision_vector = collision.position - ship.position
+    #             avoidance_vector = Vec2(collision_vector.y, collision_vector.x)
+    #             dot = ship.velocity.normalize().dot(avoidance_vector.normalize())
+    #             avoidance_vector -= ship.velocity * dot
+    #             return avoidance_vector
+    #     return Vec2(0,0)
+
+    def vector_field(self, radar):
+        result = Vec2(0,0)
+        for body in radar:
+            result += body.field_vector(self._ship)
+        return result
+       
     def attacked(self, by):
         if isinstance(by, Ship) and by is not self.ship():
             self.escape_vector = None 

@@ -15,7 +15,7 @@ class Particle(BasicSprite):
         self.velocity = velocity
         self.life = life 
         self.dalpha = 250 / self.life 
-
+    
     def update(self, delta):
         self.life -= delta 
         if self.life<0:
@@ -23,7 +23,7 @@ class Particle(BasicSprite):
         else:
             self.alpha -= self.dalpha * delta
             self.position += self.velocity * delta 
-        
+
 class Particles(SpriteList):
     textures = dict()
 
@@ -51,6 +51,12 @@ class Particles(SpriteList):
             particle.update(delta)
         return len(self)>0
 
+    def distance(self, position):
+        return Vec2(*self.position).distance(position)
+
+    def field_vector(self, ship):
+        return Vec2(0,0)
+    
     def collision(self, sprite, delta):
         return None, math.inf
 

@@ -32,6 +32,27 @@ def test_bounce():
     assert bounce(0, Vec2(1,0), 1, Vec2(0, 0), Vec2(-1,0)) == Vec2(0, 0)            # no mass
     assert bounce(1, Vec2(0,1), 0, Vec2(0, 0), Vec2(0,-1)) == Vec2(0,1)             # no obstacle 
 
+def test_repulsion():
+    pa = Vec2(0, 0)
+    va = Vec2(0.5, 0)
+    ra = 1
+    rb = 1
+
+    touching = repulsion(pa, va, ra, Vec2(2, 0), Vec2(-4.5, 0), rb)
+    close = repulsion(pa, va, ra, Vec2(4, 0), Vec2(-1.5, 0), rb)
+    far = repulsion(pa, va, ra, Vec2(8, 0), Vec2(-1.5, 0), rb)
+    very_far = repulsion(pa, va, ra, Vec2(1e9, 0), Vec2(-1.5, 0), rb)
+    faster = repulsion(pa, va, ra, Vec2(4, 0), Vec2(-3.5, 0), rb)
+    moving_away = repulsion(pa, va, ra, Vec2(4, 0), Vec2(2.5, 0), rb)
+    
+    assert touching.x >= (4.5 + va.x)
+    assert close.x > 0
+    assert close.y == approx(0)
+    assert far.length() < close.length()
+    assert very_far.length() == approx(0, abs=1e-8)
+    assert faster.length() > close.length()
+    assert moving_away == Vec2(0, 0)
+
 def test_random_vector():
     assert random_vector(1).length() == approx(1.0)
     assert random_vector(0.5).length() == approx(0.5) 

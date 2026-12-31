@@ -73,6 +73,9 @@ class Space:
             return True
         return False
 
+    def find(self, filter):
+        return [body for body in self.sprites if filter(body)] + [item for item in self.drawlist if filter(item)]
+    
     def collide(self, a, b, hit_location, normal, delta):
         a.collide(b, self, hit_location, normal, delta)
         b.collide(a, self, hit_location, -normal, delta)

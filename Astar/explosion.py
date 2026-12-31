@@ -1,6 +1,6 @@
 from arcade import Sprite, load_spritesheet, TextureAnimation, TextureKeyframe, load_sound
 from pyglet.math import Vec2
-from star_math import first_collision, sigmoid
+from star_math import first_collision, sigmoid, repulsion
 from fader import Fader
 import random
 import math
@@ -57,6 +57,12 @@ class Explosion(Sprite):
 
     def owner(self):
         return self._owner
+
+    def distance(self, position):
+        return Vec2(*self.position).distance(position) - self.radius
+
+    def field_vector(self, ship):
+        return repulsion(self.position, self.velocity, self.radius, ship.position, ship.velocity, ship.radius)
 
     def collision(self, sprites, delta):
         if self.sprite_lists:

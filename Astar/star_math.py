@@ -1,4 +1,4 @@
-from pyglet.math import Vec3, Vec2, Mat3
+from pyglet.math import Vec3, Vec2, Mat3, clamp
 import math 
 import random
 
@@ -134,3 +134,16 @@ def shortest_delta_deg(current: float, to: float) -> float:
         return delta + 360
     else:
         return delta
+
+def repulsion(pa, va, ra, pb, vb, rb, safe_distance=50):
+    vec = pb - pa   # repulse b from a, vec is away from a
+    center_distance = vec.length()
+    normal = vec.normalize()
+    rel_vel = vb - va
+    closing_speed = max(0.0, -rel_vel.dot(normal))
+
+    surface_distance = center_distance - ra - rb
+    effective_distance = clamp(surface_distance, 0.0, safe_distance*2)
+    factor = 50 + closing_speed * 1.0 - effective_distance/safe_distance
+    return normal * factor
+    

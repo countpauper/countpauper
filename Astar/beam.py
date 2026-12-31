@@ -77,6 +77,14 @@ class Beam:
     def move(self, delta):
         pass
 
+    def distance(self, position):
+        # TODO from projection on line 
+        return Vec2(*self.position).distance(position)
+
+    def field_vector(self, ship):
+        # TODO from projection on line, get out
+        return Vec2(0,0)
+
     def collision(self, sprites, delta):
         return first_collision(self, sprites, delta)
 

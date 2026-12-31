@@ -1,7 +1,7 @@
 from arcade import Sprite, Texture, get_window
 import math
 from pyglet.math import Vec2
-from star_math import bounce, first_collision, rotate, sigmoid
+from star_math import bounce, first_collision, rotate, sigmoid, repulsion
 from fader import Fader 
 
 class Body(Sprite):
@@ -22,6 +22,7 @@ class Body(Sprite):
         self.position = position
         self.collision_sound = None 
         self.collision_player = Fader()
+        self.radius = None 
 
     def collision(self, sprites, delta):
         if self.sprite_lists:
@@ -38,6 +39,13 @@ class Body(Sprite):
             self.kill()
             return True
         return False
+
+    def distance(self, position):
+        return Vec2(*self.position).distance(position) - self.radius 
+    
+    def field_vector(self, ship):
+        return repulsion(self.position, self.velocity, self.radius, ship.position, ship.velocity, ship.radius)
+
 
     def collide(self, against, space, hit_location, normal, delta):
         elasticity =  self.elasticity() * against.elasticity()
