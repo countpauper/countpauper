@@ -39,7 +39,7 @@ class Ship(Body):
         self.scale = 1.0 
         self.radius = self.model.radius
         self.hitpoints = self.model.armor
-        if self.pilot.is_player():
+        if self.pilot and self.pilot.is_player():
             self.hitpoints = 1e9    ## hack to test luring pirates
         self.weapons = [None] * 5
         if model.weapon:

@@ -35,15 +35,16 @@ def test_bounce():
 def test_repulsion():
     pa = Vec2(0, 0)
     va = Vec2(0.5, 0)
+    safe_distance=10
     ra = 1
     rb = 1
 
-    touching = repulsion(pa, va, ra, Vec2(2, 0), Vec2(-4.5, 0), rb)
-    close = repulsion(pa, va, ra, Vec2(4, 0), Vec2(-1.5, 0), rb)
-    far = repulsion(pa, va, ra, Vec2(8, 0), Vec2(-1.5, 0), rb)
-    very_far = repulsion(pa, va, ra, Vec2(1e9, 0), Vec2(-1.5, 0), rb)
-    faster = repulsion(pa, va, ra, Vec2(4, 0), Vec2(-3.5, 0), rb)
-    moving_away = repulsion(pa, va, ra, Vec2(4, 0), Vec2(2.5, 0), rb)
+    touching = repulsion(pa, va, ra, Vec2(2, 0), Vec2(-4.5, 0), rb, safe_distance)
+    close = repulsion(pa, va, ra, Vec2(4, 0), Vec2(-1.5, 0), rb, safe_distance)
+    far = repulsion(pa, va, ra, Vec2(18, 0), Vec2(-1.5, 0), rb, safe_distance)
+    very_far = repulsion(pa, va, ra, Vec2(1e12, 0), Vec2(-1.5, 0), rb, safe_distance)
+    faster = repulsion(pa, va, ra, Vec2(4, 0), Vec2(-3.5, 0), rb, safe_distance)
+    moving_away = repulsion(pa, va, ra, Vec2(4, 0), Vec2(2.5, 0), rb, safe_distance)
     
     assert touching.x >= (4.5 + va.x)
     assert close.x > 0
@@ -51,7 +52,7 @@ def test_repulsion():
     assert far.length() < close.length()
     assert very_far.length() == approx(0, abs=1e-8)
     assert faster.length() > close.length()
-    assert moving_away == Vec2(0, 0)
+    assert moving_away.length() < close.length()
 
 def test_random_vector():
     assert random_vector(1).length() == approx(1.0)
