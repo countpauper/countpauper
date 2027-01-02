@@ -32,7 +32,7 @@ class Ship(Body):
         self.set_model(model)
         self.engine_player=Fader()
         self.collision_sound = Model.collision_sound
-
+        
     def set_model(self, model):
         self.model = model
         self.texture = self.model.texture(self.pilot and self.pilot.is_player())

@@ -135,28 +135,33 @@ def shortest_delta_deg(current: float, to: float) -> float:
     else:
         return delta
 
-# def repulsion(pa, va, ra, pb, vb, rb, safe_distance=50):
-#     vec = pb - pa   # repulse b from a, vec is away from a
-#     center_distance = vec.length()
-#     normal = vec.normalize()
-#     rel_vel = vb - va
-#     closing_speed = max(0.0, -rel_vel.dot(normal))
-
-#     surface_distance = center_distance - ra - rb
-#     effective_distance = clamp(surface_distance, 0.0, safe_distance*2)
-#     factor = 50 + closing_speed * 1.0 - effective_distance/safe_distance
-#     return normal * factor
-
-def repulsion(pa, va, ra, pb, vb, rb, safe_distance=20, speed=100):
-    vec = pb - pa   # repulse b from a, vec is away from aaw
+def repulsion(pa, va, ra, pb, vb, rb, safe_distance=50, speed=100):
+    vec = pb - pa   # repulse b from a, vec is away from a
     center_distance = vec.length()
-    normal = vec.normalize()
+    surface_distance = center_distance - ra - rb
 
+    normal = vec.normalize()
     rel_vel = va - vb
+    closing_speed = max(0.0, rel_vel.dot(normal))
+
     surface_distance = center_distance - ra - rb
     if surface_distance <= safe_distance:
-        factor = 1.0
+        distance_factor = 1.0
     else:
-        factor  = safe_distance / surface_distance
-    return (rel_vel + normal * speed) * factor 
+        distance_factor  = safe_distance / surface_distance
+    speed_factor = max(0.0, speed + closing_speed)
+    return normal * speed_factor * distance_factor
+
+# def repulsion(pa, va, ra, pb, vb, rb, safe_distance=20, speed=100):
+#     vec = pb - pa   # repulse b from a, vec is away from aaw
+#     center_distance = vec.length()
+#     normal = vec.normalize()
+
+#     rel_vel = va - vb
+#     surface_distance = center_distance - ra - rb
+#     if surface_distance <= safe_distance:
+#         factor = 1.0
+#     else:
+#         factor  = safe_distance / surface_distance
+#     return (rel_vel + normal * speed) * factor 
 

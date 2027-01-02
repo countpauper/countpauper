@@ -13,7 +13,7 @@ class Projectile(Body):
         self.accelerate((self.ammo.speed,0))
         self.life = self.ammo.life 
         self.hp = 1
-        self.radius = 1         # TODO perhaps a bit bigger for torpedos
+        self.radius = 0     # kept insignificant to avoid self hit on leaving weapon
         self._owner = owner
 
     def update(self, delta):

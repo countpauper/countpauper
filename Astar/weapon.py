@@ -20,6 +20,9 @@ class Design:
     def price(self):
         return self._price
 
+    def ai_compatible(self):
+        return self.ammo.speed > 0
+    
     def award(self, ship, amt):
         for slot in self.slots:
             if current_weapon:=ship.weapons[slot]:

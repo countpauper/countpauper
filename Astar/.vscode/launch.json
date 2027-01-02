@@ -15,7 +15,7 @@
               "python": "${workspaceFolder}/.venv/bin/python",
             },    
             "console": "internalConsole",
-            "args": ["--width", "800"]
+            "args": ["--width", "800", "--debug", "field"]
         }
     ]
 }

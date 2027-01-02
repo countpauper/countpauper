@@ -1,7 +1,7 @@
 from sys import exit
 from arcade import run, resources as arcade_resources
 from pathlib import Path
-
+from field import FieldOverlay
 
 # For resource loading 
 from particles import Particles
@@ -26,6 +26,7 @@ def parse_arguments():
                     description='A modern take on Asteroids')
     parser.add_argument('--width', type=int, help="Window width in pixels. If given windowed mode is enabled")      
     parser.add_argument('--height', type=int, help="Window height in pixels. By default the same as width.")
+    parser.add_argument('--debug', type=str, help=argparse.SUPPRESS)
     args =  parser.parse_args()
     if hasattr(args, "help"):
         parser.print_help()
@@ -48,14 +49,16 @@ def load_resources(resource_path="resources"):
 
 def main():
     args = parse_arguments()
-
     load_resources()
     wares = load_wares(":data:ship_models.json", ":data:weapon_designs.json")
     player = Control()    
-
+    debug_options = args.debug.split(",") if args.debug else []
     Model.default = wares['ships'][0]
     space = Space()
     ship = Ship(space, Model.default,pilot=player)
+    if "field" in debug_options:
+        space.add(FieldOverlay(ship))
+
     player.subscribe(ship)
     space.add(ship)
     space.add(Stars(10000, 100000.0))

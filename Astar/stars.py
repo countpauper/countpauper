@@ -6,7 +6,22 @@ def random_stars(count, space):
     return [(random.uniform(-0.5 * space, 0.5 * space),
                             random.uniform(-0.5* space, 0.5 * space))
                 for _ in range(int(count))]
-class Stars:
+
+
+class Drawable:
+    def draw(self):
+        pass
+
+    def distance(self, position):
+        return math.inf
+
+    def update(self, delta):
+        return True
+
+    def move(self, delta):
+        pass
+
+class Stars(Drawable):
     def __init__(self, count, size):
         self.dark = random_stars(count * 0.2, size)
         self.dim = random_stars(count * 0.3, size)
@@ -22,11 +37,3 @@ class Stars:
         draw_points(self.bright, color.WHITE, size = 10.0)
         old_camera.use()        
 
-    def distance(self, position):
-        return math.inf
-
-    def update(self, delta):
-        return True
-
-    def move(self, delta):
-        pass

@@ -2,7 +2,9 @@ from model import Model
 from ship import Ship
 from loot import Treasure
 from control import Dummy
-from star_math import rad2angle, first_collision
+from star_math import rad2angle
+from field import vector_field
+from rater import Rater
 from pyglet.math import Vec2
 import random
 
@@ -23,7 +25,8 @@ class Pirate(Dummy):
         self.radar_radius = 1000.0
         self.escape_vector = None 
         self.name = "pirate"
-    
+        self.brain_rate = Rater(4.0, self.think)
+
     def arm(self, weapon_designs):
         if weapon_designs and (design:=random.choice(weapon_designs)):
             design.award(self.ship(), 1)
@@ -37,7 +40,10 @@ class Pirate(Dummy):
     def threat(self):
         return 1    # TODO compute from price or model/weapon threat (which should be correlated)
 
-    def ai(self, targets):
+    def ai(self, delta, targets):
+        self.brain_rate.update(delta, targets)
+
+    def think(self, targets):
         if not (ship:=self._ship) or not (space:=ship.space):
             return 
         radar = space.find(lambda body, position=ship.position, distance=self.radar_radius: 
@@ -54,7 +60,7 @@ class Pirate(Dummy):
         self.angle_setpoint = rad2angle(vector.heading())
         # TODO wait to turn roughly to setpoint 
         self.velocity_setpoint = vector * 100.0
-        self.velocity_setpoint += self.vector_field(radar)
+        self.velocity_setpoint += vector_field(self._ship, radar)
         self.hold_fire()
 
     def attack(self, target, radar):
@@ -71,13 +77,13 @@ class Pirate(Dummy):
         delta_distance = max(0,target_distance - desired_distance)
         v_safe = 200 # TODO sqrt(2 * self._ship.brake_deceleration() * brake_clearance) where brake clearance may be radius + Asteroid.max_radius
         self.velocity_setpoint = target_vector.normalize() * max(delta_distance, v_safe)
-        self.velocity_setpoint += self.vector_field(radar)
+        self.velocity_setpoint += vector_field(self._ship, radar)
         for function in Ship.weapon_functions:
             self.trigger_setpoint[function] = self.firing_solution(function, target_vector, target.radius)    
 
     def loiter(self, radar):
         # TODO add radar velocities to avoid getting run over by asteroids or allies
-        self.velocity_setpoint = self.vector_field(radar)
+        self.velocity_setpoint = vector_field(self._ship, radar)
         self.angle_setpoint = None
         self.hold_fire()
 
@@ -92,7 +98,7 @@ class Pirate(Dummy):
             distance = target_vector.length() 
             for weapon in weapons:
                 if int(distance-target_radius) in weapon.safe_range():
-                    return True
+                    return weapon.design.ai_compatible()
         return False 
         
     def fly(self, delta): 
@@ -108,23 +114,6 @@ class Pirate(Dummy):
             else:
                 self._ship.release(fn)
 
-    # def obstacle_avoidance(self):
-    #     if (ship:=self._ship) and (space:=self._ship.space):
-    #         collision, delta = first_collision(ship, space.sprites, self.reaction_speed)
-    #         if collision is not None:
-    #             collision_vector = collision.position - ship.position
-    #             avoidance_vector = Vec2(collision_vector.y, collision_vector.x)
-    #             dot = ship.velocity.normalize().dot(avoidance_vector.normalize())
-    #             avoidance_vector -= ship.velocity * dot
-    #             return avoidance_vector
-    #     return Vec2(0,0)
-
-    def vector_field(self, radar):
-        result = Vec2(0,0)
-        for body in radar:
-            result += body.field_vector(self._ship)
-        return result
-       
     def attacked(self, by):
         if isinstance(by, Ship) and by is not self.ship():
             self.escape_vector = None 
@@ -173,7 +162,7 @@ class PirateFaction:
                 if pirate.ship().despawn_distant(Pirate.spawn_radius[1]):
                     self.unsubscribe(pirate)
                 else:
-                    pirate.ai(targets)
+                    pirate.ai(delta, targets)
                     pirate.fly(delta)
             else:
                 self.unsubscribe(pirate)
